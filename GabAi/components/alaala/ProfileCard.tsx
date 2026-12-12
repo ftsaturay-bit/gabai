@@ -8,7 +8,7 @@ import { CITIES, LANGUAGE_LABELS, PHILHEALTH_LABELS } from '@/lib/profile'
 import { getOrCreateUserId, useGabAiStore, type UserProfile } from '@/lib/store'
 
 const selectClass =
-  'mt-1 min-h-11 w-full rounded-xl border border-brand-line bg-white px-3 text-[15px] outline-none focus:border-brand-primary'
+  'mt-1 min-h-11 w-full rounded-xl border border-brand-line bg-brand-surface px-3 text-[15px] outline-none focus:border-brand-primary'
 
 export function ProfileCard() {
   const user = useGabAiStore((s) => s.user)

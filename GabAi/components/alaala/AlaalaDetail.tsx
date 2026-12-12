@@ -27,7 +27,7 @@ export function AlaalaDetail({ id }: { id: string }) {
 
   if (!hydrated) {
     return (
-      <main className="mx-auto w-full max-w-3xl px-4 pt-10 sm:px-6" aria-busy="true">
+      <main className="mx-auto w-full max-w-4xl px-4 pt-10 sm:px-6" aria-busy="true">
         <div className="h-40 animate-pulse rounded-2xl bg-brand-line" />
       </main>
     )
@@ -35,7 +35,7 @@ export function AlaalaDetail({ id }: { id: string }) {
 
   if (!visit) {
     return (
-      <main className="mx-auto w-full max-w-3xl px-4 pt-10 sm:px-6">
+      <main className="mx-auto w-full max-w-4xl px-4 pt-10 sm:px-6">
         {back}
         <p className="mt-6 text-[15px]">Hindi makita ang bisitang ito.</p>
       </main>
@@ -43,9 +43,9 @@ export function AlaalaDetail({ id }: { id: string }) {
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pt-6 pb-10 sm:px-6 sm:pt-10">
+    <main className="mx-auto w-full max-w-4xl px-4 pt-6 pb-10 sm:px-6 sm:pt-10">
       {back}
-      <h1 className="mt-3 mb-5 font-heading text-3xl font-extrabold tracking-tight text-brand-primary">Buod ng Bisita</h1>
+      <h1 className="mt-3 mb-5 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-brand-primary sm:text-[2.6rem]">Buod ng Bisita</h1>
       <Buod visit={visit} />
 
       {visit.followUp && (
@@ -86,7 +86,7 @@ export function AlaalaDetail({ id }: { id: string }) {
 
       <dialog
         ref={dialog}
-        className="m-auto w-[min(92vw,420px)] rounded-2xl bg-brand-bg p-6 text-brand-text backdrop:bg-black/40"
+        className="m-auto w-[min(92vw,420px)] rounded-2xl bg-brand-surface p-6 text-brand-text shadow-card-hover backdrop:bg-black/40"
       >
         <p className="font-heading text-lg font-bold">Burahin ang bisitang ito?</p>
         <p className="mt-1 text-sm text-brand-text/70">Hindi na ito maibabalik.</p>

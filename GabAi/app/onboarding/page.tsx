@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
+import { cardClass } from '@/components/ui/Card'
 import { StepShell } from '@/components/ui/StepShell'
 import { CITIES, PHILHEALTH_LABELS } from '@/lib/profile'
 import { getOrCreateUserId, useGabAiStore, type UserProfile } from '@/lib/store'
@@ -19,9 +20,7 @@ function Choice({ active, onClick, title, hint }: { active: boolean; onClick: ()
       role="radio"
       aria-checked={active}
       onClick={onClick}
-      className={`w-full rounded-2xl border p-4 text-left transition-colors ${
-        active ? 'border-brand-primary bg-brand-soft' : 'border-brand-line bg-brand-card hover:bg-brand-soft/60'
-      }`}
+      className={`w-full p-4 text-left ${cardClass({ interactive: true, selected: active })}`}
     >
       <span className="block font-bold">{title}</span>
       {hint && <span className="block text-sm text-brand-text/65">{hint}</span>}

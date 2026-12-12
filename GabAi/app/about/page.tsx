@@ -11,9 +11,9 @@ const STACK = [
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pt-6 pb-10 sm:px-6 sm:pt-12">
+    <main className="mx-auto w-full max-w-4xl px-4 pt-6 pb-10 sm:px-6 sm:pt-12">
       <p className="text-xs font-bold tracking-wide text-brand-text/55 uppercase">Tungkol sa amin</p>
-      <h1 className="mt-1 font-heading text-3xl font-extrabold tracking-tight text-brand-primary sm:text-4xl">Gabay + AI = GabAI</h1>
+      <h1 className="mt-1 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-brand-primary sm:text-[2.6rem]">Gabay + AI = GabAI</h1>
       <Card className="mt-6">
         <p className="text-[15px] leading-relaxed">
           Walang Pilipino ang dapat mawalan ng isang araw na sahod dahil walang mapa ang sistema. Hindi wala ang pampublikong

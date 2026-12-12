@@ -1,5 +1,6 @@
 import { Phone, Siren } from 'lucide-react'
 import type { Metadata } from 'next'
+import { cardClass } from '@/components/ui/Card'
 
 export const metadata: Metadata = { title: 'Emergency — GabAI' }
 
@@ -14,7 +15,7 @@ export default function EmergencyPage() {
     <main className="mx-auto w-full max-w-xl px-4 pt-6 pb-10 sm:px-6 sm:pt-12">
       <div className="flex items-center gap-3 text-brand-danger">
         <Siren size={28} />
-        <h1 className="font-heading text-3xl font-extrabold tracking-tight">Emergency</h1>
+        <h1 className="font-heading text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-[2.6rem]">Emergency</h1>
       </div>
       <p className="mt-3 rounded-2xl bg-brand-danger/10 p-4 text-[15px] font-semibold text-brand-danger">
         Kung buhay ang nakataya, tumawag agad sa 911.
@@ -24,7 +25,7 @@ export default function EmergencyPage() {
           <li key={h.number}>
             <a
               href={`tel:${h.number}`}
-              className="flex items-center gap-4 rounded-2xl border border-brand-line bg-brand-card p-4 transition-colors hover:bg-brand-soft"
+              className={`flex items-center gap-4 p-4 ${cardClass({ interactive: true })}`}
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-danger text-white">
                 <Phone size={22} />
