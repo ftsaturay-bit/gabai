@@ -1,37 +1,43 @@
+import { Phone, Siren } from 'lucide-react'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = { title: 'Emergency — GabAI' }
+
+const HOTLINES = [
+  { name: 'Emergency Hotline', number: '911', note: 'Ambulansya, bumbero, pulis — 24/7' },
+  { name: 'Philippine Red Cross', number: '143', note: 'Medikal na emergency at sakuna' },
+  { name: 'DOH Hotline', number: '1555', note: 'Tanong sa kalusugan at referral' },
+]
+
 export default function EmergencyPage() {
-  const HOTLINES = [
-    { name: 'Philippine Emergency Hotline', number: '911', note: 'Ambulance, Fire, Police — 24/7' },
-    { name: 'Philippine Red Cross', number: '143', note: 'Medical emergency and disaster response' },
-    { name: 'DOH National Hotline', number: '1555', note: 'Health concerns, referrals' },
-  ]
-
   return (
-    <div style={{ maxWidth: 'var(--content-max)', margin: '0 auto' }}>
-      <div className="section-eyebrow" style={{ color: 'var(--danger)', marginBottom: '8px' }}>Critical Assistance</div>
-      <h1 className="text-h1" style={{ marginBottom: '32px' }}>Emergency Lines</h1>
-
-      <div className="warn-box" style={{ marginBottom: '32px' }}>
-        <p className="text-sm">For immediate life-threatening emergencies, call 911 without delay.</p>
+    <main className="mx-auto w-full max-w-xl px-4 pt-6 pb-10 sm:px-6 sm:pt-12">
+      <div className="flex items-center gap-3 text-brand-danger">
+        <Siren size={28} />
+        <h1 className="font-heading text-3xl font-extrabold tracking-tight">Emergency</h1>
       </div>
-
-      <div className="card">
-        <div className="card-header"><div className="card-title">National Action Center</div></div>
-        <div className="card-body">
-          {HOTLINES.map((h, i) => (
-            <div key={h.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 0', borderBottom: i < HOTLINES.length - 1 ? '1px solid var(--border-light)' : 'none' }}>
-              <div>
-                <div style={{ fontWeight: 600, fontSize: '1rem', color: 'var(--text-primary)' }}>{h.name}</div>
-                <div className="text-sm text-secondary">{h.note}</div>
-              </div>
-              <a href={`tel:${h.number}`}>
-                <button className="btn btn-primary" style={{ background: 'var(--danger)' }}>
-                  Call {h.number}
-                </button>
-              </a>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+      <p className="mt-3 rounded-2xl bg-brand-danger/10 p-4 text-[15px] font-semibold text-brand-danger">
+        Kung buhay ang nakataya, tumawag agad sa 911.
+      </p>
+      <ul className="mt-6 space-y-3">
+        {HOTLINES.map((h) => (
+          <li key={h.number}>
+            <a
+              href={`tel:${h.number}`}
+              className="flex items-center gap-4 rounded-2xl border border-brand-line bg-brand-card p-4 transition-colors hover:bg-brand-soft"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-danger text-white">
+                <Phone size={22} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-bold">{h.name}</span>
+                <span className="block text-sm text-brand-text/65">{h.note}</span>
+              </span>
+              <span className="font-heading text-2xl font-extrabold text-brand-danger">{h.number}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </main>
   )
 }

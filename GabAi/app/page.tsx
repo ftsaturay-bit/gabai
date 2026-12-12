@@ -1,130 +1,56 @@
 'use client'
-import { useEffect } from 'react'
+
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import LogoLoop from './components/LogoLoop'
+import BlurText from '@/components/BlurText'
+import { LogoLoop } from '@/components/LogoLoop'
+import { buttonClass } from '@/components/ui/Button'
+import { useGabAiStore } from '@/lib/store'
+import { useHydrated } from '@/lib/useHydrated'
+
+const PARTNER_LOGOS = [1, 2, 3, 4, 5, 6].map((n) => ({ src: `/logo${n}.png`, alt: `Partner ${n}` }))
 
 export default function LandingPage() {
-  useEffect(() => {
-    document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = '' }
-  }, [])
-
-  const partnerLogos = [
-    { src: "/logo1.png", alt: "Partner Logo 1" },
-    { src: "/logo2.png", alt: "Partner Logo 2" },
-    { src: "/logo3.png", alt: "Partner Logo 3" },
-    { src: "/logo4.png", alt: "Partner Logo 4" },
-    { src: "/logo5.png", alt: "Partner Logo 5" },
-    { src: "/logo6.png", alt: "Partner Logo 6" },
-  ];
+  const hydrated = useHydrated()
+  const onboarded = useGabAiStore((s) => s.user?.onboardingComplete ?? false)
+  const href = hydrated && onboarded ? '/visit' : '/onboarding'
 
   return (
-    <div style={{ position: 'relative', height: '100vh', overflow: 'hidden' }}>
+    <main className="relative isolate flex min-h-[calc(100svh-10rem)] flex-col md:min-h-[calc(100svh-4rem)] overflow-hidden">
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[url(/landing-page-bg.png)] bg-cover bg-top opacity-40"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_150%_100%_at_50%_100%,var(--color-brand-bg)_40%,color-mix(in_srgb,var(--color-brand-bg)_80%,transparent)_55%,transparent_80%)]"
+      />
 
-      {/* HERO — full-viewport arc background */}
-      <section style={{
-        position: 'relative',
-        height: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        textAlign: 'center',
-        margin: '-120px -48px 0',
-        padding: '160px 48px 0', // Reduced bottom padding to fit logo loop
-      }}>
-
-        {/* Background photo — fixed to truly cover 100% viewport */}
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundImage: 'url(/landing-page-bg.png)',
-          backgroundRepeat: 'no-repeat',
-          backgroundPosition: 'top center',
-          backgroundSize: 'cover',
-          opacity: 0.55,
-          zIndex: -2,
-        }} />
-
-        {/* Gradient fade — curved arc fade using radial gradient */}
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: `
-            radial-gradient(ellipse 150% 100% at 50% 100%, rgba(242,236,220,1) 40%, rgba(242,236,220,0.8) 55%, rgba(242,236,220,0) 80%)
-          `,
-          zIndex: -1,
-        }} />
-
-        {/* Content */}
-        <div style={{
-          position: 'relative',
-          zIndex: 1,
-          maxWidth: '900px',
-          margin: '0 auto',
-          transform: 'translateY(-40px)'
-        }}>
-          <h1 className="text-display" style={{ marginBottom: '32px', fontSize: '6rem', lineHeight: '1.05' }}>
-            <div style={{
-              animation: 'slideInLeft 1s cubic-bezier(0.16, 1, 0.3, 1) forwards'
-            }}>
-              Abot-kamay na
-            </div>
-            <div style={{
-              color: 'var(--warning)',
-              animation: 'slideInRight 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both'
-            }}>
-              Alagang Tunay.
-            </div>
-          </h1>
-
-          <div style={{
-            display: 'flex',
-            justifyContent: 'center',
-            gap: '16px',
-            marginTop: '48px',
-            animation: 'fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both'
-          }}>
-            <Link href="/navigator/before">
-              <button className="btn btn-primary btn-lg">
-                Get Started
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </button>
-            </Link>
-          </div>
+      <section className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 py-16 text-center">
+        <div role="heading" aria-level={1} className="font-heading text-5xl leading-[1.05] font-extrabold tracking-tight text-brand-primary sm:text-7xl lg:text-8xl">
+          <BlurText text="Abot-kamay na" animateBy="words" delay={120} trigger="load" className="justify-center" />
+          <BlurText text="Alagang Tunay." animateBy="words" delay={120} trigger="load" className="justify-center text-brand-warning" />
         </div>
-
-        {/* Logo Loop at the bottom */}
-        <div style={{
-          position: 'absolute',
-          bottom: '8px',
-          width: '100%',
-          left: 0,
-          animation: 'fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1s both',
-          opacity: 0.6,
-          color: 'var(--primary)'
-        }}>
-          <LogoLoop
-            logos={partnerLogos}
-            speed={60}
-            direction="left"
-            logoHeight={32}
-            gap={60}
-            fadeOut
-            fadeOutColor="#f2ecdc"
-            ariaLabel="Health features"
-          />
-        </div>
+        <p className="mt-6 max-w-xl text-lg text-brand-text/80">
+          Gabay mo sa buong bisita sa pampublikong ospital: saan pupunta, ano ang dadalhin, ano ang sinabi ng doktor, at ano ang susunod.
+        </p>
+        <Link href={href} className={buttonClass('primary', 'mt-10 min-h-14 px-8 text-base')}>
+          Simulan <ArrowRight size={18} />
+        </Link>
       </section>
 
-    </div>
+      <div className="pb-6 text-brand-primary opacity-60">
+        <LogoLoop
+          logos={PARTNER_LOGOS}
+          speed={60}
+          direction="left"
+          logoHeight={32}
+          gap={60}
+          fadeOut
+          fadeOutColor="#f2ecdc"
+          ariaLabel="Mga katuwang"
+        />
+      </div>
+    </main>
   )
 }

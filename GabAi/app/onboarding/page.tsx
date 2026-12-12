@@ -1,106 +1,79 @@
 'use client'
 
-import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { useGabAiStore, getOrCreateUserId } from '@/lib/legacyStore'
+import { useState } from 'react'
+import { StepShell } from '@/components/ui/StepShell'
+import { CITIES, PHILHEALTH_LABELS } from '@/lib/profile'
+import { getOrCreateUserId, useGabAiStore, type UserProfile } from '@/lib/store'
+
+const PHILHEALTH_HINT: Record<UserProfile['philHealth'], string> = {
+  yes: 'Miyembro ako ng PhilHealth',
+  no: 'Wala akong PhilHealth',
+  'not-sure': 'Hindi ko alam kung miyembro ako',
+}
+
+function Choice({ active, onClick, title, hint }: { active: boolean; onClick: () => void; title: string; hint?: string }) {
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={active}
+      onClick={onClick}
+      className={`w-full rounded-2xl border p-4 text-left transition-colors ${
+        active ? 'border-brand-primary bg-brand-soft' : 'border-brand-line bg-brand-card hover:bg-brand-soft/60'
+      }`}
+    >
+      <span className="block font-bold">{title}</span>
+      {hint && <span className="block text-sm text-brand-text/65">{hint}</span>}
+    </button>
+  )
+}
 
 export default function OnboardingPage() {
   const router = useRouter()
-  const { setUser } = useGabAiStore()
-  const [step, setStep] = useState(1)
+  const setUser = useGabAiStore((s) => s.setUser)
+  const [step, setStep] = useState<1 | 2>(1)
   const [city, setCity] = useState('')
-  const [philHealth, setPhilHealth] = useState<'yes' | 'no' | 'not-sure' | ''>('')
+  const [philHealth, setPhilHealth] = useState<UserProfile['philHealth'] | null>(null)
 
-  const CITIES = ['Caloocan', 'Las Piñas', 'Makati', 'Manila', 'Quezon City', 'Taguig']
-
-  const handleFinish = () => {
-    const id = getOrCreateUserId()
-    setUser({
-      id,
-      city,
-      philHealth: philHealth as 'yes' | 'no' | 'not-sure',
-      language: 'taglish',
-      onboardingComplete: true,
-    })
-    router.push('/navigator/before')
+  const finish = () => {
+    if (!philHealth) return
+    setUser({ id: getOrCreateUserId(), city, philHealth, language: 'taglish', onboardingComplete: true })
+    router.push('/visit')
   }
 
   return (
-    <div style={{ maxWidth: '600px', margin: '64px auto' }}>
-      <div className="section-eyebrow" style={{ textAlign: 'center', marginBottom: '8px' }}>Step {step} of 2</div>
-      <h1 className="text-h1" style={{ textAlign: 'center', marginBottom: '32px' }}>
-        {step === 1 ? 'Where are you located?' : 'PhilHealth Coverage'}
-      </h1>
-
-      <div className="card" style={{ padding: '32px' }}>
-        <div className="card-body" style={{ padding: 0 }}>
-
-          {step === 1 && (
-            <div>
-              <p className="text-sm text-secondary" style={{ marginBottom: '24px' }}>
-                GabAI will find the right facility for you within Metro Manila's healthcare system.
-              </p>
-              <select className="input" value={city} onChange={(e) => setCity(e.target.value)}>
-                <option value="">— Select City —</option>
-                {CITIES.map(c => <option key={c} value={c}>{c}</option>)}
-              </select>
-            </div>
-          )}
-
-          {step === 2 && (
-            <div>
-              <p className="text-sm text-secondary" style={{ marginBottom: '24px' }}>
-                This determines which free benefits you qualify for.
-              </p>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                {[
-                  { id: 'yes' as const, label: 'Yes, I am a member' },
-                  { id: 'no' as const, label: 'No, I do not have coverage' },
-                  { id: 'not-sure' as const, label: 'I am not sure' },
-                ].map((opt) => (
-                  <label
-                    key={opt.id}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '12px',
-                      padding: '16px',
-                      border: `2px solid ${philHealth === opt.id ? 'var(--primary)' : 'var(--border)'}`,
-                      borderRadius: 'var(--radius-md)',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    <input
-                      type="radio"
-                      value={opt.id}
-                      checked={philHealth === opt.id}
-                      onChange={() => setPhilHealth(opt.id)}
-                      style={{ display: 'none' }}
-                    />
-                    <div style={{ width: '16px', height: '16px', borderRadius: '50%', border: '2px solid var(--primary)', background: philHealth === opt.id ? 'var(--primary)' : 'transparent' }} />
-                    <span className="text-sm" style={{ fontWeight: 600 }}>{opt.label}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div style={{ display: 'flex', gap: '12px', marginTop: '32px' }}>
-            {step > 1 && (
-              <button className="btn btn-ghost" onClick={() => setStep(step - 1)}>Back</button>
-            )}
-            <button
-              className="btn btn-primary"
-              style={{ flex: 1 }}
-              disabled={(step === 1 && !city) || (step === 2 && !philHealth)}
-              onClick={() => step === 1 ? setStep(2) : handleFinish()}
-            >
-              {step === 1 ? 'Continue' : 'Start Using GabAI'}
-            </button>
+    <main className="mx-auto w-full max-w-xl px-4 pt-6 pb-10 sm:px-6 sm:pt-12">
+      <p className="mb-2 text-xs font-semibold text-brand-text/55">Hakbang {step} sa 2</p>
+      {step === 1 ? (
+        <StepShell
+          title="Saan ka nakatira?"
+          subtitle="Para mahanap namin ang mga pasilidad na malapit sa iyo."
+          onNext={() => setStep(2)}
+          nextDisabled={!city}
+        >
+          <div role="radiogroup" aria-label="Lungsod" className="grid grid-cols-2 gap-2">
+            {CITIES.map((c) => (
+              <Choice key={c} active={city === c} onClick={() => setCity(c)} title={c} />
+            ))}
           </div>
-
-        </div>
-      </div>
-    </div>
+        </StepShell>
+      ) : (
+        <StepShell
+          title="May PhilHealth ka ba?"
+          subtitle="Para malaman kung anong libreng serbisyo ang puwede sa iyo."
+          onBack={() => setStep(1)}
+          onNext={finish}
+          nextDisabled={!philHealth}
+          nextLabel="Simulan ang GabAI"
+        >
+          <div role="radiogroup" aria-label="PhilHealth" className="space-y-2">
+            {(Object.keys(PHILHEALTH_LABELS) as UserProfile['philHealth'][]).map((k) => (
+              <Choice key={k} active={philHealth === k} onClick={() => setPhilHealth(k)} title={PHILHEALTH_LABELS[k]} hint={PHILHEALTH_HINT[k]} />
+            ))}
+          </div>
+        </StepShell>
+      )}
+    </main>
   )
 }

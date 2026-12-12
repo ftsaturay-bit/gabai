@@ -1,40 +1,34 @@
+import type { Metadata } from 'next'
+import { Card } from '@/components/ui/Card'
+
+export const metadata: Metadata = { title: 'Tungkol sa GabAI' }
+
+const STACK = [
+  { name: 'Gemini 2.5 Flash', text: 'Nag-uuri ng pangangailangan, nagpapaliwanag ng karapatan, nag-aayos ng bilin ng doktor, at nagbabasa ng resulta.' },
+  { name: 'Sa device lang', text: 'Ang Alaala Ko ay naka-save sa iyong telepono. Walang account at walang server na nagtatago ng datos mo.' },
+  { name: 'Next.js at OpenStreetMap', text: 'Magaan para sa mabagal na internet. Ruta at pamasahe batay sa OSRM at LTFRB fare matrix.' },
+]
+
 export default function AboutPage() {
   return (
-    <div style={{ maxWidth: 'var(--content-max)', margin: '0 auto' }}>
-      <div className="section-eyebrow" style={{ marginBottom: '8px' }}>Project Background</div>
-      <h1 className="text-h1" style={{ marginBottom: '32px' }}>Gabay + AI = GabAI</h1>
-
-      <div className="card" style={{ marginBottom: '48px' }}>
-        <div className="card-body">
-          <h2 className="text-h2" style={{ marginBottom: '16px' }}>The Mission</h2>
-          <p className="text-body text-secondary" style={{ lineHeight: 1.8 }}>
-            No Filipino should lose a day's wages because the system did not give them a map. 
-            Philippine public healthcare is not absent — it is a maze. Five or more entry points, no routing logic for patients, no document guide, no shared memory between visits. Every encounter starts from zero. GabAI is that map, guided by Gemini AI.
-          </p>
-        </div>
+    <main className="mx-auto w-full max-w-3xl px-4 pt-6 pb-10 sm:px-6 sm:pt-12">
+      <p className="text-xs font-bold tracking-wide text-brand-text/55 uppercase">Tungkol sa amin</p>
+      <h1 className="mt-1 font-heading text-3xl font-extrabold tracking-tight text-brand-primary sm:text-4xl">Gabay + AI = GabAI</h1>
+      <Card className="mt-6">
+        <p className="text-[15px] leading-relaxed">
+          Walang Pilipino ang dapat mawalan ng isang araw na sahod dahil walang mapa ang sistema. Hindi wala ang pampublikong
+          kalusugan sa Pilipinas — isa itong maze. Maraming pasukan, walang gabay sa pasyente, walang listahan ng dokumento, at
+          walang alaala sa pagitan ng mga bisita. Ang GabAI ang mapang iyon.
+        </p>
+      </Card>
+      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        {STACK.map((s) => (
+          <Card key={s.name}>
+            <h2 className="font-heading text-lg font-bold text-brand-primary">{s.name}</h2>
+            <p className="mt-1 text-sm text-brand-text/75">{s.text}</p>
+          </Card>
+        ))}
       </div>
-
-      <h2 className="text-h2" style={{ marginBottom: '24px' }}>Tech Stack</h2>
-      <div className="three-col" style={{ gap: '24px' }}>
-        <div className="card">
-          <div className="card-body">
-            <h3 className="text-h3" style={{ marginBottom: '8px', color: 'var(--primary)' }}>Gemini 2.0 Flash</h3>
-            <p className="text-sm text-secondary">Powers care navigation, script generation, audio summarization, and document vision.</p>
-          </div>
-        </div>
-        <div className="card">
-          <div className="card-body">
-            <h3 className="text-h3" style={{ marginBottom: '8px', color: 'var(--primary)' }}>Firebase Backend</h3>
-            <p className="text-sm text-secondary">Anonymous authentication and Firestore database for persistent 'Alaala Ko' history.</p>
-          </div>
-        </div>
-        <div className="card">
-          <div className="card-body">
-            <h3 className="text-h3" style={{ marginBottom: '8px', color: 'var(--primary)' }}>Next.js App Router</h3>
-            <p className="text-sm text-secondary">React-based edge routing, optimizing the payload for low-bandwidth mobile devices.</p>
-          </div>
-        </div>
-      </div>
-    </div>
+    </main>
   )
 }
