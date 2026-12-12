@@ -29,7 +29,7 @@ export function PagUwi({ visit, go }: StageProps) {
       <p className="mt-2 text-[15px] text-brand-text/70">Ang buod ng bisita mo at ang mga susunod na gagawin.</p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-2 lg:items-start">
-        <div className="lg:sticky lg:top-24">
+        <div>
           <Section title="Buod ng Bisita">
             <Buod visit={visit} />
           </Section>

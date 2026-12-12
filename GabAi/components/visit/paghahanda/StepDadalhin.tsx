@@ -30,9 +30,7 @@ export function StepDadalhin({ visit, go }: StageProps) {
           return (
             <li
               key={item.id}
-              className={`flex gap-3 p-4 transition-colors ${cardClass()} ${
-                done ? 'bg-brand-success/10 shadow-none outline outline-brand-success/30' : ''
-              }`}
+              className={`flex gap-3 p-4 transition-colors ${cardClass({ tone: done ? 'success' : 'surface' })}`}
             >
               <input
                 id={`chk-${item.id}`}

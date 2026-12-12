@@ -30,7 +30,7 @@ export function AlaalaList() {
         <div className="mt-6 h-40 animate-pulse rounded-2xl bg-brand-line" aria-busy="true" />
       ) : (
         <div className="mt-6 lg:grid lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start lg:gap-8">
-          <div className="lg:sticky lg:top-24">
+          <div>
             <ProfileCard />
 
           <div className="mt-4 grid grid-cols-2 gap-3">

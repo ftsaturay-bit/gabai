@@ -6,14 +6,14 @@ export type CardOptions = {
   /** Chosen item: maroon outline. */
   selected?: boolean
   /** surface = white card with shadow; cream = item nested inside a white card. */
-  tone?: 'surface' | 'cream'
+  tone?: 'surface' | 'cream' | 'success'
 }
 
 /** Card look as a class string, for buttons and links that should look like cards. */
 export function cardClass({ interactive, selected, tone = 'surface' }: CardOptions = {}): string {
   return [
     'rounded-2xl',
-    tone === 'surface' ? 'bg-brand-surface shadow-card' : 'bg-brand-bg',
+    tone === 'surface' ? 'bg-brand-surface shadow-card' : tone === 'success' ? 'bg-brand-success/10 outline outline-brand-success/30' : 'bg-brand-bg',
     interactive &&
       'cursor-pointer transition-shadow motion-safe:transition-[box-shadow,transform] hover:shadow-card-hover motion-safe:hover:-translate-y-px',
     selected && 'bg-brand-surface outline-[1.5px] outline-solid outline-brand-primary',

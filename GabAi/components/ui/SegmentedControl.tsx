@@ -26,7 +26,8 @@ export function SegmentedControl<T extends string>({
     const row = track.current
     const active = row?.querySelector<HTMLElement>('[data-active="true"]')
     if (!row || !active) return
-    const left = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2
+    const offset = active.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft
+    const left = offset - (row.clientWidth - active.offsetWidth) / 2
     row.scrollTo({ left: Math.max(0, left) })
   }, [value])
   return (

@@ -124,7 +124,7 @@ export function StepPupunta({ visit, go }: StageProps) {
                   Walang tugma. Subukang tanggalin ang ilang filter o piliin ang &ldquo;Pinakamalapit&rdquo;.
                 </p>
               ) : (
-                <ul className="no-scrollbar fade-b min-h-0 flex-1 space-y-2 pb-6 lg:overflow-y-auto">
+                <ul className="no-scrollbar fade-b max-h-[60dvh] min-h-0 flex-1 space-y-2 overflow-y-auto p-0.5 pb-6 lg:max-h-none">
                   {shown.map((f) => {
                     const active = f.id === facility?.id
                     return (
