@@ -1,13 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { callGeminiJson, geminiErrorResponse } from '@/lib/gemini'
 
 export async function POST(req: NextRequest) {
   try {
     const { followUpStatus, userMessage, symptoms, toRemember, language, history } = await req.json()
-
-    const apiKey = process.env.GABAI_GEMINI_KEY || process.env.GEMINI_API_KEY
-    if (!apiKey) {
-      return NextResponse.json({ error: 'API key not configured' }, { status: 500 })
-    }
 
     const prompt = `
 You are a Filipino patient follow-up care advisor.
@@ -44,47 +40,11 @@ Respond ONLY in this JSON format:
 }
 `
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          temperature: 0.3
-        }
-      })
-    })
-
-    const data = await response.json()
-
-    if (!response.ok) {
-      console.error('Google API Error in Follow-up:', data)
-      const errStr = JSON.stringify(data)
-      const isQuota = errStr.includes('429') || errStr.includes('quota')
-      return NextResponse.json(
-        { error: isQuota ? 'quota_exceeded' : 'api_error', message: null },
-        { status: 200 }
-      )
-    }
-
-    const raw = data.candidates?.[0]?.content?.parts?.[0]?.text
-    if (!raw) {
-      throw new Error('No text returned from Gemini')
-    }
-
-    try {
-      const parsed = JSON.parse(raw)
-      return NextResponse.json(parsed)
-    } catch {
-      console.error('JSON parse error in followup. Raw response:', raw)
-      return NextResponse.json({ error: 'api_error', message: null }, { status: 200 })
-    }
-  } catch (err: unknown) {
-    console.error('Follow-up API exception:', err)
-    return NextResponse.json({ error: 'api_error', message: null }, { status: 200 })
+    const result = await callGeminiJson([{ text: prompt }], { temperature: 0.3 })
+    return NextResponse.json(result)
+  } catch (err) {
+    console.error('Follow-up API error:', err)
+    const { body, status } = geminiErrorResponse(err)
+    return NextResponse.json(body, { status })
   }
 }

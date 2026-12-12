@@ -1,12 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { callGeminiJson, geminiErrorResponse, type GeminiPart } from '@/lib/gemini'
 
 export async function POST(req: NextRequest) {
   try {
-    const apiKey = process.env.GABAI_GEMINI_KEY?.trim()
-    if (!apiKey) {
-      console.error('Missing GABAI_GEMINI_KEY in .env.local')
-      return NextResponse.json({ error: 'API key not configured' }, { status: 500 })
-    }
     
     const { recallInput, audioBase64, mimeType, script, language, history } = (await req.json()) as {
       recallInput?: string
@@ -60,7 +56,7 @@ Output MUST be valid JSON matching this schema:
 }
 `
 
-    const parts: any[] = [{ text: systemPrompt }]
+    const parts: GeminiPart[] = [{ text: systemPrompt }]
     
     if (audioBase64 && mimeType) {
       parts.push({
@@ -71,44 +67,11 @@ Output MUST be valid JSON matching this schema:
       })
     }
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        contents: [{ parts }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          temperature: 0.2
-        }
-      })
-    })
-
-    const data = await response.json()
-
-    if (!response.ok) {
-      console.error('Google API Error:', data)
-      return NextResponse.json({ 
-        error: 'Google API Error: ' + (data.error?.message || 'Unknown error')
-      }, { status: 500 })
-    }
-
-    const raw = data.candidates?.[0]?.content?.parts?.[0]?.text
-    if (!raw) {
-      throw new Error('No text returned from Gemini')
-    }
-
-    try {
-      const parsed = JSON.parse(raw)
-      return NextResponse.json(parsed)
-    } catch {
-      console.error('JSON parse error in recall. Raw response:', raw)
-      return NextResponse.json({ error: 'Failed to parse AI response' }, { status: 500 })
-    }
+    const result = await callGeminiJson(parts, { temperature: 0.2 })
+    return NextResponse.json(result)
   } catch (err) {
     console.error('Recall API error:', err)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    const { body, status } = geminiErrorResponse(err)
+    return NextResponse.json(body, { status })
   }
 }
