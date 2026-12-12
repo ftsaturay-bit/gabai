@@ -6,8 +6,8 @@ import { useGabAiStore, type CommutePlan } from '@/lib/store'
 import { FACILITIES, haversineKm, type Facility } from './facilities'
 import { DocumentChecklist } from './DocumentChecklist'
 
-import { CONDITIONS } from './conditions'
-import { SERVICES } from './services'
+import { CONDITIONS } from '@/lib/data/conditions'
+import { SERVICES } from '@/lib/data/services'
 import { REALITY_ESTIMATES } from './pgh_estimates'
 
 const SECONDARY_FILTERS = [

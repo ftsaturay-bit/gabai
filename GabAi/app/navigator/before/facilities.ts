@@ -1,4 +1,4 @@
-import { type ServiceType } from './services'
+import { type ServiceType } from '@/lib/data/services'
 
 export interface Facility {
   id: string
