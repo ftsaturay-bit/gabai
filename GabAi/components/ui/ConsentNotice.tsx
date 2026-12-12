@@ -3,6 +3,7 @@
 import { ShieldCheck } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button } from './Button'
+import { Card } from './Card'
 
 /** Shows a one-time consent card. Children render only after consent is given (remembered in localStorage). */
 export function ConsentNotice({
@@ -26,7 +27,7 @@ export function ConsentNotice({
   if (accepted) return <>{children}</>
 
   return (
-    <div className="rounded-2xl border border-brand-line bg-brand-card p-5">
+    <Card>
       <div className="flex gap-3">
         <ShieldCheck className="mt-0.5 shrink-0 text-brand-success" size={22} />
         <p className="text-sm text-brand-text/85">{message}</p>
@@ -41,6 +42,6 @@ export function ConsentNotice({
       >
         Sige, pumapayag ako
       </Button>
-    </div>
+    </Card>
   )
 }

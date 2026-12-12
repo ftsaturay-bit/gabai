@@ -20,7 +20,7 @@ export function StepShell({
 }) {
   return (
     <section className="animate-[stepIn_260ms_ease-out]">
-      <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-brand-primary sm:text-4xl">{title}</h1>
+      <h1 className="font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-brand-primary sm:text-[2.6rem]">{title}</h1>
       {subtitle && <p className="mt-2 max-w-2xl text-[15px] text-brand-text/70">{subtitle}</p>}
       <div className="mt-6">{children}</div>
       {(onBack || onNext) && (

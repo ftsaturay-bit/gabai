@@ -1,7 +1,29 @@
 import type { HTMLAttributes } from 'react'
 
-export function Card({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={`rounded-2xl border border-brand-line bg-brand-card p-5 ${className}`} {...props} />
+export type CardOptions = {
+  /** Clickable: lifts slightly on hover. */
+  interactive?: boolean
+  /** Chosen item: maroon outline. */
+  selected?: boolean
+  /** surface = white card with shadow; cream = item nested inside a white card. */
+  tone?: 'surface' | 'cream'
+}
+
+/** Card look as a class string, for buttons and links that should look like cards. */
+export function cardClass({ interactive, selected, tone = 'surface' }: CardOptions = {}): string {
+  return [
+    'rounded-2xl',
+    tone === 'surface' ? 'bg-brand-surface shadow-card' : 'bg-brand-bg',
+    interactive &&
+      'cursor-pointer transition-shadow motion-safe:transition-[box-shadow,transform] hover:shadow-card-hover motion-safe:hover:-translate-y-px',
+    selected && 'bg-brand-surface outline-[1.5px] outline-solid outline-brand-primary',
+  ]
+    .filter(Boolean)
+    .join(' ')
+}
+
+export function Card({ interactive, selected, tone, className = '', ...props }: HTMLAttributes<HTMLDivElement> & CardOptions) {
+  return <div className={`${cardClass({ interactive, selected, tone })} p-5 ${className}`} {...props} />
 }
 
 export function SectionLabel({ children }: { children: React.ReactNode }) {

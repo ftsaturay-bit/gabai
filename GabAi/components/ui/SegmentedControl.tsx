@@ -1,0 +1,48 @@
+'use client'
+
+/** A pill track of options with a white thumb on the chosen one. Scrolls sideways (no scrollbar) when narrow. */
+export function SegmentedControl<T extends string>({
+  options,
+  value,
+  onChange,
+  ariaLabel,
+  role = 'buttons',
+  className = '',
+}: {
+  options: { value: T; label: React.ReactNode }[]
+  value: T
+  onChange: (v: T) => void
+  ariaLabel: string
+  role?: 'tabs' | 'buttons'
+  className?: string
+}) {
+  const tabs = role === 'tabs'
+  return (
+    <div
+      role={tabs ? 'tablist' : 'group'}
+      aria-label={ariaLabel}
+      className={`no-scrollbar fade-x flex max-w-full overflow-x-auto ${className}`}
+    >
+      <div className="flex shrink-0 gap-1 rounded-full bg-brand-primary/[0.07] p-1">
+        {options.map((o) => {
+          const active = o.value === value
+          return (
+            <button
+              key={o.value}
+              type="button"
+              role={tabs ? 'tab' : undefined}
+              aria-selected={tabs ? active : undefined}
+              aria-pressed={tabs ? undefined : active}
+              onClick={() => onChange(o.value)}
+              className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-bold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary ${
+                active ? 'bg-brand-surface text-brand-primary shadow-card' : 'text-brand-text/65 hover:text-brand-text'
+              }`}
+            >
+              {o.label}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}

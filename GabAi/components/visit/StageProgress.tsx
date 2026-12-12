@@ -23,8 +23,8 @@ export function StageProgress({ loc, onStage }: { loc: VisitLocation; onStage: (
                 className="group w-full text-left"
               >
                 <span
-                  className={`block h-1.5 rounded-full transition-colors ${
-                    active || done ? 'bg-brand-primary' : 'bg-brand-line'
+                  className={`block h-2 rounded-full transition-colors ${
+                    active || done ? 'bg-brand-primary' : 'bg-brand-primary/10'
                   }`}
                 />
                 <span
