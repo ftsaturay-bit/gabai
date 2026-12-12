@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { useGabAiStore, type Encounter, type UserProfile } from '@/lib/store'
+import { useGabAiStore, type Encounter, type UserProfile } from '@/lib/legacyStore'
 
 export default function AlaalaKoPage() {
   const router = useRouter()

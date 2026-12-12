@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
-import { useGabAiStore } from '@/lib/store'
+import { useGabAiStore } from '@/lib/legacyStore'
 import { LegalNotice } from '../../components/LegalNotice'
 import { blobToBase64, getSupportedMimeType, createAudioVisualizer } from '@/lib/audioHelpers'
 

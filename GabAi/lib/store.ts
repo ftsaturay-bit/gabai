@@ -1,84 +1,6 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
-
-export interface DocumentScan {
-  imageBase64?: string
-  explanation: string
-  scannedAt: string
-}
-
-export interface CommuteLeg {
-  mode: string
-  instruction: string
-  fare: number
-}
-
-export interface CommutePlan {
-  totalTime: string
-  totalFare: number
-  legs: CommuteLeg[]
-}
-
-export interface Encounter {
-  id: string
-  createdAt: string
-  updatedAt: string
-  
-  // Phase 1: Before
-  needType?: 'diagnosis' | 'service' | null
-  symptoms: string // used as query
-  classification?: {
-    title: string
-    class: string
-    risk: 'none' | 'moderate' | 'high'
-  } | null
-  userLocation?: {
-    lat: number
-    lng: number
-    address?: string
-  }
-  selectedFacility?: any | null // Using any for now to avoid circular import, will refine if needed
-  commutePlan?: CommutePlan | null
-  checklist?: Record<string, boolean>
-
-  carePlan: {
-    facilityLevel: string
-    recommendedFacility: string
-    facilityAddress: string
-    facilityCoordinates: { lat: number; lng: number }
-    documentsChecklist: { item: string; howToGet: string }[]
-    commuteEstimate: string
-    queueEstimate: string
-    riskFlag: boolean
-    riskLevel: 'none' | 'moderate' | 'high'
-    riskMessage: string
-  } | null
-  script: string
-  encounterLog: { speaker: string; text: string }[]
-  toRemember: string[]
-  documentScans: DocumentScan[]
-  patientRights?: { right: string; how: string }[]
-  phase: 'before' | 'during' | 'after' | 'complete'
-  facilityId: string
-  referralTriggered: boolean
-  referralData?: {
-    isReferred: boolean
-    targetSpecialty: string
-    reason: string
-  } | null
-  followUpStatus: 'pending' | 'improving' | 'flagged'
-  communityRating?: {
-    waitTime: number
-    doctorHelpful: boolean
-    turnedAway: boolean
-    rating: number
-  }
-  stepState: {
-    before: Record<string, boolean>
-    during: Record<string, boolean>
-    after: Record<string, boolean>
-  }
-}
+import { createJSONStorage, persist } from 'zustand/middleware'
+import { migrateEncounterV1, newVisit, type Visit } from '@/lib/visit'
 
 export interface UserProfile {
   id: string
@@ -88,112 +10,85 @@ export interface UserProfile {
   onboardingComplete: boolean
 }
 
-interface GabAiStore {
+interface PersistedState {
   user: UserProfile | null
-  encounters: Encounter[]
-  currentEncounterId: string | null
-
-  // User actions
-  setUser: (user: UserProfile) => void
-  clearUser: () => void
-
-  // Encounter actions
-  createEncounter: () => string
-  updateEncounter: (id: string, data: Partial<Encounter>) => void
-  deleteEncounter: (id: string) => void
-  setCurrentEncounter: (id: string) => void
-
-  // Selectors
-  getCurrentEncounter: () => Encounter | null
-  getLatestEncounter: () => Encounter | null
-  getAllEncounters: () => Encounter[]
+  visits: Visit[]
+  activeVisitId: string | null
 }
+
+interface GabAiStore extends PersistedState {
+  setUser: (user: UserProfile) => void
+  startVisit: () => string
+  updateVisit: (id: string, patch: Partial<Visit>) => void
+  discardVisit: (id: string) => void
+  finishVisit: (id: string) => void
+  getActiveVisit: () => Visit | null
+}
+
+/* eslint-disable-next-line @typescript-eslint/no-explicit-any -- persisted v1 state is untyped */
+export function migrateStore(persisted: any, version: number): PersistedState {
+  if (version < 2) {
+    return {
+      user: persisted?.user ?? null,
+      visits: (persisted?.encounters ?? []).map(migrateEncounterV1),
+      activeVisitId: persisted?.currentEncounterId ?? null,
+    }
+  }
+  return persisted as PersistedState
+}
+
+const noopStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} }
 
 export const useGabAiStore = create<GabAiStore>()(
   persist(
     (set, get) => ({
       user: null,
-      encounters: [],
-      currentEncounterId: null,
+      visits: [],
+      activeVisitId: null,
 
       setUser: (user) => set({ user }),
-      clearUser: () => set({ user: null }),
 
-      createEncounter: () => {
-        const id = crypto.randomUUID()
-        const now = new Date().toISOString()
-        const encounter: Encounter = {
-          id,
-          createdAt: now,
-          updatedAt: now,
-          needType: undefined,
-          symptoms: '',
-          classification: undefined,
-          userLocation: undefined,
-          selectedFacility: null,
-          commutePlan: null,
-          checklist: {},
-          carePlan: null,
-          script: '',
-          encounterLog: [],
-          toRemember: [],
-          documentScans: [],
-          patientRights: [],
-          phase: 'before',
-          facilityId: '',
-          referralTriggered: false,
-          followUpStatus: 'pending',
-          stepState: {
-            before: {},
-            during: {},
-            after: {},
-          }
-        }
-        set((state) => ({
-          encounters: [...state.encounters, encounter],
-          currentEncounterId: id,
-        }))
-        return id
+      startVisit: () => {
+        const visit = newVisit()
+        set((s) => ({ visits: [...s.visits, visit], activeVisitId: visit.id }))
+        return visit.id
       },
 
-      updateEncounter: (id, data) => {
-        const now = new Date().toISOString()
-        set((state) => ({
-          encounters: state.encounters.map((e) =>
-            e.id === id ? { ...e, ...data, updatedAt: now } : e
-          ),
-        }))
-      },
-
-      deleteEncounter: (id) =>
-        set((state) => ({
-          encounters: state.encounters.filter((e) => e.id !== id),
-          currentEncounterId:
-            state.currentEncounterId === id ? null : state.currentEncounterId,
+      updateVisit: (id, patch) =>
+        set((s) => ({
+          visits: s.visits.map((v) => (v.id === id ? { ...v, ...patch, updatedAt: new Date().toISOString() } : v)),
         })),
 
-      setCurrentEncounter: (id) => set({ currentEncounterId: id }),
+      discardVisit: (id) =>
+        set((s) => ({
+          visits: s.visits.filter((v) => v.id !== id),
+          activeVisitId: s.activeVisitId === id ? null : s.activeVisitId,
+        })),
 
-      getCurrentEncounter: () => {
-        const { encounters, currentEncounterId } = get()
-        return encounters.find((e) => e.id === currentEncounterId) ?? null
+      finishVisit: (id) =>
+        set((s) => ({
+          visits: s.visits.map((v) =>
+            v.id === id ? { ...v, status: 'tapos', updatedAt: new Date().toISOString() } : v,
+          ),
+          activeVisitId: s.activeVisitId === id ? null : s.activeVisitId,
+        })),
+
+      getActiveVisit: () => {
+        const { visits, activeVisitId } = get()
+        return visits.find((v) => v.id === activeVisitId) ?? null
       },
-
-      getLatestEncounter: () => {
-        const { encounters } = get()
-        return encounters.length > 0 ? encounters[encounters.length - 1] : null
-      },
-
-      getAllEncounters: () => get().encounters,
     }),
     {
       name: 'gabai-storage',
-      version: 1,
-    }
-  )
+      version: 2,
+      storage: createJSONStorage(() => (typeof window === 'undefined' ? noopStorage : localStorage)),
+      partialize: (s): PersistedState => ({ user: s.user, visits: s.visits, activeVisitId: s.activeVisitId }),
+      migrate: migrateStore,
+    },
+  ),
 )
 
-/** Generate or retrieve a stable anonymous user ID from localStorage. */
+/** Stable anonymous user ID kept in localStorage. */
 export function getOrCreateUserId(): string {
   if (typeof window === 'undefined') return 'ssr-placeholder'
   const existing = localStorage.getItem('gabai-user-id')

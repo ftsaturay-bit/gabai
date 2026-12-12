@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { useGabAiStore, getOrCreateUserId } from '@/lib/store'
+import { useGabAiStore, getOrCreateUserId } from '@/lib/legacyStore'
 
 export default function OnboardingPage() {
   const router = useRouter()

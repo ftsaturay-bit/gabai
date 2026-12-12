@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
-import { useGabAiStore, type CommutePlan } from '@/lib/store'
+import { useGabAiStore, type CommutePlan } from '@/lib/legacyStore'
 import { FACILITIES, haversineKm, type Facility } from './facilities'
 import { DocumentChecklist } from './DocumentChecklist'
 

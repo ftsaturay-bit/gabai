@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
-import { useGabAiStore } from '@/lib/store'
+import { useGabAiStore } from '@/lib/legacyStore'
 
 interface CommunityFormState {
   waitTime: string
