@@ -35,7 +35,7 @@ export function NewVisitButton({ visit }: { visit: Visit }) {
       </Button>
       <dialog
         ref={dialog}
-        className="m-auto w-[min(92vw,420px)] rounded-2xl bg-brand-card p-6 text-brand-text backdrop:bg-black/40"
+        className="m-auto w-[min(92vw,420px)] rounded-2xl bg-brand-surface p-6 shadow-card-hover text-brand-text backdrop:bg-black/40"
       >
         <h2 className="font-heading text-xl font-bold text-brand-primary">Tapusin o itapon ang kasalukuyang bisita?</h2>
         <p className="mt-2 text-sm text-brand-text/75">

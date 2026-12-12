@@ -8,6 +8,7 @@ import { StepShell } from '@/components/ui/StepShell'
 import type { NeedResult, NeedType } from '@/lib/classify'
 import { useGabAiStore } from '@/lib/store'
 import type { StageProps } from '../StageSwitch'
+import { cardClass } from '@/components/ui/Card'
 
 const CHOICES: { type: NeedType; title: string; hint: string; icon: typeof Stethoscope; placeholder: string }[] = [
   {
@@ -92,9 +93,7 @@ export function StepKailangan({ visit, go }: StageProps) {
                 setText('')
                 setCheckedText('')
               }}
-              className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition-colors ${
-                active ? 'border-brand-primary bg-brand-soft' : 'border-brand-line bg-brand-card hover:border-brand-primary/40'
-              }`}
+              className={`flex items-start gap-3 p-4 text-left ${cardClass({ interactive: true, selected: active })}`}
             >
               <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${active ? 'bg-brand-primary text-white' : 'bg-brand-soft text-brand-primary'}`}>
                 <Icon size={20} />
@@ -139,7 +138,7 @@ export function StepKailangan({ visit, go }: StageProps) {
       <div className="mt-5 space-y-3" aria-live="polite">
         {result && checkedText === text.trim() && <ResultCard result={result} />}
         {notRecognized && (
-          <p className="rounded-2xl border border-brand-line bg-brand-card p-4 text-sm text-brand-text/80">
+          <p className={`p-4 text-sm text-brand-text/80 ${cardClass()}`}>
             Hindi namin ito nakilala. Puwede ka pa ring maghanap ng pasilidad sa susunod na hakbang.
           </p>
         )}

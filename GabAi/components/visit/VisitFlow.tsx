@@ -36,11 +36,15 @@ export function VisitFlow() {
   const loc = parseVisitLocation(params, visit.status)
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 pt-6 pb-10 sm:px-6 sm:pt-10">
-      <div className="mb-4 flex justify-end">
-        <NewVisitButton visit={visit} />
+    <main className="mx-auto w-full max-w-7xl px-4 pt-6 pb-10 sm:px-6 lg:pt-8">
+      <div className="mb-6 flex flex-col-reverse gap-4 lg:flex-row lg:items-start lg:gap-8">
+        <div className="min-w-0 flex-1">
+          <StageProgress loc={loc} onStage={go} />
+        </div>
+        <div className="self-end lg:self-start">
+          <NewVisitButton visit={visit} />
+        </div>
       </div>
-      <StageProgress loc={loc} onStage={go} />
       <div key={visitHref(loc)}>
         <StageSwitch loc={loc} visit={visit} go={go} />
       </div>
@@ -50,7 +54,7 @@ export function VisitFlow() {
 
 export function VisitSkeleton() {
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 pt-10 sm:px-6" aria-busy="true">
+    <main className="mx-auto w-full max-w-7xl px-4 pt-10 sm:px-6" aria-busy="true">
       <div className="h-2 w-full animate-pulse rounded-full bg-brand-line" />
       <div className="mt-10 h-10 w-2/3 animate-pulse rounded-xl bg-brand-line" />
       <div className="mt-6 h-40 w-full animate-pulse rounded-2xl bg-brand-line" />

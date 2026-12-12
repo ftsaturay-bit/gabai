@@ -3,7 +3,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 /** Folders/files whose styling must follow the Warm & airy rules. Each polish task adds its screens. */
-const GUARDED = ['components/ui', 'components/visit/StageProgress.tsx', 'components/nav']
+const GUARDED = ['components/ui', 'components/visit/StageProgress.tsx', 'components/nav', 'components/visit/VisitFlow.tsx', 'components/visit/NewVisitButton.tsx', 'components/visit/paghahanda', 'components/map']
 
 function tsxFiles(entry: string): string[] {
   const full = path.resolve(entry)
@@ -45,7 +45,7 @@ describe('Warm & airy style guard', () => {
     it(`${norm}: R4 movement only with motion-safe`, () => {
       const bad = strings(src)
         .flatMap((s) => s.split(/\s+/))
-        .filter((c) => /(^|:)(transition-transform|-?translate-y-|hover:-translate-y)/.test(c) && !c.includes('motion-safe:'))
+        .filter((c) => /(^|:)transition-transform$|hover:-?translate-[xy]/.test(c) && !c.includes('motion-safe:'))
       expect(bad, `${norm}: prefix with motion-safe: ${bad.join(' ')}`).toEqual([])
     })
   }

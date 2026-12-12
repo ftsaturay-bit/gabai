@@ -1,9 +1,12 @@
 'use client'
 
-import { Check, SlidersHorizontal } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, SlidersHorizontal } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { LeafletMap } from '@/components/map/LeafletMap'
+import { Button } from '@/components/ui/Button'
+import { cardClass } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
+import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { StepShell } from '@/components/ui/StepShell'
 import { SECONDARY_FILTERS, TRAVEL_SPEED_KM_PER_HR, rankFacilities, type PrimarySort, type RankedFacility } from '@/lib/facilities/rank'
 import { useGabAiStore } from '@/lib/store'
@@ -53,41 +56,51 @@ export function StepPupunta({ visit, go }: StageProps) {
     if (f) updateVisit(visit.id, { facility: toRef(f), commute: null })
   }
 
+  const back = () => go({ stage: 'paghahanda', step: 'kailangan' })
+  const next = () => go({ stage: 'paghahanda', step: 'paano' })
+
   return (
     <StepShell
       title="Saan pupunta"
       subtitle="Ilagay kung saan ka manggagaling para makita ang mga pasilidad na malapit at angkop sa iyo."
-      onBack={() => go({ stage: 'paghahanda', step: 'kailangan' })}
-      onNext={() => go({ stage: 'paghahanda', step: 'paano' })}
+      onBack={back}
+      onNext={next}
       nextDisabled={!facility}
+      hideFooterOnLg
+      aside={<LocationBar label={location?.label} onPick={(p) => setLocation(p.lat, p.lng, p.label)} />}
     >
-      <LocationBar label={location?.label} onPick={(p) => setLocation(p.lat, p.lng, p.label)} />
-
-      <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
-          <LeafletMap
-            center={location ? [location.lat, location.lng] : MANILA}
-            user={location}
-            markers={markers}
-            onMapClick={(lat, lng) => setLocation(lat, lng, 'Napiling lugar sa mapa')}
-            onMarkerClick={pick}
-            height={340}
-          />
-          {!location && <p className="mt-2 text-xs text-brand-text/60">Tip: i-tap ang mapa para ilagay ang lokasyon mo.</p>}
+      {/* Desktop: map and list share one height that fills the screen. */}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:h-[max(480px,calc(100dvh-19rem))] lg:grid-cols-[minmax(0,1fr)_440px]">
+        <div className="min-w-0">
+          <div className="h-[300px] lg:h-full">
+            <LeafletMap
+              center={location ? [location.lat, location.lng] : MANILA}
+              user={location}
+              markers={markers}
+              onMapClick={(lat, lng) => setLocation(lat, lng, 'Napiling lugar sa mapa')}
+              onMarkerClick={pick}
+              height="100%"
+            />
+          </div>
+          {!location && <p className="mt-2 text-xs text-brand-text/60 lg:hidden">Tip: i-tap ang mapa para ilagay ang lokasyon mo.</p>}
         </div>
 
-        <div>
+        <div className={`flex min-h-0 flex-col p-4 ${cardClass()}`}>
           {location ? (
             <>
-              <div className="flex gap-2 overflow-x-auto pb-1">
-                {SORTS.map((s) => (
-                  <Chip key={s.key} active={sort === s.key} onClick={() => setSort(s.key)}>
-                    {s.label}
-                  </Chip>
-                ))}
+              <div className="flex items-center gap-2">
+                <SegmentedControl
+                  ariaLabel="Ayusin ayon sa"
+                  options={SORTS.map((o) => ({ value: o.key, label: o.label }))}
+                  value={sort}
+                  onChange={setSort}
+                  className="min-w-0 flex-1"
+                />
                 <Chip active={showFilters || filters.length > 0} onClick={() => setShowFilters((v) => !v)}>
                   <span className="flex items-center gap-1">
-                    <SlidersHorizontal size={12} /> Filter{filters.length ? ` (${filters.length})` : ''}
+                    <SlidersHorizontal size={12} />
+                    <span className="sr-only">Filter</span>
+                    {filters.length ? filters.length : ''}
                   </span>
                 </Chip>
               </div>
@@ -105,13 +118,13 @@ export function StepPupunta({ visit, go }: StageProps) {
                 </div>
               )}
 
-              <p className="mt-4 text-xs font-semibold text-brand-text/55">{ranked.length} pasilidad</p>
+              <p className="mt-4 mb-2 text-xs font-semibold text-brand-text/55">{ranked.length} pasilidad</p>
               {ranked.length === 0 ? (
-                <p className="mt-2 rounded-2xl border border-brand-line bg-brand-card p-4 text-sm text-brand-text/75">
+                <p className={`p-4 text-sm text-brand-text/75 ${cardClass({ tone: 'cream' })}`}>
                   Walang tugma. Subukang tanggalin ang ilang filter o piliin ang &ldquo;Pinakamalapit&rdquo;.
                 </p>
               ) : (
-                <ul className="mt-2 max-h-[520px] space-y-2 overflow-y-auto pr-1">
+                <ul className="no-scrollbar fade-b min-h-0 flex-1 space-y-2 pb-6 lg:overflow-y-auto">
                   {shown.map((f) => {
                     const active = f.id === facility?.id
                     return (
@@ -120,12 +133,10 @@ export function StepPupunta({ visit, go }: StageProps) {
                           type="button"
                           aria-pressed={active}
                           onClick={() => pick(f.id)}
-                          className={`w-full rounded-2xl border-2 p-4 text-left transition-colors ${
-                            active ? 'border-brand-primary bg-brand-soft' : 'border-transparent bg-brand-card hover:border-brand-line'
-                          }`}
+                          className={`w-full p-4 text-left ${cardClass({ tone: 'cream', interactive: true, selected: active })}`}
                         >
                           <div className="flex items-start justify-between gap-3">
-                            <p className="font-bold leading-snug text-brand-text">{f.name}</p>
+                            <p className={`font-bold leading-snug ${active ? 'text-brand-primary' : 'text-brand-text'}`}>{f.name}</p>
                             {active && <Check size={18} className="shrink-0 text-brand-primary" />}
                           </div>
                           <p className="mt-0.5 text-xs text-brand-text/60">{f.address}</p>
@@ -147,10 +158,20 @@ export function StepPupunta({ visit, go }: StageProps) {
               )}
             </>
           ) : (
-            <p className="rounded-2xl border border-dashed border-brand-line p-6 text-sm text-brand-text/70">
+            <p className="my-auto p-6 text-center text-sm text-brand-text/70">
               Ilagay muna ang lokasyon mo — mag-type sa itaas, pindutin ang GPS, o i-tap ang mapa.
             </p>
           )}
+
+          {/* Desktop Back/Next live at the bottom of the list panel. */}
+          <div className="mt-3 hidden items-center justify-between gap-3 border-t border-brand-line pt-3 lg:flex">
+            <Button variant="ghost" onClick={back}>
+              <ArrowLeft size={16} /> Bumalik
+            </Button>
+            <Button onClick={next} disabled={!facility}>
+              Susunod <ArrowRight size={16} />
+            </Button>
+          </div>
         </div>
       </div>
     </StepShell>
@@ -158,5 +179,5 @@ export function StepPupunta({ visit, go }: StageProps) {
 }
 
 function Tag({ children }: { children: React.ReactNode }) {
-  return <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand-primary">{children}</span>
+  return <span className="rounded-full bg-brand-surface px-2 py-0.5 text-[11px] font-semibold text-brand-primary">{children}</span>
 }

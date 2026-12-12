@@ -5,6 +5,7 @@ import { StepShell } from '@/components/ui/StepShell'
 import { buildChecklist } from '@/lib/data/checklist'
 import { useGabAiStore } from '@/lib/store'
 import type { StageProps } from '../StageSwitch'
+import { cardClass } from '@/components/ui/Card'
 
 export function StepDadalhin({ visit, go }: StageProps) {
   const updateVisit = useGabAiStore((s) => s.updateVisit)
@@ -29,8 +30,8 @@ export function StepDadalhin({ visit, go }: StageProps) {
           return (
             <li
               key={item.id}
-              className={`flex gap-3 rounded-2xl border p-4 transition-colors ${
-                done ? 'border-brand-success/40 bg-brand-success/10' : 'border-brand-line bg-brand-card'
+              className={`flex gap-3 p-4 transition-colors ${cardClass()} ${
+                done ? 'bg-brand-success/10 shadow-none outline outline-brand-success/30' : ''
               }`}
             >
               <input

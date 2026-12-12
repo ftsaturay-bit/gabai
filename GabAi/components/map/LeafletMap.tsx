@@ -31,7 +31,8 @@ export function LeafletMap({
   route?: [number, number][]
   onMapClick?: (lat: number, lng: number) => void
   onMarkerClick?: (id: string) => void
-  height?: number
+  /** Pixels, or any CSS height such as "100%". */
+  height?: number | string
 }) {
   const el = useRef<HTMLDivElement>(null)
   const map = useRef<Leaflet>(null)
@@ -136,14 +137,14 @@ export function LeafletMap({
 
   if (failed) {
     return (
-      <div className="flex items-center justify-center rounded-2xl border border-brand-line bg-brand-card p-6 text-sm text-brand-text/70" style={{ height }}>
+      <div className="flex items-center justify-center rounded-2xl bg-brand-surface p-6 text-sm text-brand-text/70 shadow-card" style={{ height }}>
         Hindi ma-load ang mapa. Puwede ka pa ring pumili sa listahan.
       </div>
     )
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-brand-line" style={{ height }}>
+    <div className="relative overflow-hidden rounded-2xl shadow-card" style={{ height }}>
       <div ref={el} className="h-full w-full" />
       {hint && (
         <div className="pointer-events-none absolute inset-0 z-[500] flex items-center justify-center bg-black/35 text-sm font-semibold text-white">

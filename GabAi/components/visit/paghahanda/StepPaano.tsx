@@ -4,7 +4,7 @@ import { Bus, Footprints, Loader2, TrainFront, type LucideIcon } from 'lucide-re
 import { useCallback, useEffect, useState } from 'react'
 import { LeafletMap } from '@/components/map/LeafletMap'
 import { Button } from '@/components/ui/Button'
-import { Card, SectionLabel } from '@/components/ui/Card'
+import { Card, SectionLabel, cardClass } from '@/components/ui/Card'
 import { StepShell } from '@/components/ui/StepShell'
 import { useGabAiStore } from '@/lib/store'
 import type { CommutePlan } from '@/lib/visit'
@@ -105,7 +105,7 @@ export function StepPaano({ visit, go }: StageProps) {
               {commute.legs.map((leg, i) => {
                 const Icon = MODE_ICON[leg.mode] ?? Bus
                 return (
-                  <li key={i} className="flex gap-3 rounded-2xl bg-brand-card p-4">
+                  <li key={i} className={`flex gap-3 p-4 ${cardClass()}`}>
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-primary">
                       <Icon size={18} />
                     </span>

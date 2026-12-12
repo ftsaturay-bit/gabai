@@ -9,7 +9,7 @@ export function StageProgress({ loc, onStage }: { loc: VisitLocation; onStage: (
     { stage: 'pag-uwi' },
   ]
   return (
-    <div className="mb-8">
+    <div>
       <ol className="grid grid-cols-3 gap-2">
         {STAGES.map((stage, i) => {
           const done = i < current
