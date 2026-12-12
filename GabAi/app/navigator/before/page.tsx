@@ -3,12 +3,12 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { useGabAiStore, type CommutePlan } from '@/lib/legacyStore'
-import { FACILITIES, haversineKm, type Facility } from './facilities'
+import { FACILITIES, haversineKm, type Facility } from '@/lib/data/facilities'
 import { DocumentChecklist } from './DocumentChecklist'
 
 import { CONDITIONS } from '@/lib/data/conditions'
 import { SERVICES } from '@/lib/data/services'
-import { REALITY_ESTIMATES } from './pgh_estimates'
+import { REALITY_ESTIMATES } from '@/lib/data/pghEstimates'
 
 const SECONDARY_FILTERS = [
   { key: 'philhealth', label: 'PhilHealth Accredited', field: 'isPhilHealthAccredited' },
