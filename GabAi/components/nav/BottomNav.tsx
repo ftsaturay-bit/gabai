@@ -9,7 +9,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Pangunahing menu"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-brand-line bg-brand-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 bg-brand-surface/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_14px_rgba(81,4,0,0.06)] backdrop-blur md:hidden"
     >
       <ul className="grid grid-cols-3">
         {NAV_ITEMS.map(({ label, href, icon: Icon, danger }) => {
@@ -24,8 +24,8 @@ export function BottomNav() {
                 }`}
               >
                 <span
-                  className={`flex h-8 w-12 items-center justify-center rounded-full ${
-                    danger ? 'bg-brand-danger text-white' : active ? 'bg-brand-soft' : ''
+                  className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors ${
+                    active ? (danger ? 'bg-brand-danger text-white' : 'bg-brand-primary text-white') : ''
                   }`}
                 >
                   <Icon size={20} />

@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh bg-brand-bg font-body text-brand-text">
         <SiteHeader />
         <div className="pb-24 md:pb-0">{children}</div>
-        <footer className="mx-auto hidden max-w-6xl px-6 py-8 text-sm text-brand-text/60 md:block">
+        <footer className="mx-auto hidden max-w-7xl px-6 py-8 text-sm text-brand-text/60 md:block">
           <Link href="/about" className="underline-offset-4 hover:underline">
             Tungkol sa GabAI
           </Link>
