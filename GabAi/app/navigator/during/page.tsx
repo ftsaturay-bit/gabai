@@ -181,7 +181,7 @@ function RecallAssistantSection() {
       if (localStorage.getItem('gabai-voice-consent') === 'true') {
         setConsentGiven(true)
       }
-      const SpeechRecognition = window.SpeechRecognition || (window as any).webkitSpeechRecognition
+      const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
       if (SpeechRecognition) {
         recognitionRef.current = new SpeechRecognition()
         recognitionRef.current.continuous = true

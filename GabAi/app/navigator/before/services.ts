@@ -5,11 +5,12 @@ export type ServiceType =
   | 'Chest X-Ray (CXR)' | 'Abdominal Ultrasound' | 'Pelvic Ultrasound' | 'OB Ultrasound' | 'ECG/EKG'
   | '2D Echo' | 'Treadmill Stress Test' | 'CT Scan' | 'MRI' | 'Mammogram' | 'Pap Smear' | 'Sputum AFB (TB Test)'
   | 'Blood Culture' | 'Urine Culture' | 'Biopsy'
+  | 'Lipid Profile' | 'Thyroid Panel' | 'Liver Function Test' | 'Drug Test'
 
   // Outpatient Consultation
   | 'General Medicine' | 'Internal Medicine' | 'Pediatrics' | 'OB-GYN' | 'Surgery' | 'Orthopedics'
   | 'Neurology' | 'Neurosurgery' | 'Cardiology' | 'Pulmonology' | 'Nephrology' | 'Endocrinology' | 'Oncology'
-  | 'Dermatology' | 'Ophthalmology' | 'ENT' | 'Psychiatry' | 'Infectious Disease'
+  | 'Dermatology' | 'Ophthalmology' | 'ENT' | 'Urology' | 'Psychiatry' | 'Infectious Disease'
   | 'Rehabilitation Medicine' | 'Dental / Oral Health' | 'Nutrition & Dietetics' | 'Family Medicine'
 
   // Procedures & Treatments

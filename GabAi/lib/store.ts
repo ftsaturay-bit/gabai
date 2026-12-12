@@ -25,13 +25,13 @@ export interface Encounter {
   updatedAt: string
   
   // Phase 1: Before
-  needType?: 'diagnosis' | 'service'
+  needType?: 'diagnosis' | 'service' | null
   symptoms: string // used as query
   classification?: {
     title: string
     class: string
     risk: 'none' | 'moderate' | 'high'
-  }
+  } | null
   userLocation?: {
     lat: number
     lng: number
