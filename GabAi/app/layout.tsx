@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
-import Sidebar from './components/Sidebar'
+import { BottomNav } from '@/components/nav/BottomNav'
+import { SiteHeader } from '@/components/nav/SiteHeader'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'GabAI — Health Navigation Guide',
-  description: 'Navigate the Philippine healthcare system with confidence. Guided by AI.',
+  title: 'GabAI — Gabay sa Bawat Bisita',
+  description: 'Gabay ng pasyente sa paghahanda, konsulta, at pag-uwi — para sa mga health center at ospital sa Metro Manila.',
 }
 
 export const viewport: Viewport = {
@@ -16,22 +17,24 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="fil">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Merriweather:ital,wght@1,700&family=Open+Sans:wght@800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body>
-        <div className="layout-root">
-          <Sidebar />
-          <div className="page-wrapper">
-            {children}
-          </div>
-        </div>
+      <body className="min-h-dvh bg-brand-bg font-body text-brand-text">
+        <SiteHeader />
+        <div className="pb-24 md:pb-0">{children}</div>
+        <footer className="mx-auto hidden max-w-6xl px-6 py-8 text-sm text-brand-text/60 md:block">
+          <Link href="/about" className="underline-offset-4 hover:underline">
+            Tungkol sa GabAI
+          </Link>
+        </footer>
+        <BottomNav />
       </body>
     </html>
   )

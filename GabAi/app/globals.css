@@ -6,6 +6,13 @@
   --color-brand-bg: #f2ecdc;
   --color-brand-success: #868859;
   --color-brand-sidebar: #2a2f18;
+  --color-brand-warning: #b07c39;
+  --color-brand-danger: #b3261e;
+  --color-brand-card: #fbf8f1;
+  --color-brand-line: rgba(61, 27, 17, 0.12);
+  --color-brand-soft: rgba(81, 4, 0, 0.06);
+  --font-heading: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -917,4 +924,11 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+@keyframes stepIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
