@@ -65,7 +65,7 @@
 **Interfaces:**
 - Consumes: nothing from Task 1.
 - Produces:
-  - `Reveal({ children, delay?: number, className?: string })` — client component; `motion.div` fading/rising 16px in with `whileInView`, `viewport={{ once: true, amount: 0.2 }}`; when `useReducedMotion()` is true renders a plain `div` (no initial hidden state).
+  - `Reveal({ children, delay?: number, className?: string })` — client component; `motion.div` fading/rising 16px in with `whileInView`, `viewport={{ once: true, amount: 0.2 }}`; when `useReducedMotion()` is true renders a plain `div` (no initial hidden state). Both branches carry `data-reveal`.
   - `PhoneFrame({ src: string; alt: string; priority?: boolean; tilt?: boolean; className?: string })` — dark rounded frame (~9:19.5), `next/image` inside with `sizes="(min-width: 1024px) 320px, 240px"`; when `tilt` and motion allowed, rotate from -4° to 0° using `useScroll`/`useTransform` over the first 400px of page scroll.
 
 - [ ] **Step 1:** Implement both components (presentational; no unit tests — Vitest runs in node without DOM).
