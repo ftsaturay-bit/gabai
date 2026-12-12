@@ -1,31 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { callGeminiJson, geminiErrorResponse, type GeminiPart } from '@/lib/gemini'
+import { readJson, validateRecallRequest } from '@/lib/requests'
 
 export async function POST(req: NextRequest) {
+  const v = validateRecallRequest(await readJson(req))
+  if (!v.ok) return NextResponse.json({ error: v.error }, { status: 400 })
+  const { text: recallInput, audio, language, history } = v
   try {
-    
-    const { recallInput, audioBase64, mimeType, script, language, history } = (await req.json()) as {
-      recallInput?: string
-      audioBase64?: string
-      mimeType?: string
-      script?: string
-      language?: string
-      history?: any[]
-    }
-
     const systemPrompt = `
 You are a highly capable Philippine medical instruction parser.
 Your job is to listen to the patient's raw audio recording (if provided) and read their text notes (if any) from their clinic visit.
 You must accurately transcribe the audio and reconstruct their notes into clear, structured, actionable instructions.
 
 Context Memory (Alaala Ko):
-- Previous Encounters: ${JSON.stringify(history || [])}
+- Previous Encounters: ${JSON.stringify(history)}
 Use this history to understand if the patient is referring to previous medications or follow-up symptoms.
 
 Inputs:
 - Patient's Raw Text Notes (from Voice-to-Text UI): "${recallInput || 'None'}"
-- Audio Recording: ${audioBase64 ? 'Provided' : 'None'}
-- Original Script / Context (What they planned to ask): "${script || 'None'}"
+- Audio Recording: ${audio ? 'Provided' : 'None'}
 - Preferred Language: ${language === 'english' ? 'English' : 'Filipino/Taglish'}
 
 Instructions:
@@ -58,14 +51,7 @@ Output MUST be valid JSON matching this schema:
 
     const parts: GeminiPart[] = [{ text: systemPrompt }]
     
-    if (audioBase64 && mimeType) {
-      parts.push({
-        inlineData: {
-          mimeType: mimeType,
-          data: audioBase64
-        }
-      })
-    }
+    if (audio) parts.push({ inlineData: { mimeType: audio.mimeType, data: audio.data } })
 
     const result = await callGeminiJson(parts, { temperature: 0.2 })
     return NextResponse.json(result)

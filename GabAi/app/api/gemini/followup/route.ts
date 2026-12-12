@@ -1,16 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { callGeminiJson, geminiErrorResponse } from '@/lib/gemini'
+import { MAX_NEED_TEXT, cleanHistory, cleanLanguage, cleanText, readJson } from '@/lib/requests'
 
 export async function POST(req: NextRequest) {
   try {
-    const { followUpStatus, userMessage, symptoms, toRemember, language, history } = await req.json()
+    const b = await readJson(req)
+    const followUpStatus = ['improving', 'same', 'worse'].includes(b.followUpStatus) ? b.followUpStatus : null
+    if (!followUpStatus) return NextResponse.json({ error: 'Pumili ng kalagayan.' }, { status: 400 })
+    const userMessage = cleanText(b.userMessage, 1000)
+    const symptoms = cleanText(b.symptoms, MAX_NEED_TEXT)
+    const toRemember = Array.isArray(b.toRemember) ? b.toRemember.slice(0, 20).map((t: unknown) => cleanText(t, 200)) : []
+    const language = cleanLanguage(b.language)
+    const history = cleanHistory(b.history)
 
     const prompt = `
 You are a Filipino patient follow-up care advisor.
 A patient recently visited a health facility and is now checking in on their recovery status.
 
 Context Memory (Alaala Ko):
-- Previous Encounters: ${JSON.stringify(history || [])}
+- Previous Encounters: ${JSON.stringify(history)}
 Use this history to see if they have recurring issues.
 
 Patient context:
@@ -30,7 +38,7 @@ Rules:
 - Keep message under 3 sentences.
 - Keep recommendedAction under 2 sentences.
 
-Output language: ${language ?? 'Filipino/Taglish'}
+Output language: ${language === 'english' ? 'English' : 'Filipino/Taglish'}
 
 Respond ONLY in this JSON format:
 {

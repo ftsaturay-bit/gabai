@@ -38,7 +38,7 @@ export function LeafletMap({
   const L = useRef<Leaflet>(null)
   const layer = useRef<Leaflet>(null)
   const handlers = useRef({ onMapClick, onMarkerClick })
-  const [hint, setHint] = useState(false)
+  const [hint, setHint] = useState<string | null>(null)
   const [failed, setFailed] = useState(false)
   const [ready, setReady] = useState(false)
 
@@ -52,7 +52,24 @@ export function LeafletMap({
       .then((lib) => {
         if (cancelled || !el.current || map.current) return
         L.current = lib
-        const m = lib.map(el.current, { scrollWheelZoom: false, zoomControl: false }).setView(center, zoom)
+        // On phones one finger scrolls the page; the map pans only after a tap on it. Pinch still zooms.
+        const touch = Boolean(lib.Browser.mobile)
+        const m = lib.map(el.current, { scrollWheelZoom: false, zoomControl: false, dragging: !touch }).setView(center, zoom)
+        const showHint = (text: string) => {
+          setHint(text)
+          clearTimeout(hintTimer)
+          hintTimer = setTimeout(() => setHint(null), 1500)
+        }
+        if (touch) {
+          m.on('click', () => m.dragging.enable())
+          el.current.addEventListener(
+            'touchmove',
+            (e: TouchEvent) => {
+              if (e.touches.length === 1 && !m.dragging.enabled()) showHint('I-tap muna ang mapa para galawin ito')
+            },
+            { passive: true },
+          )
+        }
         lib.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(m)
         lib.control.zoom({ position: 'bottomright' }).addTo(m)
         m.on('click', (e: { latlng: { lat: number; lng: number } }) => handlers.current.onMapClick?.(e.latlng.lat, e.latlng.lng))
@@ -64,9 +81,7 @@ export function LeafletMap({
               if (e.deltaY < 0) m.zoomIn()
               else m.zoomOut()
             } else {
-              setHint(true)
-              clearTimeout(hintTimer)
-              hintTimer = setTimeout(() => setHint(false), 1500)
+              showHint('Pindutin ang Ctrl para mag-zoom')
             }
           },
           { passive: false },
@@ -132,7 +147,7 @@ export function LeafletMap({
       <div ref={el} className="h-full w-full" />
       {hint && (
         <div className="pointer-events-none absolute inset-0 z-[500] flex items-center justify-center bg-black/35 text-sm font-semibold text-white">
-          Pindutin ang Ctrl para mag-zoom
+          {hint}
         </div>
       )}
     </div>

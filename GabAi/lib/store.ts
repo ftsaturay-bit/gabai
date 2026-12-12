@@ -30,14 +30,45 @@ export function migrateStore(persisted: any, version: number): PersistedState {
   if (version < 2) {
     return {
       user: persisted?.user ?? null,
-      visits: (persisted?.encounters ?? []).map(migrateEncounterV1),
+      visits: (Array.isArray(persisted?.encounters) ? persisted.encounters : []).flatMap((e: unknown) => {
+        if (!e || typeof e !== 'object') return []
+        try {
+          return [migrateEncounterV1(e)]
+        } catch {
+          return []
+        }
+      }),
       activeVisitId: persisted?.currentEncounterId ?? null,
     }
   }
-  return persisted as PersistedState
+  return {
+    user: persisted?.user ?? null,
+    visits: Array.isArray(persisted?.visits) ? persisted.visits : [],
+    activeVisitId: persisted?.activeVisitId ?? null,
+  }
 }
 
 const noopStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} }
+
+/** localStorage when it works; a no-op store on the server or when site data is blocked. */
+function safeStorage() {
+  if (typeof window === 'undefined') return noopStorage
+  try {
+    window.localStorage.getItem('gabai-storage')
+    return window.localStorage
+  } catch {
+    return noopStorage
+  }
+}
+
+// Set once loading finishes, whether it worked or failed, so screens never wait forever.
+let hydrationDone = false
+const hydrationListeners = new Set<() => void>()
+export const isHydrated = () => hydrationDone
+export function onHydrated(cb: () => void): () => void {
+  hydrationListeners.add(cb)
+  return () => hydrationListeners.delete(cb)
+}
 
 export const useGabAiStore = create<GabAiStore>()(
   persist(
@@ -81,7 +112,16 @@ export const useGabAiStore = create<GabAiStore>()(
     {
       name: 'gabai-storage',
       version: 2,
-      storage: createJSONStorage(() => (typeof window === 'undefined' ? noopStorage : localStorage)),
+      storage: createJSONStorage(safeStorage),
+      onRehydrateStorage: () => (_state, error) => {
+        if (error) {
+          console.warn('[store] Could not load saved data, starting fresh:', error)
+          // Deferred: with sync storage this runs before useGabAiStore is assigned.
+          queueMicrotask(() => useGabAiStore.setState({ user: null, visits: [], activeVisitId: null }))
+        }
+        hydrationDone = true
+        hydrationListeners.forEach((l) => l())
+      },
       partialize: (s): PersistedState => ({ user: s.user, visits: s.visits, activeVisitId: s.activeVisitId }),
       migrate: migrateStore,
     },

@@ -1,22 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { callGeminiJson, geminiErrorResponse } from '@/lib/gemini'
+import { MAX_NEED_TEXT, cleanHistory, cleanLanguage, cleanText, readJson } from '@/lib/requests'
 
 export async function POST(req: NextRequest) {
   try {
 
-    const { symptoms, facilityLevel, philHealth, language, history } = (await req.json()) as {
-      symptoms: string
-      facilityLevel: string
-      philHealth: string
-      language: string
-      history?: any[]
-    }
+    const b = await readJson(req)
+    const symptoms = cleanText(b.symptoms, MAX_NEED_TEXT)
+    const facilityLevel = cleanText(b.facilityLevel, 200)
+    const philHealth = ['member', 'not a member', 'not sure'].includes(b.philHealth) ? b.philHealth : 'not sure'
+    const language = cleanLanguage(b.language)
+    const history = cleanHistory(b.history)
 
     const systemPrompt = `
 You are a Philippine Patient Rights legal advocate. Your job is to generate 3 to 5 highly relevant patient rights based on the user's specific context and the Philippine healthcare system, with the exact legal basis for each right.
 
 Context Memory (Alaala Ko):
-- Previous Encounters: ${JSON.stringify(history || [])}
+- Previous Encounters: ${JSON.stringify(history)}
 Use this history to see if they are returning for the same issue and if they have recurring rights (like right to follow-up).
 
 User context:

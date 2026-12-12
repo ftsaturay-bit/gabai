@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { classifyLocal, isUrgent } from '@/lib/classify'
+import { classifyLocal, finishAiResult, isUrgent } from '@/lib/classify'
 
 describe('classifyLocal', () => {
   it('matches a Filipino alias to its condition', () => {
@@ -43,5 +43,18 @@ describe('classifyLocal keeps common matches', () => {
     ['kagat ng aso', 'Rabies Exposure'],
   ])('%s → %s', (input, label) => {
     expect(classifyLocal('diagnosis', input)?.title).toContain(label)
+  })
+})
+
+describe('finishAiResult', () => {
+  const ai = { recognized: true, title: 'Ubo', department: 'IM', careLevel: 'Primary/BHC', urgent: false }
+  it('returns null when the AI does not recognize harmless text', () => {
+    expect(finishAiResult({ ...ai, recognized: false }, 'diagnosis', 'asdf')).toBeNull()
+  })
+  it('still flags urgent text the AI did not recognize', () => {
+    expect(finishAiResult({ ...ai, recognized: false }, 'diagnosis', 'bigla nawalan ng malay si lola')?.urgent).toBe(true)
+  })
+  it('throws on an incomplete AI result', () => {
+    expect(() => finishAiResult({ ...ai, title: '' }, 'diagnosis', 'ubo')).toThrow()
   })
 })

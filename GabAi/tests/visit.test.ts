@@ -64,3 +64,12 @@ describe('migrateEncounterV1', () => {
     expect(v.status).toBe('paghahanda')
   })
 })
+
+describe('migrateEncounterV1 edge cases', () => {
+  it('keeps v1 high risk as urgent', () => {
+    expect(migrateEncounterV1({ ...V1, classification: { ...V1.classification, risk: 'high' } }).need.result?.urgent).toBe(true)
+  })
+  it('drops a facility without coordinates', () => {
+    expect(migrateEncounterV1({ ...V1, selectedFacility: { id: 'h1', name: 'X' } }).facility).toBeNull()
+  })
+})

@@ -49,3 +49,11 @@ describe('buildChecklist', () => {
     expect(ids).not.toContain('bluecard')
   })
 })
+
+describe('rankFacilities with unrecognized text', () => {
+  it('best sort falls back to the full list when nothing scores', () => {
+    const list = rankFacilities({ origin: PGH, need: { text: 'asdf', result: null }, sort: 'best', filters: [] })
+    expect(list.length).toBe(FACILITIES.length)
+    expect(list[0].distKm).toBeLessThanOrEqual(list[1].distKm)
+  })
+})

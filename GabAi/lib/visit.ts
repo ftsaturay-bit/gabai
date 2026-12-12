@@ -97,13 +97,15 @@ const FACILITY_TYPES = ['Hospital', 'BHC', 'Clinic'] as const
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- v1 data is untyped localStorage */
 export function migrateEncounterV1(e: any): Visit {
-  const base = newVisit(e?.createdAt ? new Date(e.createdAt) : new Date())
+  const created = e?.createdAt ? new Date(e.createdAt) : new Date()
+  const base = newVisit(Number.isNaN(created.getTime()) ? new Date() : created)
   const f = e?.selectedFacility
+  const hasCoords = f && Number.isFinite(Number(f.lat)) && Number.isFinite(Number(f.lng)) && f.lat !== null && f.lng !== null
   const c = e?.classification
   return {
     ...base,
     id: e?.id ?? base.id,
-    updatedAt: e?.updatedAt ?? base.updatedAt,
+    updatedAt: typeof e?.updatedAt === 'string' && !Number.isNaN(Date.parse(e.updatedAt)) ? e.updatedAt : base.updatedAt,
     status: PHASE_TO_STATUS[e?.phase] ?? 'paghahanda',
     need: {
       type: e?.needType === 'diagnosis' || e?.needType === 'service' ? e.needType : null,
@@ -113,13 +115,13 @@ export function migrateEncounterV1(e: any): Visit {
             title: c.title ?? '',
             department: c.class ?? '',
             careLevel: c.risk ?? '',
-            urgent: false,
+            urgent: c.risk === 'high' || Boolean(e?.carePlan?.riskFlag),
             source: 'local',
           }
         : null,
     },
     location: e?.userLocation ? { lat: e.userLocation.lat, lng: e.userLocation.lng, label: e.userLocation.address } : null,
-    facility: f
+    facility: hasCoords
       ? {
           id: String(f.id ?? ''),
           name: f.name ?? '',
@@ -132,13 +134,13 @@ export function migrateEncounterV1(e: any): Visit {
     commute: e?.commutePlan ?? null,
     checklist: e?.checklist ?? {},
     rights: Array.isArray(e?.patientRights) && e.patientRights.length ? e.patientRights : null,
-    instructions: (e?.toRemember ?? []).map((text: string) => ({ category: 'Iba pa', text, confidence: 'clear' })),
+    instructions: (Array.isArray(e?.toRemember) ? e.toRemember : []).filter((t: unknown) => typeof t === 'string').map((text: string) => ({ category: 'Iba pa', text, confidence: 'clear' })),
     referral:
       e?.referralTriggered && e?.referralData
         ? { specialty: e.referralData.targetSpecialty ?? '', reason: e.referralData.reason ?? '' }
         : null,
-    scans: (e?.documentScans ?? []).map((s: any) => ({
-      explanation: s.explanation ?? '',
+    scans: (Array.isArray(e?.documentScans) ? e.documentScans : []).filter(Boolean).map((s: any) => ({
+      explanation: String(s.explanation ?? ''),
       flags: [],
       scannedAt: s.scannedAt ?? base.createdAt,
     })),

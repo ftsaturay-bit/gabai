@@ -46,3 +46,28 @@ describe('migrateStore', () => {
     expect(out.activeVisitId).toBe('a')
   })
 })
+
+describe('migrateStore with damaged v1 data', () => {
+  it('drops or repairs bad encounters instead of throwing', () => {
+    const out = migrateStore(
+      { encounters: [{ id: 'bad', createdAt: 'garbage', toRemember: 'x', documentScans: 5 }, null, { id: 'ok', symptoms: 'ubo' }] },
+      1,
+    )
+    expect(out.visits.map((v) => v.id)).toEqual(['bad', 'ok'])
+    expect(out.visits[0].instructions).toEqual([])
+    expect(out.visits[0].scans).toEqual([])
+    expect(Number.isNaN(Date.parse(out.visits[0].createdAt))).toBe(false)
+  })
+
+  it('survives encounters that is not an array', () => {
+    expect(migrateStore({ encounters: 'nope' }, 1).visits).toEqual([])
+    expect(migrateStore(null, 1).visits).toEqual([])
+  })
+})
+
+describe('hydration flag', () => {
+  it('reports finished after the persisted store loads, even without localStorage', async () => {
+    const { isHydrated } = await import('@/lib/store')
+    expect(isHydrated()).toBe(true)
+  })
+})

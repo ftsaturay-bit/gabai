@@ -80,5 +80,7 @@ export function rankFacilities(args: {
   if (sort === 'free') return scored.filter(isFreeOrSubsidized).sort((a, b) => a.distKm - b.distKm)
 
   const hasNeed = Boolean(need.text.trim() || need.result)
-  return (hasNeed ? scored.filter((f) => f.score > 0) : scored).sort((a, b) => b.score - a.score || a.distKm - b.distKm)
+  const matched = hasNeed ? scored.filter((f) => f.score > 0) : scored
+  // Text that matches nothing (e.g. "asdf") gets the full list, nearest first, not an empty one.
+  return (matched.length ? matched : scored).sort((a, b) => b.score - a.score || a.distKm - b.distKm)
 }

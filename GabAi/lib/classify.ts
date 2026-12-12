@@ -107,3 +107,18 @@ export function classifyLocal(type: NeedType, text: string): NeedResult | null {
   }
   return null
 }
+
+export type AiClassification = { recognized: boolean; title: string; department: string; careLevel: string; urgent: boolean }
+
+/** Turns the AI's answer into a result. Urgent text always gets a result, even when the AI does not recognize it. */
+export function finishAiResult(ai: AiClassification | null, type: NeedType, text: string): NeedResult | null {
+  if (ai?.recognized === false) return isUrgent(null, text) ? classifyLocal(type, text) : null
+  if (!ai?.title || !ai?.department || !ai?.careLevel) throw new Error('Incomplete AI result')
+  return {
+    title: ai.title,
+    department: ai.department,
+    careLevel: ai.careLevel,
+    urgent: Boolean(ai.urgent) || isUrgent(matchCondition(text), text),
+    source: 'ai',
+  }
+}
