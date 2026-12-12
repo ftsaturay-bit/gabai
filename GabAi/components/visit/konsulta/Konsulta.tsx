@@ -2,6 +2,7 @@
 
 import { ArrowRight, FileText, MessageSquareText, Scale } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { useGabAiStore } from '@/lib/store'
 import type { KonsultaTab } from '@/lib/visitNav'
 import type { StageProps } from '../StageSwitch'
@@ -21,32 +22,28 @@ export function Konsulta({ visit, go, tab }: StageProps & { tab: KonsultaTab }) 
 
   return (
     <section className="animate-[stepIn_260ms_ease-out]">
-      <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-brand-primary sm:text-4xl">
+      <h1 className="font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-brand-primary sm:text-[2.6rem]">
         {current.label}
       </h1>
       {visit.facility && <p className="mt-2 text-[15px] text-brand-text/70">Sa {visit.facility.name}</p>}
 
-      <div role="tablist" aria-label="Sa Konsulta" className="mt-5 -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
-        {TABS.map(({ key, label, icon: Icon }) => {
-          const active = key === tab
-          return (
-            <button
-              key={key}
-              role="tab"
-              aria-selected={active}
-              type="button"
-              onClick={() => go({ stage: 'konsulta', tab: key })}
-              className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-colors ${
-                active ? 'bg-brand-primary text-white' : 'bg-brand-card text-brand-text hover:bg-brand-soft'
-              }`}
-            >
+      <SegmentedControl
+        role="tabs"
+        ariaLabel="Sa Konsulta"
+        className="mt-5"
+        value={tab}
+        onChange={(key) => go({ stage: 'konsulta', tab: key })}
+        options={TABS.map(({ key, label, icon: Icon }) => ({
+          value: key,
+          label: (
+            <>
               <Icon size={16} /> {label}
-            </button>
-          )
-        })}
-      </div>
+            </>
+          ),
+        }))}
+      />
 
-      <div role="tabpanel" className="mt-6">
+      <div role="tabpanel" aria-label={current.label} className="mt-6 max-w-4xl">
         {tab === 'karapatan' && <TabKarapatan visit={visit} />}
         {tab === 'sinabi' && <TabSinabi visit={visit} />}
         {tab === 'resulta' && <TabResulta visit={visit} />}

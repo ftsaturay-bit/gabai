@@ -69,11 +69,11 @@ export function TabKarapatan({ visit }: { visit: Visit }) {
             {visit.rights.map((r, i) => (
               <li key={i}>
                 <Card>
-                  <div className="flex items-start justify-between gap-3">
-                    <p className="font-heading text-lg font-bold leading-snug text-brand-primary">{r.right}</p>
+                  <div className="flex flex-col-reverse items-start gap-2 sm:flex-row sm:justify-between sm:gap-3">
+                    <p className="min-w-0 font-heading text-lg font-bold leading-snug text-brand-primary">{r.right}</p>
                     {r.article && (
-                      <span className="flex shrink-0 items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-[11px] font-bold text-brand-primary">
-                        <Scale size={12} /> {r.article}
+                      <span className="flex max-w-full items-start gap-1 rounded-2xl bg-brand-soft px-2.5 py-1 text-[11px] font-bold text-brand-primary sm:max-w-[45%]">
+                        <Scale size={12} className="mt-0.5 shrink-0" /> {r.article}
                       </span>
                     )}
                   </div>

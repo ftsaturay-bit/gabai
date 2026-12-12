@@ -174,7 +174,7 @@ function Recorder({ visit }: { visit: Visit }) {
           type="button"
           onClick={recording ? stop : start}
           aria-label={recording ? 'Itigil ang pag-record' : 'Simulan ang pag-record'}
-          className={`flex h-20 w-20 items-center justify-center rounded-full text-white shadow-md transition-transform active:scale-95 ${
+          className={`flex h-20 w-20 items-center justify-center rounded-full text-white shadow-md motion-safe:transition-transform motion-safe:active:scale-95 ${
             recording ? 'animate-pulse bg-brand-danger' : 'bg-brand-primary'
           }`}
         >

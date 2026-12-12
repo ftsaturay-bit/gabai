@@ -12,7 +12,7 @@ import { SusunodNaHakbang } from './SusunodNaHakbang'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-8">
+    <section>
       <h2 className="mb-3 font-heading text-xl font-bold text-brand-primary">{title}</h2>
       {children}
     </section>
@@ -25,26 +25,31 @@ export function PagUwi({ visit, go }: StageProps) {
 
   return (
     <div className="animate-[stepIn_260ms_ease-out]">
-      <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-brand-primary sm:text-4xl">Pag-uwi</h1>
+      <h1 className="font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-brand-primary sm:text-[2.6rem]">Pag-uwi</h1>
       <p className="mt-2 text-[15px] text-brand-text/70">Ang buod ng bisita mo at ang mga susunod na gagawin.</p>
 
-      <Section title="Buod ng Bisita">
-        <Buod visit={visit} />
-      </Section>
+      <div className="mt-8 grid gap-8 lg:grid-cols-2 lg:items-start">
+        <div className="lg:sticky lg:top-24">
+          <Section title="Buod ng Bisita">
+            <Buod visit={visit} />
+          </Section>
+        </div>
+        <div className="space-y-8">
+          {visit.referral && (
+            <Section title="Susunod na Hakbang">
+              <SusunodNaHakbang visit={{ ...visit, referral: visit.referral }} go={go} />
+            </Section>
+          )}
 
-      {visit.referral && (
-        <Section title="Susunod na Hakbang">
-          <SusunodNaHakbang visit={{ ...visit, referral: visit.referral }} go={go} />
-        </Section>
-      )}
+          <Section title="Kumusta Ka Na?">
+            <KumustaKaNa visit={visit} />
+          </Section>
 
-      <Section title="Kumusta Ka Na?">
-        <KumustaKaNa visit={visit} />
-      </Section>
-
-      <Section title="Ibahagi ang Karanasan">
-        <IbahagiAngKaranasan visit={visit} />
-      </Section>
+          <Section title="Ibahagi ang Karanasan">
+            <IbahagiAngKaranasan visit={visit} />
+          </Section>
+        </div>
+      </div>
 
       <div className="mt-10 flex justify-end border-t border-brand-line pt-5">
         <Button

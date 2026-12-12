@@ -3,7 +3,7 @@
 import { Frown, Loader2, Meh, Smile, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
+import { Card, cardClass } from '@/components/ui/Card'
 import { EmergencyBanner } from '@/components/ui/EmergencyBanner'
 import { historyForAi } from '@/lib/history'
 import { useGabAiStore } from '@/lib/store'
@@ -74,8 +74,8 @@ export function KumustaKaNa({ visit }: { visit: Visit }) {
               role="radio"
               aria-checked={status === key}
               onClick={() => setStatus(key)}
-              className={`flex flex-col items-center gap-1.5 rounded-2xl border p-3 text-sm font-bold transition-colors ${
-                status === key ? 'border-brand-primary bg-brand-soft text-brand-primary' : 'border-brand-line bg-white'
+              className={`flex flex-col items-center gap-1.5 p-3 text-sm font-bold ${cardClass({ tone: 'cream', interactive: true, selected: status === key })} ${
+                status === key ? 'text-brand-primary' : ''
               }`}
             >
               <Icon size={24} />
