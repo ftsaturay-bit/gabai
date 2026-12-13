@@ -98,9 +98,18 @@ export function StepKailangan({ visit, go }: StageProps) {
               <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${active ? 'bg-brand-primary text-white' : 'bg-brand-soft text-brand-primary'}`}>
                 <Icon size={20} />
               </span>
-              <span>
+              <span className="flex-1">
                 <span className="block font-bold text-brand-text">{title}</span>
                 <span className="mt-0.5 block text-sm text-brand-text/65">{hint}</span>
+              </span>
+              <span
+                data-radio
+                aria-hidden="true"
+                className={`mt-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
+                  active ? 'border-brand-primary' : 'border-brand-text/25'
+                }`}
+              >
+                {active && <span className="h-2.5 w-2.5 rounded-full bg-brand-primary" />}
               </span>
             </button>
           )

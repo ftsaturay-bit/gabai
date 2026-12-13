@@ -26,10 +26,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-dvh bg-brand-bg font-body text-brand-text">
+      <body className="flex min-h-dvh flex-col bg-brand-bg font-body text-brand-text">
         <SiteHeader />
-        <div className="pb-24 md:pb-0">{children}</div>
-        <footer className="mx-auto hidden max-w-7xl px-6 py-8 text-sm text-brand-text/60 md:block">
+        <div className="flex-1 pb-24 md:pb-0">{children}</div>
+        <footer className="mt-12 hidden w-full max-w-7xl self-center border-t border-brand-line px-6 py-6 text-sm text-brand-text/60 md:block">
           <Link href="/about" className="underline-offset-4 hover:underline">
             Tungkol sa GabAI
           </Link>

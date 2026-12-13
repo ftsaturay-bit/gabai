@@ -11,6 +11,7 @@
   --color-brand-surface: #ffffff;
   --color-brand-line: rgba(61, 27, 17, 0.12);
   --color-brand-soft: rgba(81, 4, 0, 0.06);
+  --color-brand-selected: #fbefec;
   --shadow-card: 0 4px 14px rgba(81, 4, 0, 0.08);
   --shadow-card-hover: 0 8px 22px rgba(81, 4, 0, 0.12);
   --font-heading: 'Outfit', ui-sans-serif, system-ui, sans-serif;
