@@ -3,7 +3,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 /** Folders/files whose styling must follow the Warm & airy rules. Each polish task adds its screens. */
-const GUARDED = ['components/ui', 'components/visit/StageProgress.tsx', 'components/nav', 'components/visit/VisitFlow.tsx', 'components/visit/NewVisitButton.tsx', 'components/visit/paghahanda', 'components/map', 'components/visit/konsulta', 'components/visit/pag-uwi', 'components/visit/InstructionList.tsx', 'components/alaala', 'app/alaala', 'app/onboarding', 'app/emergency', 'app/about']
+const GUARDED = ['components/ui', 'components/visit/StageProgress.tsx', 'components/nav', 'components/visit/VisitFlow.tsx', 'components/visit/NewVisitButton.tsx', 'components/visit/paghahanda', 'components/map', 'components/visit/konsulta', 'components/visit/pag-uwi', 'components/visit/InstructionList.tsx', 'components/alaala', 'app/alaala', 'app/onboarding', 'app/emergency', 'app/about', 'components/landing']
 
 function tsxFiles(entry: string): string[] {
   const full = path.resolve(entry)
