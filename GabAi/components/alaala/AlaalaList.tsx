@@ -66,7 +66,7 @@ export function AlaalaList() {
                   className="min-h-12 w-full rounded-full border border-transparent bg-brand-surface pr-4 pl-11 text-[15px] shadow-card outline-none focus:border-brand-primary"
                 />
               </div>
-              <ul className="mt-4 grid gap-2 xl:grid-cols-2">
+              <ul className="mt-4 grid grid-cols-1 gap-2 xl:grid-cols-2">
                 {shown.map((v) => {
                   const current = v.id === activeId && v.status !== 'tapos'
                   return (

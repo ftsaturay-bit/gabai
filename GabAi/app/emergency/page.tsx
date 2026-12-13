@@ -1,14 +1,9 @@
 import { Phone, Siren } from 'lucide-react'
 import type { Metadata } from 'next'
 import { cardClass } from '@/components/ui/Card'
+import { HOTLINES } from '@/lib/landing'
 
 export const metadata: Metadata = { title: 'Emergency — GabAI' }
-
-const HOTLINES = [
-  { name: 'Emergency Hotline', number: '911', note: 'Ambulansya, bumbero, pulis — 24/7' },
-  { name: 'Philippine Red Cross', number: '143', note: 'Medikal na emergency at sakuna' },
-  { name: 'DOH Hotline', number: '1555', note: 'Tanong sa kalusugan at referral' },
-]
 
 export default function EmergencyPage() {
   return (

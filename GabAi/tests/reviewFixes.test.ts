@@ -30,3 +30,10 @@ describe('final review fixes', () => {
     expect(s).toContain('getBoundingClientRect')
   })
 })
+
+describe('Alaala visit list', () => {
+  it('constrains its single phone column so long visit names truncate instead of widening the page', () => {
+    const ul = src('components/alaala/AlaalaList.tsx').match(/<ul className="([^"]*)"/)![1].split(' ')
+    expect(ul).toContain('grid-cols-1')
+  })
+})
