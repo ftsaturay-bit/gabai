@@ -51,7 +51,7 @@ export const FIGURES: { value: string; label: string; source: string; url: strin
   {
     value: '51.5%',
     label: 'ng mga Pilipino ang may limitadong health literacy',
-    source: 'First National Health Literacy Survey, 2022',
+    source: 'First National Health Literacy Survey (Health Literacy Research and Practice, 2022)',
     url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9126056/',
   },
 ]

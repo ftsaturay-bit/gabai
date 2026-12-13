@@ -9,7 +9,7 @@ export function Steps() {
   return (
     <section id="paano" className="mx-auto w-full max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:py-24">
       <Reveal>
-        <p className="text-xs font-bold tracking-wide text-brand-warning uppercase">Paano ito gumagana</p>
+        <p className="text-xs font-bold tracking-wide text-brand-gold-ink uppercase">Paano ito gumagana</p>
         <h2 className="mt-2 font-heading text-3xl leading-[1.1] font-extrabold tracking-tight text-brand-primary sm:text-[2.6rem]">
           Ang bisita mo, hakbang-hakbang
         </h2>

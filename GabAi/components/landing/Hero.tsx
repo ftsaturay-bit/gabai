@@ -1,16 +1,28 @@
 import { ArrowRight, Phone } from 'lucide-react'
 import Link from 'next/link'
-import BlurText from '@/components/BlurText'
 import { buttonClass } from '@/components/ui/Button'
 import { HERO_IMAGE, HOTLINES } from '@/lib/landing'
 import { PhoneFrame } from './PhoneFrame'
+
+// Words blur in with a CSS animation, so the headline paints before JavaScript loads.
+function HeroLine({ words, start, className = '' }: { words: string[]; start: number; className?: string }) {
+  return (
+    <span className={`block ${className}`}>
+      {words.map((w, i) => (
+        <span key={w} className="hero-word mr-[0.25em] last:mr-0" style={{ animationDelay: `${(start + i) * 120}ms` }}>
+          {w}
+        </span>
+      ))}
+    </span>
+  )
+}
 
 export function Hero({ href }: { href: string }) {
   return (
     <section className="relative overflow-hidden">
       <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 pt-8 pb-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pt-16 lg:pb-24">
         <div>
-          <span className="inline-flex rounded-full bg-brand-warning/15 px-3 py-1 text-xs font-bold text-brand-warning">
+          <span className="inline-flex rounded-full bg-brand-warning/15 px-3 py-1 text-xs font-bold text-brand-gold-ink">
             Para sa pasyente ng pampublikong ospital
           </span>
           <div
@@ -18,8 +30,8 @@ export function Hero({ href }: { href: string }) {
             aria-level={1}
             className="mt-4 font-heading text-[2.75rem] leading-[1.02] font-extrabold tracking-tight text-brand-primary sm:text-7xl"
           >
-            <BlurText text="Abot-kamay na" animateBy="words" delay={120} trigger="load" className="justify-start" />
-            <BlurText text="Alagang Tunay." animateBy="words" delay={120} trigger="load" className="justify-start text-brand-warning" />
+            <HeroLine words={['Abot-kamay', 'na']} start={0} />
+            <HeroLine words={['Alagang', 'Tunay.']} start={2} className="text-brand-warning" />
           </div>
           <p className="mt-4 max-w-lg text-base text-brand-text/80 sm:mt-6 sm:text-lg">
             Gabay mo sa buong bisita sa pampublikong ospital: saan pupunta, ano ang dadalhin, ano ang sinabi ng doktor, at ano ang susunod.
@@ -39,7 +51,7 @@ export function Hero({ href }: { href: string }) {
                 key={h.number}
                 href={`tel:${h.number}`}
                 aria-label={`Tawagan ang ${h.name}, ${h.number}`}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-danger/40 bg-brand-surface px-3 font-bold text-brand-danger hover:bg-brand-danger hover:text-white"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-brand-danger/40 bg-brand-surface px-3 font-bold text-brand-danger hover:bg-brand-danger hover:text-white"
               >
                 <Phone size={14} /> {h.number}
               </a>

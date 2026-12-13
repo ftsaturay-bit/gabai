@@ -1,19 +1,12 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
 
 // Fades content up into place the first time it scrolls into view.
-// With reduced motion the content is simply there: no hidden starting state to get stuck in.
+// Reduced motion is handled in globals.css ([data-reveal] is forced visible), not here:
+// a JS branch would differ between server and client and React keeps the server's hidden style.
 export function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
-  const reduce = useReducedMotion()
-  if (reduce) {
-    return (
-      <div data-reveal className={className}>
-        {children}
-      </div>
-    )
-  }
   return (
     <motion.div
       data-reveal
