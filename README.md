@@ -1,222 +1,258 @@
-# GabAI — Your AI-Powered Filipino Healthcare Navigator
+<h1 align="center">GabAI</h1>
 
-> Built for InnOlympics 2026 · Category: Health & Wellness
+<p align="center">
+  <em>"Gabay ng pasyente sa paghahanda, konsulta, at pag-uwi"</em>: a patient companion for Filipinos using public health care.
+</p>
 
-GabAI is a Progressive Web App (PWA) that guides Filipino patients through the **entire healthcare journey** — from figuring out where to go, to understanding what the doctor said, to tracking recovery and follow-ups. It bridges the gap between the healthcare system and patients who face barriers like health literacy, language, geography, and cost.
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-16-black?logo=next.js" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript" alt="TypeScript 5" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/badge/Gemini-2.5_Flash-4285F4?logo=googlegemini" alt="Gemini 2.5 Flash" />
+  <img src="https://img.shields.io/badge/tests-305_passing-2e7d32" alt="305 tests passing" />
+</p>
 
 ---
 
-## The Problem
+## What is GabAI?
 
-Many Filipinos — especially those in urban poor communities — struggle with:
-- Not knowing **which facility to go to** based on their symptoms
-- Not understanding **what the doctor told them** (jargon, fast explanations)
-- Forgetting **medicines and instructions** after the visit
-- Not knowing their **rights as patients**
-- Losing track of their **medical history**
+GabAI is a Progressive Web App that guides **Filipino patients through a visit to a public health facility**, in Filipino or Taglish. The public health system is there, but it is hard to find your way through. GabAI helps with each part of a visit:
 
-GabAI solves all of this in one app.
+- **Before:** what you need, where to go, how to get there and what it costs, what to bring, and how long it takes
+- **During:** your rights as a patient, what the doctor said, and what your lab results mean
+- **After:** a summary of the visit, referrals, how you are feeling, and your visit history
+
+GabAI was built for **InnOlympics 2026** (Track B: Pangarap sa Kalusugan).
+
+### At a glance
+
+| | |
+|---|---|
+| **Pages** | 7 (landing, onboarding, visit, history, visit detail, emergency, about) |
+| **API routes** | 8 |
+| **Source files** | 84 TypeScript files, about 6,300 lines |
+| **Facility data** | 48 facilities in the City of Manila: 28 barangay health centers, 17 hospitals, 3 clinics |
+| **Tests** | 305 passing (Vitest) |
+| **Accounts or database** | None. Your visits stay in your browser |
 
 ---
 
 ## Features
 
-### 🟠 Before Phase — *Paghahanda*
-- **Symptom Classification** — Describe your symptom or needed service in plain language; Gemini AI classifies the urgency and target department. Falls back to a local rule-based classifier (from `conditions.ts` + `services.ts`) when API quota runs out.
-- **Facility Finder** — Finds the nearest BHC, RHU, hospital, or clinic from a curated Metro Manila dataset, ranked by a relevance + distance scoring algorithm. Filters: PhilHealth accredited, walk-in, 24/7 emergency, Malasakit Center, senior/PWD lane, and more.
-- **Commute Planner** — Generates a multi-leg commute route (Walk → Tricycle → Jeepney → LRT/MRT → Bus) using OSRM for real road distances, with LTFRB 2024 official fare computations. Displays an interactive Leaflet.js map with the route polyline.
-- **Document Checklist** — Context-aware list of what to bring (PhilHealth card, valid ID, referral slip, etc.), generated based on facility type and symptom classification.
-- **PGH Queue Estimates** — Real wait-time estimates for Philippine General Hospital departments sourced from `pgh_estimates.ts`.
+A visit moves through three stages, shown at the top of the visit page: **Paghahanda** (before), **Konsulta** (during) and **Pag-uwi** (after).
 
-### 🔵 During Phase — *Tagamasid*
+### 🧭 Paghahanda: before the visit
+Five short steps, one question each:
 
-The during phase uses a **3-tab interface** inside a single scrollable card:
+1. **Ano ang kailangan mo?** Describe a symptom or a service in your own words. Gemini works out how urgent it is and which department you need. If Gemini is unavailable, a local rule-based classifier answers instead, and red-flag symptoms show an emergency banner.
+2. **Saan pupunta.** Facilities ranked by whether they offer what you need and how far they are, with filters for PhilHealth, walk-in, 24 hours, Malasakit Center and senior or PWD lanes. Shown on a map.
+3. **Paano pumunta.** A commute plan (walk, tricycle, jeepney, LRT/MRT, bus) with road distances from OSRM and fares at **LTFRB's March 2026 rates**.
+4. **Ano ang dadalhin.** A checklist of what to bring (PhilHealth ID, valid ID, referral slip), based on the facility and your reason for going.
+5. **Gaano katagal.** Expected waiting time, including estimates for Philippine General Hospital departments.
 
-- **Tab 1 — Karapatan Mo (Patient Rights):** AI-generated patient rights briefing, tailored to the facility level and the patient's symptoms. Pulls PhilHealth membership status from the onboarding profile to surface relevant rights.
-- **Tab 2 — Ano ang Narinig Mo (Recall Assistant):** Voice-first interface using MediaRecorder API + Web Speech API for real-time transcription. On stop, audio is base64-encoded and sent to Gemini 2.5 Flash for multimodal analysis. The AI structures the output into categorized instructions (`Gamot`, `Bawal`, `Aktibidad`, `Follow-up`, `Iba pa`) with confidence levels (`clear`, `reconstructed`, `unclear`). Automatically detects referrals (target specialty + reason) and writes everything to the Zustand encounter store.
-- **Tab 3 — I-scan ang Lab Report:** Camera or file upload for lab results. Displays a parsed plain-language explanation. Includes a Text-to-Speech "read aloud" button.
+### 🩺 Konsulta: during the visit
+Three tabs:
 
-### 🟢 After Phase — *Pagkalinga*
+- **Karapatan Mo:** your rights as a patient, matched to the facility and your PhilHealth status.
+- **Ano ang Sinabi ng Doktor:** record or type what the doctor said, after a consent notice. Gemini sorts it into medicines, things to avoid, activities and follow-ups, and spots referrals.
+- **Ipaliwanag ang Resulta:** take a photo of a lab report. Gemini explains it in plain Filipino, flags values outside the normal range and reminds you to ask your doctor. A button reads it aloud.
 
-A continuous vertical scroll with four sections:
+### 🏠 Pag-uwi: after the visit
+- **Buod ng Bisita:** one summary of the facility, the reason, medicines, lab findings and referrals
+- **Susunod na Hakbang:** when there is a referral, starts the next visit with the details filled in
+- **Kumusta Ka Na?:** tell GabAI if you are better, the same or worse, and get advice on what to do next
+- **Ibahagi ang Karanasan:** rate the visit, the waiting time and whether you were helped
 
-1. **Buod ng Iyong Bisita (Visit Recap)** — Structured summary card: facility name, visit date, encounter status, classification/diagnosis, medicines to remember, lab scan findings, and a referral alert banner if one was detected.
-2. **Susunod na Hakbang (Referral Companion)** — Appears only when `referralTriggered = true` in the store. Shows the target specialty and reason extracted by Gemini. Clicking it pre-populates a new encounter with the referral context and routes to the Before phase.
-3. **Okay Ka Pa Ba? (Follow-Up Intelligence)** — The patient selects their current condition (improving / same / worse). GabAI calls the `/api/gemini/followup` endpoint to generate personalized guidance based on symptoms, medications, and history.
-4. **Community Log** — Collects wait time, doctor helpfulness, and a star rating. Submitted data is saved to the encounter record.
+### 📒 Alaala: your visit history
+Every visit, searchable by symptom, facility or medicine, with a detail page for each. Your profile (city, language, PhilHealth status) is kept here too.
 
-### 📁 Health Memory — *Alaala Ko*
-- Full encounter history sorted by date, searchable by symptoms, facility, or medicine
-- Inline expandable detail panels per encounter: symptoms, classification, encounter logs (Patient + GabAI turns), document scans, medicines, and risk flags
-- User profile card with editable city, language, and PhilHealth status
-- Live stats: total visits and active (flagged) encounters
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| **Framework** | [Next.js 16](https://nextjs.org/) (App Router) |
-| **Language** | TypeScript |
-| **AI / LLM** | [Google Gemini 2.5 Flash](https://ai.google.dev/) via REST API (multimodal: text + audio) |
-| **Fallback Classifier** | Local rule-based engine (`conditions.ts`, `services.ts`) — zero API quota |
-| **State Management** | [Zustand](https://zustand-demo.pmnd.rs/) with `persist` middleware (localStorage) |
-| **Styling** | Vanilla CSS (custom design system in `globals.css`) |
-| **Animations** | [Framer Motion](https://www.framer.com/motion/) |
-| **Icons** | [Lucide React](https://lucide.dev/) + [React Icons](https://react-icons.github.io/react-icons/) |
-| **Maps** | [Leaflet.js](https://leafletjs.com/) (CDN) with [OpenStreetMap](https://www.openstreetmap.org/) tiles |
-| **Routing Engine** | [OSRM](http://project-osrm.org/) public demo server (road distances, free, no API key) |
-| **Fare Matrix** | LTFRB 2024 official fares — hardcoded, no API needed |
-| **Voice Input** | Web Speech API (real-time transcription) + MediaRecorder API (audio capture) |
-| **Text-to-Speech** | Web Speech Synthesis API |
-| **Database** | [Firebase Firestore](https://firebase.google.com/) (optional; primary persistence is localStorage) |
+### 🚨 Emergency
+Always in the navigation bar: 911, the Philippine Red Cross (143) and the DOH hotline (1555), with call buttons.
 
 ---
 
-## Running Locally
+## Getting started
 
-### Prerequisites
+### Requirements
 
-- Node.js 18+
-- A Google AI Studio API key ([get one here](https://aistudio.google.com/app/apikey))
-- (Optional) A Firebase project for cloud persistence
+- [Node.js](https://nodejs.org) **20.9 or later** (required by Next.js 16)
+- A free **Gemini API key** from [Google AI Studio](https://aistudio.google.com/app/apikey)
 
-> **Note:** GabAI is designed to run without Firebase. The `GABAI_GEMINI_KEY` is the only required secret. Symptom classification will also work fully offline via the local rule-based fallback if the Gemini API is unavailable.
-
-### 1. Clone the repository
+### Installation
 
 ```bash
-git clone https://github.com/dandadanielll/InnOlympics.git
-cd InnOlympics/GabAi
-```
+# Get the code. The app is in the GabAi folder.
+git clone https://github.com/ftsaturay-bit/gabai.git
+cd gabai/GabAi
 
-### 2. Install dependencies
-
-```bash
+# Install packages
 npm install
+
+# Create your settings file from the example
+cp .env.example .env.local
 ```
 
-### 3. Set up environment variables
-
-Create a `.env.local` file in the `GabAi/` root:
+Open `.env.local` and put in your Gemini key:
 
 ```env
-# Required — Gemini API key for voice recall, patient rights, and follow-up AI
 GABAI_GEMINI_KEY=your_gemini_api_key_here
-
-# Used by the /api/classify route (can be same key or separate project)
-GEMINI_API_KEY=your_gemini_api_key_here
-
-# Optional — Firebase Firestore
-NEXT_PUBLIC_FIREBASE_API_KEY=
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
-NEXT_PUBLIC_FIREBASE_APP_ID=
 ```
 
-### 4. Run the development server
+`.env.local` is ignored by git, so your key won't be committed. Without a key the app still runs: triage and facility matching use the local rules, and the other AI features show an error message.
+
+### Run it
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000). Voice recording needs microphone permission; live transcription works best in Chrome or Edge.
 
-> Voice recording requires microphone permissions. Use Chrome or a Chromium-based browser for full Web Speech API support.
+### Scripts
 
-### 5. Build for production (optional)
-
-```bash
-npm run build
-npm run start
-```
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm start` | Run the production build |
+| `npm test` | Run the unit tests with Vitest |
 
 ---
 
-## Project Structure
+## Tech stack
+
+| Part | Technology |
+|---|---|
+| **Framework** | Next.js 16 (App Router, Turbopack) |
+| **Front end** | React 19, TypeScript 5 |
+| **Styling** | Tailwind CSS 4, Motion |
+| **AI** | Google Gemini 2.5 Flash through its REST API (text, audio and images) |
+| **State** | Zustand, saved to the browser's localStorage |
+| **Maps and routes** | Leaflet with OpenStreetMap tiles, OSRM for road distances, Nominatim for place search |
+| **Voice** | MediaRecorder and the Web Speech API; Speech Synthesis to read results aloud |
+| **Tests** | Vitest |
+| **Icons and fonts** | Lucide React; Outfit and Inter, self-hosted with `next/font` |
+
+---
+
+## How the AI works
+
+Every Gemini request goes through `lib/gemini.ts`:
+
+- **JSON answers:** every route asks Gemini for JSON and checks its shape before using it.
+- **Timeout and retry:** a call stops after 25 seconds. A busy or failed call (429, 500, 503 or a timeout) is tried once more.
+- **Fallback:** triage and facility matching fall back to local rules (`lib/classify.ts`) when Gemini is unavailable.
+- **Bad files:** a photo or recording Gemini can't read returns a clear message instead of a server error.
+
+| AI feature | Route |
+|---|---|
+| Triage: urgency and department | `/api/classify` |
+| Patient rights | `/api/gemini/rights` |
+| What the doctor said | `/api/gemini/recall` |
+| Lab report explanation | `/api/gemini/scan` |
+| Advice after the visit | `/api/gemini/followup` |
+| Key check | `/api/health` |
+
+The other two routes don't use AI: `/api/commute` (route and fares) and `/api/geocode` (place search).
+
+---
+
+## Benchmarks
+
+These numbers come from repeatable scripts in [`GabAi/metrics/`](GabAi/metrics/). Full results are in [`metrics/RESULTS.md`](GabAi/metrics/RESULTS.md).
+
+| What was measured | Result |
+|---|---|
+| Mobile load time (Lighthouse LCP, 8 pages) | 21.5 s → **3.7 s** |
+| Desktop Lighthouse performance | 80 → **100** |
+| Lighthouse accessibility | **100** on all 8 pages; 0 automated WCAG 2.2 AA violations (axe) |
+| API edge cases handled correctly | 47 → **56 of 56** |
+| Emergencies caught when Gemini answered | **90 of 90** (160-phrase triage benchmark) |
+| Lab reports: abnormal values flagged | **27 of 27**, 0 invented values (synthetic reports) |
+| Jeepney fares vs LTFRB | 10.4% too low → **exact** |
+
+These are lab benchmarks, not results from real patients. The triage labels have not been reviewed by a clinician.
+
+---
+
+## Built for the Philippines
+
+- 🗣️ **Filipino first:** the interface is in Filipino, and the AI answers in Filipino or Taglish
+- 🏥 **Public facilities:** barangay health centers and public hospitals in Manila, with PhilHealth Konsulta, Malasakit Center and senior or PWD lanes marked
+- 🚌 **Commute and fares:** jeepney, tricycle, bus and LRT/MRT, priced at LTFRB rates
+- 📄 **Patient rights:** based on Philippine law and PhilHealth rules
+- 🚨 **Local hotlines:** 911, Red Cross 143, DOH 1555
+
+---
+
+## Privacy
+
+- **No accounts:** there is no sign-up or login.
+- **No server database:** your visits and profile are stored in your own browser (`gabai-storage` in localStorage).
+- **Consent before recording:** the app asks before using the microphone.
+- **What goes to Gemini:** only the text, recording or photo you send for that feature. No name or user ID is attached.
+
+---
+
+## Project structure
 
 ```
 GabAi/
 ├── app/
-│   ├── api/
-│   │   ├── classify/         # Symptom/service triage — Gemini + local rule-based fallback
-│   │   ├── commute/          # Commute plan — OSRM road routing + LTFRB fare matrix
-│   │   ├── health/           # General health query endpoint
-│   │   └── gemini/
-│   │       ├── recall/       # Voice recall AI — multimodal transcription & instruction extraction
-│   │       ├── rights/       # Patient rights AI — facility & symptom-specific briefing
-│   │       └── followup/     # Follow-up intelligence — post-visit condition assessment
-│   ├── components/
-│   │   ├── Sidebar.tsx       # Global navigation sidebar
-│   │   ├── LegalNotice.tsx   # RA 10173 / RA 4200 compliance notice component
-│   │   └── LogoLoop.tsx      # Animated logo component
-│   ├── navigator/
-│   │   ├── layout.tsx        # Shared navigator layout
-│   │   ├── page.tsx          # Navigator redirect
-│   │   ├── before/
-│   │   │   ├── page.tsx              # Before phase main page
-│   │   │   ├── facilities.ts         # Curated Metro Manila health facility dataset
-│   │   │   ├── conditions.ts         # Medical conditions database for local classifier
-│   │   │   ├── services.ts           # Healthcare services lookup
-│   │   │   ├── pgh_estimates.ts      # PGH department wait-time estimates
-│   │   │   └── DocumentChecklist.tsx # Dynamic document checklist component
-│   │   ├── during/
-│   │   │   └── page.tsx      # During phase (3-tab: Rights, Recall, Lab Scan)
-│   │   └── after/
-│   │       └── page.tsx      # After phase (Visit Recap, Referral, Follow-Up, Community Log)
-│   ├── history/
-│   │   └── page.tsx          # Angkla — health memory dashboard
-│   ├── dashboard/
-│   │   └── page.tsx          # LGU analytics dashboard (static)
-│   ├── onboarding/
-│   │   └── page.tsx          # 2-step onboarding (city + PhilHealth status)
-│   ├── about/                # About the project page
-│   ├── globals.css           # Global design system, CSS variables, component classes
-│   ├── layout.tsx            # Root app layout with sidebar
-│   └── page.tsx              # Landing / onboarding redirect
+│   ├── page.tsx              # Landing page
+│   ├── onboarding/           # City, language and PhilHealth status
+│   ├── visit/                # Paghahanda, Konsulta and Pag-uwi
+│   ├── alaala/               # Visit history and visit detail
+│   ├── emergency/            # Hotlines
+│   ├── about/                # About the project
+│   └── api/                  # 8 server routes
+├── components/
+│   ├── visit/                # paghahanda/, konsulta/, pag-uwi/
+│   ├── alaala/               # History list, detail, profile
+│   ├── landing/              # Landing page sections
+│   ├── map/                  # Leaflet map
+│   ├── nav/                  # Header and bottom navigation
+│   └── ui/                   # Buttons, cards, banners
 ├── lib/
-│   ├── store.ts              # Zustand global state (Encounter, UserProfile, actions)
-│   ├── firebase.ts           # Firebase Firestore client config
-│   └── audioHelpers.ts       # MediaRecorder, blobToBase64, audio visualizer utilities
-└── public/                   # Static assets (icons, manifest)
+│   ├── gemini.ts             # Gemini client: timeout, retry, errors
+│   ├── classify.ts           # Local triage rules
+│   ├── fares.ts              # LTFRB fare rules
+│   ├── facilities/rank.ts    # Facility ranking
+│   ├── data/                 # Facilities, conditions, services, PGH estimates, checklist
+│   └── store.ts              # Zustand store
+├── tests/                    # Vitest unit tests
+└── metrics/                  # Benchmarks and results
 ```
 
 ---
 
-## Credits
+## Design
 
-| Resource | Purpose |
+| Element | Value |
 |---|---|
-| [Google Gemini API](https://ai.google.dev/) | AI core — voice recall, patient rights briefing, follow-up intelligence, referral detection |
-| [Next.js](https://nextjs.org/) | Full-stack React framework (App Router, API routes) |
-| [Zustand](https://github.com/pmndrs/zustand) | Global state with localStorage persistence across all phases |
-| [Firebase](https://firebase.google.com/) | Optional Firestore for cloud encounter persistence |
-| [Framer Motion](https://www.framer.com/motion/) | Animations and transitions |
-| [Lucide React](https://lucide.dev/) | Icon library |
-| [Leaflet.js](https://leafletjs.com/) | Interactive map for facility locations and commute routes |
-| [OpenStreetMap](https://www.openstreetmap.org/) | Free map tiles for Leaflet |
-| [OSRM](http://project-osrm.org/) | Open-source road routing engine (real distances, no API key) |
-| [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) | Browser-native real-time speech recognition |
-| [MediaRecorder API](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder) | Audio capture piped as base64 to Gemini multimodal input |
-| [SpeechSynthesis API](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis) | Text-to-speech read-aloud for lab results |
-| [Outfit & Inter fonts](https://fonts.google.com/) | Typography (via Google Fonts) |
-| [Philippine DOH](https://www.doh.gov.ph/) | Reference for facility classifications and patient rights framework |
-| [LTFRB Fare Matrix 2024](https://www.ltfrb.gov.ph/) | Official fare rates used in the commute planner |
-| [Republic Act 10173](https://www.privacy.gov.ph/) | Data Privacy Act — basis for the voice consent flow |
-| [Republic Act 4200](https://lawphil.net/) | Anti-Wiretapping Law — basis for the in-app recording legal notice |
-| [Manus](https://manus.im/) | AI agent used during research, planning, and architectural design phases |
+| **Main color (deep red)** | `#510400` |
+| **Text** | `#3d1b11` |
+| **Background** | `#f2ecdc` |
+| **Cards** | `#fbf8f1` |
+| **Gold accent** | `#b07c39` |
+| **Fonts** | Outfit for headings, Inter for body text |
+| **Layout** | Mobile first, with a bottom navigation bar on phones |
+
+---
+
+## Troubleshooting
+
+**The AI features show errors.** Open [http://localhost:3000/api/health](http://localhost:3000/api/health). It reports `ok` when Gemini answers.
+
+- **`Missing GABAI_GEMINI_KEY`:** create `.env.local` as shown above, then restart `npm run dev`.
+- **`degraded`, or messages about high demand or quota:** Gemini is busy or the free tier's daily limit is used up. GabAI retries once, and triage and facility matching keep working through the local rules. Try again later.
+- **The microphone doesn't work:** allow microphone access in the browser, and open the app on `localhost` or over HTTPS.
 
 ---
 
 ## Team
 
-Built by **Daniel, Francis, Julius, and Mark** for the **InnOlympics 2026** hackathon.
+Built by **Daniel, Francis, Julius and Mark** for **InnOlympics 2026**.
 
----
-
-## License
-
-This project is submitted for academic and competition purposes. All rights reserved.
+This project was made for academic and competition purposes. All rights reserved.
