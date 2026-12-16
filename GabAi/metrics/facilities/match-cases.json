@@ -1,0 +1,39 @@
+{
+  "_about": "Facility-match benchmark. need: what the patient types; needs: a facility is a correct answer if its services list contains any of these exact service names (the app's own data). origin: one of 6 Manila neighbourhoods.",
+  "origins": {
+    "Tondo": [14.6190, 120.9680], "Sampaloc": [14.6110, 120.9950], "Malate": [14.5710, 120.9890],
+    "Sta. Ana": [14.5810, 121.0130], "Binondo": [14.6000, 120.9750], "Pandacan": [14.5900, 121.0050]
+  },
+  "cases": [
+    {"id": "F01", "type": "service", "need": "dialysis", "needs": ["Dialysis (Hemodialysis)"], "origin": "Tondo"},
+    {"id": "F02", "type": "service", "need": "dialysis", "needs": ["Dialysis (Hemodialysis)"], "origin": "Malate"},
+    {"id": "F03", "type": "service", "need": "chest x-ray", "needs": ["Chest X-Ray (CXR)", "Radiology"], "origin": "Sampaloc"},
+    {"id": "F04", "type": "service", "need": "chest x-ray", "needs": ["Chest X-Ray (CXR)", "Radiology"], "origin": "Pandacan"},
+    {"id": "F05", "type": "service", "need": "MRI", "needs": ["MRI"], "origin": "Binondo"},
+    {"id": "F06", "type": "service", "need": "CT scan", "needs": ["CT Scan"], "origin": "Sta. Ana"},
+    {"id": "F07", "type": "service", "need": "chemotherapy", "needs": ["Chemotherapy", "Oncology"], "origin": "Tondo"},
+    {"id": "F08", "type": "service", "need": "mammogram", "needs": ["Mammogram"], "origin": "Malate"},
+    {"id": "F09", "type": "service", "need": "anti-rabies vaccine", "needs": ["Vaccination / Immunization", "Infectious Disease"], "origin": "Sampaloc"},
+    {"id": "F10", "type": "service", "need": "pa-vaccine ng baby", "needs": ["Vaccination / Immunization"], "origin": "Tondo"},
+    {"id": "F11", "type": "service", "need": "dental extraction", "needs": ["Dental Extraction", "Dental / Oral Health", "Dental"], "origin": "Binondo"},
+    {"id": "F12", "type": "service", "need": "CBC", "needs": ["Complete Blood Count (CBC)", "Hematology", "Laboratory"], "origin": "Sta. Ana"},
+    {"id": "F13", "type": "service", "need": "ECG", "needs": ["ECG/EKG"], "origin": "Pandacan"},
+    {"id": "F14", "type": "service", "need": "2D echo", "needs": ["2D Echo"], "origin": "Sampaloc"},
+    {"id": "F15", "type": "service", "need": "physical therapy", "needs": ["Physical Therapy", "Rehabilitation Medicine", "Rehabilitation"], "origin": "Malate"},
+    {"id": "F16", "type": "service", "need": "HIV test", "needs": ["HIV Rapid Test"], "origin": "Tondo"},
+    {"id": "F17", "type": "service", "need": "pap smear", "needs": ["Pap Smear"], "origin": "Pandacan"},
+    {"id": "F18", "type": "service", "need": "drug test", "needs": ["Drug Test"], "origin": "Binondo"},
+    {"id": "F19", "type": "diagnosis", "need": "tuberculosis", "needs": ["TB-DOTS Treatment", "Sputum AFB (TB Test)", "Infectious Disease", "Pulmonology"], "origin": "Tondo"},
+    {"id": "F20", "type": "diagnosis", "need": "ubo na may dugo", "needs": ["TB-DOTS Treatment", "Sputum AFB (TB Test)", "Infectious Disease", "Pulmonology"], "origin": "Sampaloc"},
+    {"id": "F21", "type": "diagnosis", "need": "dengue", "needs": ["Dengue NS1/IgG/IgM", "Internal Medicine", "Infectious Disease"], "origin": "Malate"},
+    {"id": "F22", "type": "diagnosis", "need": "diabetes", "needs": ["Endocrinology", "HbA1c", "Internal Medicine"], "origin": "Sta. Ana"},
+    {"id": "F23", "type": "diagnosis", "need": "hypertension", "needs": ["Internal Medicine", "Cardiology", "General Medicine", "Family Medicine"], "origin": "Binondo"},
+    {"id": "F24", "type": "diagnosis", "need": "buntis, prenatal check-up", "needs": ["OB-GYN", "OB-GYN / Family Medicine", "OB Ultrasound"], "origin": "Tondo"},
+    {"id": "F25", "type": "diagnosis", "need": "depression", "needs": ["Psychiatry", "Mental Health Counseling"], "origin": "Pandacan"},
+    {"id": "F26", "type": "diagnosis", "need": "cataract", "needs": ["Ophthalmology", "Cataract Surgery"], "origin": "Sampaloc"},
+    {"id": "F27", "type": "diagnosis", "need": "chest pain", "needs": ["Emergency Room (ER)", "Emergency Medicine", "Emergency/Internal Med"], "origin": "Malate"},
+    {"id": "F28", "type": "diagnosis", "need": "stroke", "needs": ["Emergency Room (ER)", "Emergency Medicine", "Neurology"], "origin": "Tondo"},
+    {"id": "F29", "type": "diagnosis", "need": "nakalunok ng lason", "needs": ["Poison Control", "Toxicology", "Emergency Room (ER)", "Emergency Medicine"], "origin": "Sta. Ana"},
+    {"id": "F30", "type": "diagnosis", "need": "pneumonia", "needs": ["Pulmonology", "Internal Medicine", "Chest X-Ray (CXR)"], "origin": "Binondo"}
+  ]
+}

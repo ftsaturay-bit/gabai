@@ -36,7 +36,7 @@ export function StepKatagal({ visit, go }: StageProps) {
       {estimates.length === 0 ? (
         <Card>
           <p className="text-brand-text/80">Wala pang datos para sa pasilidad na ito.</p>
-          <p className="mt-1 text-sm text-brand-text/60">Magdala ng tubig at pagkain, at pumunta nang maaga para sa mas maikling pila.</p>
+          <p className="mt-1 text-sm text-brand-text/70">Magdala ng tubig at pagkain, at pumunta nang maaga para sa mas maikling pila.</p>
         </Card>
       ) : (
         <ul className="space-y-3">
@@ -63,7 +63,7 @@ export function StepKatagal({ visit, go }: StageProps) {
                   <Lightbulb size={16} className="mt-0.5 shrink-0 text-brand-warning" />
                   {e.tip}
                 </p>
-                <p className="mt-2 text-xs text-brand-text/50">Pinagmulan: {e.source}</p>
+                <p className="mt-2 text-xs text-brand-text/70">Pinagmulan: {e.source}</p>
               </Card>
             </li>
           ))}

@@ -28,7 +28,7 @@ describe('normalizeScan', () => {
 
 describe('validateScanRequest', () => {
   it('accepts a jpeg', () => {
-    expect(validateScanRequest({ imageBase64: 'abc', mimeType: 'image/jpeg' })).toBe(true)
+    expect(validateScanRequest({ imageBase64: '/9j/abc', mimeType: 'image/jpeg' })).toBe(true)
   })
 
   it('rejects a pdf', () => {

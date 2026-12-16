@@ -1,0 +1,26 @@
+
+desktop
+| Page | Perf | A11y | BP | SEO | FCP | LCP | TBT | CLS | JS KB | Fonts KB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| about | 80 | 96 | 96 | 100 | 0.8 s | 3.5 s | 0 ms | 0.000 | 213 | 79 |
+| alaala | 80 | 96 | 96 | 100 | 0.8 s | 3.5 s | 0 ms | 0.061 | 213 | 79 |
+| emergency | 80 | 96 | 96 | 100 | 0.8 s | 3.5 s | 0 ms | 0.000 | 213 | 79 |
+| home | 70 | 96 | 96 | 100 | 0.8 s | 3.6 s | 261 ms | 0.000 | 218 | 79 |
+| onboarding | 80 | 96 | 96 | 100 | 0.8 s | 3.6 s | 0 ms | 0.000 | 218 | 79 |
+| visit-konsulta | 62 | 96 | 96 | 100 | 0.8 s | 3.7 s | 373 ms | 0.007 | 245 | 79 |
+| visit-paghahanda | 75 | 96 | 96 | 100 | 0.8 s | 3.6 s | 165 ms | 0.000 | 245 | 79 |
+| visit-paguwi | 80 | 96 | 96 | 100 | 0.8 s | 3.6 s | 0 ms | 0.049 | 245 | 79 |
+median perf across pages: 80, median LCP: 3.6 s, median JS: 218 KB
+
+mobile
+| Page | Perf | A11y | BP | SEO | FCP | LCP | TBT | CLS | JS KB | Fonts KB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| about | 69 | 96 | 96 | 100 | 2.7 s | 20.9 s | 147 ms | 0.000 | 213 | 79 |
+| alaala | 69 | 96 | 96 | 100 | 2.7 s | 20.9 s | 155 ms | 0.000 | 213 | 79 |
+| emergency | 69 | 100 | 96 | 100 | 2.7 s | 20.9 s | 169 ms | 0.000 | 213 | 79 |
+| home | 46 | 96 | 96 | 100 | 2.7 s | 21.5 s | 1154 ms | 0.000 | 218 | 79 |
+| onboarding | 49 | 96 | 96 | 100 | 2.7 s | 21.6 s | 952 ms | 0.000 | 218 | 79 |
+| visit-konsulta | 39 | 96 | 96 | 100 | 2.7 s | 21.8 s | 2247 ms | 0.105 | 245 | 79 |
+| visit-paghahanda | 53 | 96 | 96 | 100 | 2.7 s | 21.7 s | 730 ms | 0.000 | 245 | 79 |
+| visit-paguwi | 59 | 96 | 96 | 100 | 2.7 s | 21.8 s | 474 ms | 0.000 | 245 | 79 |
+median perf across pages: 56, median LCP: 21.5 s, median JS: 218 KB

@@ -4,11 +4,15 @@ export const SCAN_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as cons
 export const MAX_SCAN_BASE64 = 6 * 1024 * 1024
 export const SCAN_REJECT_MESSAGE = 'Larawan lang (JPG/PNG/WebP), hanggang 4MB.'
 
+/** Base64 starts of real JPEG, PNG and WebP files ("RIFF" for WebP). Rejects random bytes labelled as an image. */
+const IMAGE_SIGNATURES = ['/9j/', 'iVBORw0KGgo', 'UklGR']
+
 export function validateScanRequest(body: { imageBase64?: unknown; mimeType?: unknown }): boolean {
   return (
     typeof body.imageBase64 === 'string' &&
     body.imageBase64.length > 0 &&
     body.imageBase64.length <= MAX_SCAN_BASE64 &&
+    IMAGE_SIGNATURES.some((sig) => (body.imageBase64 as string).startsWith(sig)) &&
     SCAN_MIME_TYPES.includes(body.mimeType as (typeof SCAN_MIME_TYPES)[number])
   )
 }

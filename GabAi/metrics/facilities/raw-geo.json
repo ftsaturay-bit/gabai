@@ -1,0 +1,742 @@
+[
+  {
+    "id": "h1",
+    "name": "San Lazaro Hospital",
+    "type": "Hospital",
+    "stored": [
+      14.6139,
+      120.9806
+    ],
+    "osmQuery": "name",
+    "osmName": "San Lazaro Hospital, Quiricada Street, Santa Cruz, Third District, Manila, Capital District, Metro Manila, 1003, Philippines",
+    "osm": [
+      14.613777,
+      120.9807102
+    ],
+    "errorM": 18
+  },
+  {
+    "id": "h2",
+    "name": "Dr. Jose Fabella Memorial Hospital",
+    "type": "Hospital",
+    "stored": [
+      14.606,
+      120.983
+    ],
+    "osmQuery": "name",
+    "osmName": "Dr. Jose Fabella Memorial Hospital, Tayuman Street, Santa Cruz, Third District, Manila, Capital District, Metro Manila, 1942, Philippines",
+    "osm": [
+      14.6152845,
+      120.9804445
+    ],
+    "errorM": 1068
+  },
+  {
+    "id": "h3",
+    "name": "Jose R. Reyes Memorial Medical Center",
+    "type": "Hospital",
+    "stored": [
+      14.611,
+      120.982
+    ],
+    "osmQuery": "name",
+    "osmName": "Jose R. Reyes Memorial Medical Center, Rizal Avenue, Santa Cruz, Third District, Manila, Capital District, Metro Manila, 1942, Philippines",
+    "osm": [
+      14.614062,
+      120.9819037
+    ],
+    "errorM": 341
+  },
+  {
+    "id": "h4",
+    "name": "Philippine General Hospital",
+    "type": "Hospital",
+    "stored": [
+      14.5785,
+      120.9847
+    ],
+    "osmQuery": "name",
+    "osmName": "Philippine General Hospital, Taft Avenue, Barangay 669, Ermita, Fifth District, Manila, Capital District, Metro Manila, 1000, Philippines",
+    "osm": [
+      14.577771,
+      120.9857069
+    ],
+    "errorM": 135
+  },
+  {
+    "id": "h5",
+    "name": "Tondo Medical Center",
+    "type": "Hospital",
+    "stored": [
+      14.63,
+      120.9669
+    ],
+    "osmQuery": "name",
+    "osmName": "Tondo Medical Center, Honorio Lopez Boulevard, Balut, Tondo, First District, Manila, Capital District, Metro Manila, 1410, Philippines",
+    "osm": [
+      14.6350757,
+      120.9630579
+    ],
+    "errorM": 700
+  },
+  {
+    "id": "h6",
+    "name": "Ospital ng Maynila Medical Center",
+    "type": "Hospital",
+    "stored": [
+      14.57,
+      120.983
+    ],
+    "osmQuery": "name",
+    "osmName": "Ospital ng Maynila, Quirino Avenue, Barangay 701, Malate, Fifth District, Manila, Capital District, Metro Manila, 1004, Philippines",
+    "osm": [
+      14.5640135,
+      120.9864363
+    ],
+    "errorM": 761
+  },
+  {
+    "id": "h7",
+    "name": "Gat Andres Bonifacio Memorial Medical Center",
+    "type": "Hospital",
+    "stored": [
+      14.635,
+      120.962
+    ],
+    "osmQuery": "address",
+    "osmName": "Delpan Street, Tondo, First District, Manila, Capital District, Metro Manila, 1012, Philippines",
+    "osm": [
+      14.6020876,
+      120.9645371
+    ],
+    "errorM": 3670
+  },
+  {
+    "id": "h8",
+    "name": "Sta. Ana Hospital",
+    "type": "Hospital",
+    "stored": [
+      14.582,
+      121.006
+    ],
+    "osmQuery": "address",
+    "osmName": null,
+    "osm": null,
+    "errorM": null
+  },
+  {
+    "id": "h9",
+    "name": "Jose Abad Santos General Hospital",
+    "type": "Hospital",
+    "stored": [
+      14.625,
+      120.97
+    ],
+    "osmQuery": "address",
+    "osmName": "C. M. Recto Avenue, Divisoria, Barangay 238, Tondo, Second District, Manila, Capital District, Metro Manila, 1006, Philippines",
+    "osm": [
+      14.6064968,
+      120.9728342
+    ],
+    "errorM": 2080
+  },
+  {
+    "id": "h10",
+    "name": "Ospital ng Sampaloc",
+    "type": "Hospital",
+    "stored": [
+      14.61,
+      120.99
+    ],
+    "osmQuery": "name",
+    "osmName": "Ospital ng Sampaloc, 677, General Geronimo Street, Barangay 410, Sampaloc, Fourth District, Manila, Capital District, Metro Manila, 1008, Philippines",
+    "osm": [
+      14.6078501,
+      120.9967449
+    ],
+    "errorM": 764
+  },
+  {
+    "id": "h11",
+    "name": "Manila Doctors Hospital",
+    "type": "Hospital",
+    "stored": [
+      14.58,
+      120.984
+    ],
+    "osmQuery": "name",
+    "osmName": "Manila Doctors Hospital, Kalaw Avenue, Ermita, Fifth District, Manila, Capital District, Metro Manila, 1000, Philippines",
+    "osm": [
+      14.5819835,
+      120.9828601
+    ],
+    "errorM": 252
+  },
+  {
+    "id": "h12",
+    "name": "Chinese General Hospital",
+    "type": "Hospital",
+    "stored": [
+      14.62,
+      120.985
+    ],
+    "osmQuery": "name",
+    "osmName": "Chinese General Hospital, Blumentritt Road, Santa Cruz, Third District, Manila, Capital District, Metro Manila, 1014, Philippines",
+    "osm": [
+      14.6260232,
+      120.9886792
+    ],
+    "errorM": 778
+  },
+  {
+    "id": "h13",
+    "name": "University of Santo Tomas Hospital",
+    "type": "Hospital",
+    "stored": [
+      14.611,
+      120.989
+    ],
+    "osmQuery": "name",
+    "osmName": "University of Santo Tomas Hospital, A. H. Lacson Avenue, Sampaloc, Fourth District, Manila, Capital District, Metro Manila, 1015, Philippines",
+    "osm": [
+      14.6112819,
+      120.9901808
+    ],
+    "errorM": 131
+  },
+  {
+    "id": "h14",
+    "name": "Metropolitan Medical Center",
+    "type": "Hospital",
+    "stored": [
+      14.605,
+      120.979
+    ],
+    "osmQuery": "name",
+    "osmName": "Metropolitan Medical Center, Mayhaligue Street, Barangay 257, Tondo, Second District, Manila, Capital District, Metro Manila, 1003, Philippines",
+    "osm": [
+      14.6096313,
+      120.9783605
+    ],
+    "errorM": 520
+  },
+  {
+    "id": "h15",
+    "name": "Mary Johnston Hospital",
+    "type": "Hospital",
+    "stored": [
+      14.618,
+      120.973
+    ],
+    "osmQuery": "name",
+    "osmName": "Mary Johnston Hospital, 1221, J. Nolasco Street, Barangay 245, Tondo, First District, Manila, Capital District, Metro Manila, 1012, Philippines",
+    "osm": [
+      14.6090382,
+      120.9661825
+    ],
+    "errorM": 1237
+  },
+  {
+    "id": "h16",
+    "name": "Manila Central University – FDT Medical Foundation",
+    "type": "Hospital",
+    "stored": [
+      14.628,
+      120.988
+    ],
+    "osmQuery": "address",
+    "osmName": null,
+    "osm": null,
+    "errorM": null
+  },
+  {
+    "id": "c1",
+    "name": "Hi-Precision Diagnostics – UN Ave",
+    "type": "Clinic",
+    "stored": [
+      14.579,
+      120.983
+    ],
+    "osmQuery": "address",
+    "osmName": "United Nations Avenue, Ermita, Fifth District, Manila, Capital District, Metro Manila, 1000, Philippines",
+    "osm": [
+      14.5791147,
+      120.9776638
+    ],
+    "errorM": 574
+  },
+  {
+    "id": "c2",
+    "name": "Healthway QualiMed – Manila",
+    "type": "Clinic",
+    "stored": [
+      14.583,
+      120.986
+    ],
+    "osmQuery": "name",
+    "osmName": "Healthway Qualimed Manila, Taft Avenue, Barangay 669, Ermita, Fifth District, Manila, Capital District, Metro Manila, 1000, Philippines",
+    "osm": [
+      14.5771715,
+      120.9870302
+    ],
+    "errorM": 658
+  },
+  {
+    "id": "c3",
+    "name": "PhilHealth Konsulta Center – Quiapo",
+    "type": "Clinic",
+    "stored": [
+      14.599,
+      120.984
+    ],
+    "osmQuery": "address",
+    "osmName": "Quezon Boulevard, Barangay 383, Barangay 307, Quiapo, Third District, Manila, Capital District, Metro Manila, 1001, Philippines",
+    "osm": [
+      14.598374,
+      120.984133
+    ],
+    "errorM": 71
+  },
+  {
+    "id": "b1",
+    "name": "Tondo Foreshore Health Center",
+    "type": "BHC",
+    "stored": [
+      14.615,
+      120.963
+    ],
+    "osmQuery": "address",
+    "osmName": "Road Lot 10, Barangay 181, Gagalangin, Tondo, Second District, Manila, Capital District, Metro Manila, 1013, Philippines",
+    "osm": [
+      14.6300822,
+      120.9748699
+    ],
+    "errorM": 2108
+  },
+  {
+    "id": "b2",
+    "name": "Vitas Health Center",
+    "type": "BHC",
+    "stored": [
+      14.622,
+      120.959
+    ],
+    "osmQuery": "name",
+    "osmName": "Vitas Health Center, Vitas Road, Gagalangin, Balut, Tondo, First District, Manila, Capital District, Metro Manila, 1013, Philippines",
+    "osm": [
+      14.6268621,
+      120.9620556
+    ],
+    "errorM": 633
+  },
+  {
+    "id": "b3",
+    "name": "Parola Health Center",
+    "type": "BHC",
+    "stored": [
+      14.61,
+      120.96
+    ],
+    "osmQuery": "address",
+    "osmName": "Milcare Water Station, Gate 16, Area D, MICT ROAD, Parola Compound, BRGY 20, Tondo, Manila, MICT South Access Road, Parola, Tondo, First District, Manila, Capital District, Metro Manila, 1012, Philippines",
+    "osm": [
+      14.5976917,
+      120.9581674
+    ],
+    "errorM": 1383
+  },
+  {
+    "id": "b4",
+    "name": "Dagat-Dagatan Health Center",
+    "type": "BHC",
+    "stored": [
+      14.637,
+      120.961
+    ],
+    "osmQuery": "name",
+    "osmName": "Ana Health Center, Kapanalig Street, Barangay 28, Zone 3, Dagat-Dagatan, District 2, Caloocan, Northern Manila District, Metro Manila, 1410, Philippines",
+    "osm": [
+      14.6433119,
+      120.9710252
+    ],
+    "errorM": 1287
+  },
+  {
+    "id": "b5",
+    "name": "Balut Health Center",
+    "type": "BHC",
+    "stored": [
+      14.628,
+      120.964
+    ],
+    "osmQuery": "name",
+    "osmName": "Vitas Health Center, Vitas Road, Gagalangin, Balut, Tondo, First District, Manila, Capital District, Metro Manila, 1013, Philippines",
+    "osm": [
+      14.6268621,
+      120.9620556
+    ],
+    "errorM": 244
+  },
+  {
+    "id": "b6",
+    "name": "Tondo II Health Center",
+    "type": "BHC",
+    "stored": [
+      14.624,
+      120.968
+    ],
+    "osmQuery": "address",
+    "osmName": "Moriones Street, Barangay 245, Tondo, First District, Manila, Capital District, Metro Manila, 1012, Philippines",
+    "osm": [
+      14.6098952,
+      120.9648911
+    ],
+    "errorM": 1604
+  },
+  {
+    "id": "b7",
+    "name": "Isla de Balut Health Center",
+    "type": "BHC",
+    "stored": [
+      14.631,
+      120.961
+    ],
+    "osmQuery": "address",
+    "osmName": null,
+    "osm": null,
+    "errorM": null
+  },
+  {
+    "id": "b8",
+    "name": "San Nicolas Health Center",
+    "type": "BHC",
+    "stored": [
+      14.601,
+      120.977
+    ],
+    "osmQuery": "name",
+    "osmName": "San Nicolas Health Center, Asuncion Street, Barangay 276, San Nicolas, Third District, Manila, Capital District, Metro Manila, 1010, Philippines",
+    "osm": [
+      14.5988897,
+      120.9706939
+    ],
+    "errorM": 718
+  },
+  {
+    "id": "b9",
+    "name": "Binondo Health Center",
+    "type": "BHC",
+    "stored": [
+      14.6,
+      120.973
+    ],
+    "osmQuery": "address",
+    "osmName": "Ongpin Street, Binondo, Third District, Manila, Capital District, Metro Manila, 1006, Philippines",
+    "osm": [
+      14.6002365,
+      120.9751291
+    ],
+    "errorM": 231
+  },
+  {
+    "id": "b10",
+    "name": "Sta. Cruz Health Center",
+    "type": "BHC",
+    "stored": [
+      14.613,
+      120.981
+    ],
+    "osmQuery": "name",
+    "osmName": "Sta. Cruz Health Center - Makati City Health Department, Zapote Street, Santa Cruz, District I, Makati, Southern Manila District, Metro Manila, 1205, Philippines",
+    "osm": [
+      14.5682048,
+      121.016074
+    ],
+    "errorM": 6249
+  },
+  {
+    "id": "b11",
+    "name": "Quiapo Health Center",
+    "type": "BHC",
+    "stored": [
+      14.598,
+      120.982
+    ],
+    "osmQuery": "address",
+    "osmName": "Quezon Boulevard, Barangay 383, Barangay 307, Quiapo, Third District, Manila, Capital District, Metro Manila, 1001, Philippines",
+    "osm": [
+      14.598374,
+      120.984133
+    ],
+    "errorM": 233
+  },
+  {
+    "id": "b12",
+    "name": "Sampaloc Health Center",
+    "type": "BHC",
+    "stored": [
+      14.612,
+      120.992
+    ],
+    "osmQuery": "name",
+    "osmName": "Dapitan Health Center, Piy Margal Street, Barangay 494, Sampaloc, Fourth District, Manila, Capital District, Metro Manila, 1008, Philippines",
+    "osm": [
+      14.6174002,
+      120.9965012
+    ],
+    "errorM": 771
+  },
+  {
+    "id": "b13",
+    "name": "San Miguel Health Center",
+    "type": "BHC",
+    "stored": [
+      14.594,
+      120.99
+    ],
+    "osmQuery": "name",
+    "osmName": "San Miguel Health Center, Nicanor Padilla Street, San Miguel, Sixth District, Manila, Capital District, Metro Manila, 1005, Philippines",
+    "osm": [
+      14.5924098,
+      120.9908172
+    ],
+    "errorM": 197
+  },
+  {
+    "id": "b14",
+    "name": "Laging Handa Health Center",
+    "type": "BHC",
+    "stored": [
+      14.615,
+      120.995
+    ],
+    "osmQuery": "address",
+    "osmName": null,
+    "osm": null,
+    "errorM": null
+  },
+  {
+    "id": "b15",
+    "name": "Intramuros Health Center",
+    "type": "BHC",
+    "stored": [
+      14.5888,
+      120.976
+    ],
+    "osmQuery": "address",
+    "osmName": "Cabildo Street, Barangay 655, Intramuros, Fifth District, Manila, Capital District, Metro Manila, 1002, Philippines",
+    "osm": [
+      14.5912586,
+      120.9744504
+    ],
+    "errorM": 320
+  },
+  {
+    "id": "b16",
+    "name": "Ermita Health Center",
+    "type": "BHC",
+    "stored": [
+      14.581,
+      120.981
+    ],
+    "osmQuery": "address",
+    "osmName": "Manila Executive Regency, Jorge Bocobo Street, Barangay 670, Ermita, Fifth District, Manila, Capital District, Metro Manila, 1000, Philippines",
+    "osm": [
+      14.5787802,
+      120.9824139
+    ],
+    "errorM": 290
+  },
+  {
+    "id": "b17",
+    "name": "Malate Health Center",
+    "type": "BHC",
+    "stored": [
+      14.572,
+      120.986
+    ],
+    "osmQuery": "name",
+    "osmName": "Rosario Reyes Health Center, 627, San Andres Street, Barangay 702, Malate, Fifth District, Manila, Capital District, Metro Manila, 1004, Philippines",
+    "osm": [
+      14.5695823,
+      120.9878023
+    ],
+    "errorM": 332
+  },
+  {
+    "id": "b18",
+    "name": "Paco Health Center",
+    "type": "BHC",
+    "stored": [
+      14.585,
+      120.987
+    ],
+    "osmQuery": "name",
+    "osmName": "Paco Health Center, Quirino Avenue Extension, Barangay 815, Paco, Fifth District, Manila, Capital District, Metro Manila, 1007, Philippines",
+    "osm": [
+      14.5820305,
+      120.9978025
+    ],
+    "errorM": 1208
+  },
+  {
+    "id": "b19",
+    "name": "Port Area Health Center",
+    "type": "BHC",
+    "stored": [
+      14.586,
+      120.969
+    ],
+    "osmQuery": "address",
+    "osmName": "Port Area, Fifth District, Manila, Capital District, Metro Manila, 1018, Philippines",
+    "osm": [
+      14.5889597,
+      120.9686124
+    ],
+    "errorM": 332
+  },
+  {
+    "id": "b20",
+    "name": "Sta. Ana Health Center",
+    "type": "BHC",
+    "stored": [
+      14.579,
+      121.004
+    ],
+    "osmQuery": "address",
+    "osmName": "New Panaderos St, Sta. Ana, Manila, 1009 Metro Manila, New Panaderos Street, Vulcan Compound, Punta, Santa Ana, Sixth District, Manila, Capital District, Metro Manila, 1009, Philippines",
+    "osm": [
+      14.5849621,
+      121.0190372
+    ],
+    "errorM": 1749
+  },
+  {
+    "id": "b21",
+    "name": "Pandacan Health Center",
+    "type": "BHC",
+    "stored": [
+      14.587,
+      121
+    ],
+    "osmQuery": "name",
+    "osmName": "Bagong Barangay Health Center, West Zamora Street, Kahilum Subdivision, Barangay 872, Pandacan, Sixth District, Manila, Capital District, Metro Manila, 1011, Philippines",
+    "osm": [
+      14.5857801,
+      121.0010194
+    ],
+    "errorM": 174
+  },
+  {
+    "id": "b22",
+    "name": "San Andres Health Center",
+    "type": "BHC",
+    "stored": [
+      14.574,
+      121.001
+    ],
+    "osmQuery": "name",
+    "osmName": "San Andres Health Center, Ana Sarmiento Street, Barangay 688 Zone 75, Barangay 738, Malate, Fifth District, Manila, Capital District, Metro Manila, 1017, Philippines",
+    "osm": [
+      14.5731365,
+      120.9987011
+    ],
+    "errorM": 265
+  },
+  {
+    "id": "b23",
+    "name": "Manila City Health Office – Main",
+    "type": "BHC",
+    "stored": [
+      14.592,
+      120.979
+    ],
+    "osmQuery": "address",
+    "osmName": "Antonio Villegas Street, 659, Ermita, Fifth District, Manila, Capital District, Metro Manila, 1000, Philippines",
+    "osm": [
+      14.5886272,
+      120.9821355
+    ],
+    "errorM": 504
+  },
+  {
+    "id": "b24",
+    "name": "Baseco Health Center",
+    "type": "BHC",
+    "stored": [
+      14.582,
+      120.964
+    ],
+    "osmQuery": "address",
+    "osmName": "BASECO Compound, Port Area, Fifth District, Manila, Capital District, Metro Manila, 1018, Philippines",
+    "osm": [
+      14.5901619,
+      120.9580097
+    ],
+    "errorM": 1113
+  },
+  {
+    "id": "b25",
+    "name": "Tondo I-A Health Center",
+    "type": "BHC",
+    "stored": [
+      14.613,
+      120.966
+    ],
+    "osmQuery": "address",
+    "osmName": "Juan Luna Street, Barangay 181, Gagalangin, Tondo, Second District, Manila, Capital District, Metro Manila, 1410, Philippines",
+    "osm": [
+      14.6308014,
+      120.9743622
+    ],
+    "errorM": 2174
+  },
+  {
+    "id": "b26",
+    "name": "Del Pan Health Center",
+    "type": "BHC",
+    "stored": [
+      14.62,
+      120.971
+    ],
+    "osmQuery": "address",
+    "osmName": "Del Pan, Zaragoza Street, Tondo, First District, Manila, Capital District, Metro Manila, 1012, Philippines",
+    "osm": [
+      14.6029521,
+      120.9640482
+    ],
+    "errorM": 2038
+  },
+  {
+    "id": "b27",
+    "name": "Gagalangin Health Center",
+    "type": "BHC",
+    "stored": [
+      14.626,
+      120.97
+    ],
+    "osmQuery": "name",
+    "osmName": "Vitas Health Center, Vitas Road, Gagalangin, Balut, Tondo, First District, Manila, Capital District, Metro Manila, 1013, Philippines",
+    "osm": [
+      14.6268621,
+      120.9620556
+    ],
+    "errorM": 860
+  },
+  {
+    "id": "b28",
+    "name": "Santa Mesa Health Center",
+    "type": "BHC",
+    "stored": [
+      14.6,
+      121.005
+    ],
+    "osmQuery": "name",
+    "osmName": "Esperanza Health Center, Teresa Street, 508, Santa Mesa, Sixth District, Manila, Capital District, Metro Manila, 1016, Philippines",
+    "osm": [
+      14.6005667,
+      121.0126699
+    ],
+    "errorM": 828
+  }
+]

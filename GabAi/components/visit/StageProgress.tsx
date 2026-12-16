@@ -29,7 +29,7 @@ export function StageProgress({ loc, onStage }: { loc: VisitLocation; onStage: (
                 />
                 <span
                   className={`mt-2 flex items-center gap-1 text-xs font-bold sm:text-sm ${
-                    active ? 'text-brand-primary' : 'text-brand-text/55 group-hover:text-brand-text'
+                    active ? 'text-brand-primary' : 'text-brand-text/70 group-hover:text-brand-text'
                   }`}
                 >
                   {done && <Check size={14} />}
@@ -41,7 +41,7 @@ export function StageProgress({ loc, onStage }: { loc: VisitLocation; onStage: (
         })}
       </ol>
       {loc.stage === 'paghahanda' && (
-        <p className="mt-3 text-xs font-semibold text-brand-text/55">
+        <p className="mt-3 text-xs font-semibold text-brand-text/70">
           Hakbang {PAGHAHANDA_STEPS.indexOf(loc.step) + 1} sa {PAGHAHANDA_STEPS.length}
         </p>
       )}

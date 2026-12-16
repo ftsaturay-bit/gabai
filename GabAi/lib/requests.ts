@@ -61,6 +61,27 @@ export function validateRecallRequest(
   return { ok: true, text, audio, language: cleanLanguage(b.language), history: cleanHistory(b.history) }
 }
 
+const inPhilippines = (lat: unknown, lng: unknown) =>
+  typeof lat === 'number' && typeof lng === 'number' && lat >= 4.5 && lat <= 21.5 && lng >= 116 && lng <= 127
+
+/** Both points must be real numbers inside the Philippines; anything else is a 400, not a guessed route. */
+export function validateCommuteRequest(
+  body: unknown,
+): { ok: true; origin: { lat: number; lng: number }; dest: { lat: number; lng: number }; facilityName: string } | Invalid {
+  const b = obj(body)
+  if (!inPhilippines(b.originLat, b.originLng) || !inPhilippines(b.destinationLat, b.destinationLng)) {
+    return { ok: false, error: 'Kailangan ang lokasyon mo at ng pasilidad.' }
+  }
+  return {
+    ok: true,
+    origin: { lat: b.originLat, lng: b.originLng },
+    dest: { lat: b.destinationLat, lng: b.destinationLng },
+    facilityName: cleanText(b.facilityName, 200) || 'destinasyon',
+  }
+}
+
+export const MAX_GEOCODE_QUERY = 200
+
 /** Reads a JSON body; anything that isn't an object becomes {}. */
 export async function readJson(req: Request): Promise<Record<string, any>> {
   return obj(await req.json().catch(() => null))

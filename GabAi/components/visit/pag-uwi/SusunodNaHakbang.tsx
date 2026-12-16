@@ -26,7 +26,7 @@ export function SusunodNaHakbang({ visit, go }: StageProps & { visit: Visit & { 
       <Button className="mt-4 w-full sm:w-auto" onClick={startReferral}>
         Simulan ang bagong bisita <ArrowRight size={16} />
       </Button>
-      <p className="mt-2 text-xs text-brand-text/55">Matatapos at mase-save ang bisitang ito sa Alaala Ko.</p>
+      <p className="mt-2 text-xs text-brand-text/70">Matatapos at mase-save ang bisitang ito sa Alaala Ko.</p>
     </Card>
   )
 }

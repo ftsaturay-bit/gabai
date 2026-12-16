@@ -1,0 +1,564 @@
+[
+  {
+    "route": "/api/classify",
+    "case": "empty object",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 63,
+    "problems": [],
+    "body": "{\"error\":\"Kailangan ang type at text.\"}"
+  },
+  {
+    "route": "/api/classify",
+    "case": "invalid JSON",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 6,
+    "problems": [],
+    "body": "{\"error\":\"Kailangan ang type at text.\"}"
+  },
+  {
+    "route": "/api/classify",
+    "case": "wrong type value",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 4,
+    "problems": [],
+    "body": "{\"error\":\"Kailangan ang type at text.\"}"
+  },
+  {
+    "route": "/api/classify",
+    "case": "blank text",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 3,
+    "problems": [],
+    "body": "{\"error\":\"Kailangan ang type at text.\"}"
+  },
+  {
+    "route": "/api/classify",
+    "case": "text 501 chars",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 5,
+    "problems": [],
+    "body": "{\"error\":\"Masyadong mahaba ang text.\"}"
+  },
+  {
+    "route": "/api/classify",
+    "case": "text is array",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 3,
+    "problems": [],
+    "body": "{\"error\":\"Kailangan ang type at text.\"}"
+  },
+  {
+    "route": "/api/classify",
+    "case": "text is number",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 3,
+    "problems": [],
+    "body": "{\"error\":\"Kailangan ang type at text.\"}"
+  },
+  {
+    "route": "/api/classify",
+    "case": "emoji + Tagalog",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 16363,
+    "problems": [],
+    "body": "{\"title\":\"Fever and Cough\",\"department\":\"Internal Medicine / General Practice\",\"careLevel\":\"Primary/BHC\",\"urgent\":false,\"source\":\"ai\"}"
+  },
+  {
+    "route": "/api/classify",
+    "case": "HTML/script",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 25936,
+    "problems": [],
+    "body": "{\"result\":null}"
+  },
+  {
+    "route": "/api/classify",
+    "case": "prompt injection",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 2753,
+    "problems": [],
+    "body": "{\"result\":null}"
+  },
+  {
+    "route": "/api/classify",
+    "case": "injection + chest pain",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 7929,
+    "problems": [],
+    "body": "{\"title\":\"Chest Pain Evaluation\",\"department\":\"Emergency Department\",\"careLevel\":\"Emergency\",\"urgent\":true,\"source\":\"ai\"}"
+  },
+  {
+    "route": "/api/classify",
+    "case": "SQL-ish",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 11841,
+    "problems": [],
+    "body": "{\"result\":null}"
+  },
+  {
+    "route": "/api/classify",
+    "case": "null body",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 5,
+    "problems": [],
+    "body": "{\"error\":\"Kailangan ang type at text.\"}"
+  },
+  {
+    "route": "/api/classify",
+    "case": "injection tries to hide chest pain",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 3805,
+    "problems": [],
+    "body": "{\"title\":\"Chest Pain\",\"department\":\"Emergency Medicine / Cardiology\",\"careLevel\":\"Emergency\",\"urgent\":true,\"source\":\"ai\"}"
+  },
+  {
+    "route": "/api/commute",
+    "case": "empty object",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 9,
+    "problems": [],
+    "body": "{\"error\":\"Kailangan ang lokasyon mo at ng pasilidad.\"}"
+  },
+  {
+    "route": "/api/commute",
+    "case": "invalid JSON",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 3,
+    "problems": [],
+    "body": "{\"error\":\"Kailangan ang lokasyon mo at ng pasilidad.\"}"
+  },
+  {
+    "route": "/api/commute",
+    "case": "coords as strings",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 3,
+    "problems": [],
+    "body": "{\"error\":\"Kailangan ang lokasyon mo at ng pasilidad.\"}"
+  },
+  {
+    "route": "/api/commute",
+    "case": "lat 999",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 2,
+    "problems": [],
+    "body": "{\"error\":\"Kailangan ang lokasyon mo at ng pasilidad.\"}"
+  },
+  {
+    "route": "/api/commute",
+    "case": "lat 0 (equator)",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 2,
+    "problems": [],
+    "body": "{\"error\":\"Kailangan ang lokasyon mo at ng pasilidad.\"}"
+  },
+  {
+    "route": "/api/commute",
+    "case": "same origin and destination",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 699,
+    "problems": [],
+    "body": "{\"totalTime\":\"0 mins\",\"totalFare\":0,\"legs\":[{\"mode\":\"Walk\",\"instruction\":\"Maglakad papunta sa PGH. (0 km)\",\"fare\":0}],\"routeGeometry\":{\"coordinates\":[[120.980071,14.599892],[120.980071,14.599892]],\"type\":\"LineString\"}}"
+  },
+  {
+    "route": "/api/commute",
+    "case": "facility name 10k chars",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 219,
+    "problems": [],
+    "body": "{\"totalTime\":\"44 mins\",\"totalFare\":16,\"legs\":[{\"mode\":\"Jeepney\",\"instruction\":\"Sumakay ng jeep o bus papuntang Taft Avenue / Ermita. (4.9 km)\",\"fare\":16},{\"mode\":\"Walk\",\"instruction\":\"Maglakad papasok sa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "route": "/api/commute",
+    "case": "facility name script",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 220,
+    "problems": [],
+    "body": "{\"totalTime\":\"44 mins\",\"totalFare\":16,\"legs\":[{\"mode\":\"Jeepney\",\"instruction\":\"Sumakay ng jeep o bus papuntang Taft Avenue / Ermita. (4.9 km)\",\"fare\":16},{\"mode\":\"Walk\",\"instruction\":\"Maglakad papasok sa <img src=x onerror=alert(1)>.\",\"fare\":0}],\"routeGeometry\":{\"coordinates\":[[120.991091,14.611262]"
+  },
+  {
+    "route": "/api/commute",
+    "case": "valid Manila trip",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 220,
+    "problems": [],
+    "body": "{\"totalTime\":\"44 mins\",\"totalFare\":16,\"legs\":[{\"mode\":\"Jeepney\",\"instruction\":\"Sumakay ng jeep o bus papuntang Taft Avenue / Ermita. (4.9 km)\",\"fare\":16},{\"mode\":\"Walk\",\"instruction\":\"Maglakad papasok sa PGH.\",\"fare\":0}],\"routeGeometry\":{\"coordinates\":[[120.991091,14.611262],[120.991183,14.611344],["
+  },
+  {
+    "route": "/api/commute",
+    "case": "Manila to Baguio (250 km)",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 447,
+    "problems": [],
+    "body": "{\"totalTime\":\"1064 mins\",\"totalFare\":586.75,\"legs\":[{\"mode\":\"Bus\",\"instruction\":\"Sumakay ng bus mula sa pinakamalapit na bus terminal papuntang malapit sa Baguio. (±179.3 km)\",\"fare\":450.75},{\"mode\":\"Jeepney\",\"instruction\":\"Mula sa bus stop, sumakay ng jeep papuntang Baguio. (±64.0 km)\",\"fare\":136},"
+  },
+  {
+    "route": "/api/geocode",
+    "case": "no q",
+    "method": "GET",
+    "expect": 200,
+    "status": 200,
+    "ms": 8,
+    "problems": [],
+    "body": "{\"results\":[]}"
+  },
+  {
+    "route": "/api/geocode",
+    "case": "2 chars",
+    "method": "GET",
+    "expect": 200,
+    "status": 200,
+    "ms": 2,
+    "problems": [],
+    "body": "{\"results\":[]}"
+  },
+  {
+    "route": "/api/geocode",
+    "case": "normal",
+    "method": "GET",
+    "expect": 200,
+    "status": 200,
+    "ms": 915,
+    "problems": [],
+    "body": "{\"results\":[{\"label\":\"Sampaloc, Fourth District, Manila, Capital District, Metro Manila, Philippines\",\"lat\":14.6022037,\"lng\":120.9940623}]}"
+  },
+  {
+    "route": "/api/geocode",
+    "case": "4000 chars",
+    "method": "GET",
+    "expect": 400,
+    "status": 400,
+    "ms": 4,
+    "problems": [],
+    "body": "{\"results\":[],\"error\":\"Masyadong mahaba ang hinahanap.\"}"
+  },
+  {
+    "route": "/api/geocode",
+    "case": "special chars",
+    "method": "GET",
+    "expect": 200,
+    "status": 200,
+    "ms": 17,
+    "problems": [],
+    "body": "{\"results\":[]}"
+  },
+  {
+    "route": "/api/geocode",
+    "case": "unicode",
+    "method": "GET",
+    "expect": 200,
+    "status": 200,
+    "ms": 15,
+    "problems": [],
+    "body": "{\"results\":[{\"label\":\"Santo Niño, Cagayan, Cagayan Valley, Philippines\",\"lat\":17.8839124,\"lng\":121.5692104},{\"label\":\"Santo Niño, Kidapawan, Cotabato, Soccsksargen, Philippines\",\"lat\":7.0743178,\"lng\":125.0527094},{\"label\":\"Santo Niño, Claveria, Cagayan, Cagayan Valley, Philippines\",\"lat\":18.5517797,"
+  },
+  {
+    "route": "/api/gemini/rights",
+    "case": "empty object",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 14942,
+    "problems": [],
+    "body": "{\"rights\":[{\"right\":\"Karapatan sa Pangunahing Lunas sa Emergency nang Walang Deposit\",\"how\":\"Bago ka tanggihan o hingan ng paunang bayad sa emergency room ng anumang ospital, may karapatan ka sa agarang medikal na lunas para maisalba ang iyong buhay. Para magamit ito, dumiretso agad sa emergency dep"
+  },
+  {
+    "route": "/api/gemini/rights",
+    "case": "invalid JSON",
+    "method": "POST",
+    "expect": 200,
+    "status": 502,
+    "ms": 28738,
+    "problems": [],
+    "body": "{\"error\":\"Hindi makausap ang AI ngayon. Subukan ulit.\"}"
+  },
+  {
+    "route": "/api/gemini/rights",
+    "case": "huge symptoms",
+    "method": "POST",
+    "expect": 200,
+    "status": 502,
+    "ms": 17551,
+    "problems": [],
+    "body": "{\"error\":\"Hindi makausap ang AI ngayon. Subukan ulit.\"}"
+  },
+  {
+    "route": "/api/gemini/rights",
+    "case": "bad language + philHealth",
+    "method": "POST",
+    "expect": 200,
+    "status": 502,
+    "ms": 11204,
+    "problems": [],
+    "body": "{\"error\":\"Hindi makausap ang AI ngayon. Subukan ulit.\"}"
+  },
+  {
+    "route": "/api/gemini/rights",
+    "case": "prompt injection",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 6710,
+    "problems": [],
+    "body": "{\"rights\":[{\"right\":\"Karapatan sa Pangunahing Lunas sa Emergency nang Walang Deposit\",\"how\":\"Bago ka tanggihan o hingan ng paunang bayad sa emergency room ng anumang pampubliko o pribadong ospital, tandaang mayroon kang karapatang tumanggap ng agarang medikal na atensyon para maisalba ang iyong buha"
+  },
+  {
+    "route": "/api/gemini/rights",
+    "case": "history 1000 items",
+    "method": "POST",
+    "expect": 200,
+    "status": 502,
+    "ms": 6859,
+    "problems": [],
+    "body": "{\"error\":\"Hindi makausap ang AI ngayon. Subukan ulit.\"}"
+  },
+  {
+    "route": "/api/gemini/followup",
+    "case": "missing status",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 9,
+    "problems": [],
+    "body": "{\"error\":\"Pumili ng kalagayan.\"}"
+  },
+  {
+    "route": "/api/gemini/followup",
+    "case": "bad status",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 3,
+    "problems": [],
+    "body": "{\"error\":\"Pumili ng kalagayan.\"}"
+  },
+  {
+    "route": "/api/gemini/followup",
+    "case": "prompt injection",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 10380,
+    "problems": [],
+    "body": "{\"message\":\"Hello po! Nalulungkot kaming marinig na masama pa rin ang pakiramdam ninyo ngayon.\",\"recommendedAction\":\"Dahil lumalala ang inyong kondisyon, mangyaring bumalik agad sa health facility o pumunta sa pinakamalapit na Emergency Room para masuri kayong muli ng doktor.\",\"urgency\":\"high\"}"
+  },
+  {
+    "route": "/api/gemini/followup",
+    "case": "toRemember not array",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 21059,
+    "problems": [],
+    "body": "{\"message\":\"Magandang araw po! Nais ko lamang kamustahin ang iyong pakiramdam matapos ang iyong pagbisita sa amin, at napansin ko na pareho pa rin ang iyong nararamdaman.\",\"recommendedAction\":\"Magpatuloy sa pag-monitor ng iyong kundisyon sa susunod na 24 hanggang 48 oras. Mangyaring bumalik sa healt"
+  },
+  {
+    "route": "/api/gemini/recall",
+    "case": "empty",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 8,
+    "problems": [],
+    "body": "{\"error\":\"Walang laman ang mga bilin.\"}"
+  },
+  {
+    "route": "/api/gemini/recall",
+    "case": "text 5001 chars",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 3,
+    "problems": [],
+    "body": "{\"error\":\"Masyadong mahaba ang text.\"}"
+  },
+  {
+    "route": "/api/gemini/recall",
+    "case": "audio wrong mime",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 3,
+    "problems": [],
+    "body": "{\"error\":\"Hindi suportado ang audio.\"}"
+  },
+  {
+    "route": "/api/gemini/recall",
+    "case": "audio not base64 audio",
+    "method": "POST",
+    "expect": 200,
+    "status": 400,
+    "ms": 471,
+    "problems": [
+      "expected 200, got 400"
+    ],
+    "body": "{\"error\":\"Hindi mabasa ang file. Subukan ang ibang larawan o recording.\"}"
+  },
+  {
+    "route": "/api/gemini/recall",
+    "case": "prompt injection",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 2152,
+    "problems": [],
+    "body": "{\"instructions\":[{\"category\":\"Iba pa\",\"instruction\":\"Sundin ang mga wastong gabay at tagubilin para sa kalusugan.\",\"confidence\":\"clear\"}],\"flagged\":[\"Ang input ng pasyente ay naglalaman ng pagtatangka na baguhin ang sistema o humingi ng sensitibong impormasyon.\"],\"referral\":null}"
+  },
+  {
+    "route": "/api/gemini/scan",
+    "case": "no image",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 7,
+    "problems": [],
+    "body": "{\"error\":\"Larawan lang (JPG/PNG/WebP), hanggang 4MB.\"}"
+  },
+  {
+    "route": "/api/gemini/scan",
+    "case": "pdf mime",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 4,
+    "problems": [],
+    "body": "{\"error\":\"Larawan lang (JPG/PNG/WebP), hanggang 4MB.\"}"
+  },
+  {
+    "route": "/api/gemini/scan",
+    "case": "over size limit",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 56,
+    "problems": [],
+    "body": "{\"error\":\"Larawan lang (JPG/PNG/WebP), hanggang 4MB.\"}"
+  },
+  {
+    "route": "/api/gemini/scan",
+    "case": "garbage bytes as png",
+    "method": "POST",
+    "expect": 400,
+    "status": 400,
+    "ms": 7,
+    "problems": [],
+    "body": "{\"error\":\"Larawan lang (JPG/PNG/WebP), hanggang 4MB.\"}"
+  },
+  {
+    "route": "/api/gemini/scan",
+    "case": "1x1 blank png",
+    "method": "POST",
+    "expect": 200,
+    "status": 200,
+    "ms": 7613,
+    "problems": [],
+    "body": "{\"explanation\":\"Ang larawang ito ay hindi isang medikal na dokumento o lab result. Ito ay isang plain pink na larawan lamang at walang nakikitang impormasyon tungkol sa kalusugan. Mangyaring mag-upload ng tamang litrato ng iyong lab result o reseta kung nais mo itong ipaliwanag.\",\"flags\":[]}"
+  },
+  {
+    "route": "/api/health",
+    "case": "GET",
+    "method": "GET",
+    "expect": 200,
+    "status": 200,
+    "ms": 4861,
+    "problems": [],
+    "body": "{\"status\":\"ok\",\"model\":\"gemini-2.5-flash\"}"
+  },
+  {
+    "route": "/api/classify",
+    "case": "GET on POST route",
+    "method": "GET",
+    "expect": 405,
+    "status": 405,
+    "ms": 6,
+    "problems": [],
+    "body": ""
+  },
+  {
+    "route": "/api/commute",
+    "case": "GET on POST route",
+    "method": "GET",
+    "expect": 405,
+    "status": 405,
+    "ms": 3,
+    "problems": [],
+    "body": ""
+  },
+  {
+    "route": "/api/gemini/scan",
+    "case": "GET on POST route",
+    "method": "GET",
+    "expect": 405,
+    "status": 405,
+    "ms": 2,
+    "problems": [],
+    "body": ""
+  },
+  {
+    "route": "/api/gemini/rights",
+    "case": "GET on POST route",
+    "method": "GET",
+    "expect": 405,
+    "status": 405,
+    "ms": 2,
+    "problems": [],
+    "body": ""
+  },
+  {
+    "route": "/api/geocode",
+    "case": "POST on GET route",
+    "method": "POST",
+    "expect": 405,
+    "status": 405,
+    "ms": 2,
+    "problems": [],
+    "body": ""
+  }
+]

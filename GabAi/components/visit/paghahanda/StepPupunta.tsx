@@ -82,7 +82,7 @@ export function StepPupunta({ visit, go }: StageProps) {
               height="100%"
             />
           </div>
-          {!location && <p className="mt-2 text-xs text-brand-text/60 lg:hidden">Tip: i-tap ang mapa para ilagay ang lokasyon mo.</p>}
+          {!location && <p className="mt-2 text-xs text-brand-text/70 lg:hidden">Tip: i-tap ang mapa para ilagay ang lokasyon mo.</p>}
         </div>
 
         <div className={`flex min-h-0 flex-col p-4 ${cardClass()}`}>
@@ -118,7 +118,7 @@ export function StepPupunta({ visit, go }: StageProps) {
                 </div>
               )}
 
-              <p className="mt-4 mb-2 text-xs font-semibold text-brand-text/55">{ranked.length} pasilidad</p>
+              <p className="mt-4 mb-2 text-xs font-semibold text-brand-text/70">{ranked.length} pasilidad</p>
               {ranked.length === 0 ? (
                 <p className={`p-4 text-sm text-brand-text/75 ${cardClass({ tone: 'cream' })}`}>
                   Walang tugma. Subukang tanggalin ang ilang filter o piliin ang &ldquo;Pinakamalapit&rdquo;.
@@ -139,7 +139,7 @@ export function StepPupunta({ visit, go }: StageProps) {
                             <p className={`font-bold leading-snug ${active ? 'text-brand-primary' : 'text-brand-text'}`}>{f.name}</p>
                             {active && <Check size={18} className="shrink-0 text-brand-primary" />}
                           </div>
-                          <p className="mt-0.5 text-xs text-brand-text/60">{f.address}</p>
+                          <p className="mt-0.5 text-xs text-brand-text/70">{f.address}</p>
                           <p className="mt-2 text-xs font-semibold text-brand-text/80">
                             {f.distKm.toFixed(1)} km · ~{Math.max(5, Math.round((f.distKm / TRAVEL_SPEED_KM_PER_HR) * 60))} min ·{' '}
                             {TYPE_LABEL[f.type]}

@@ -40,14 +40,14 @@ export function StepDadalhin({ visit, go }: StageProps) {
                 className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-brand-success"
               />
               <div className="min-w-0">
-                <label htmlFor={`chk-${item.id}`} className={`block cursor-pointer font-bold ${done ? 'text-brand-text/60 line-through' : ''}`}>
+                <label htmlFor={`chk-${item.id}`} className={`block cursor-pointer font-bold ${done ? 'text-brand-text/70 line-through' : ''}`}>
                   {item.title}
                 </label>
                 <p className="mt-0.5 text-sm text-brand-text/70">{item.detail}</p>
                 <details className="mt-2 text-sm">
                   <summary className="cursor-pointer font-semibold text-brand-primary">Paano kumuha</summary>
                   <p className="mt-1 text-brand-text/80">{item.how}</p>
-                  <p className="mt-1 text-xs text-brand-text/60">
+                  <p className="mt-1 text-xs text-brand-text/70">
                     {item.cost} · {item.time}
                   </p>
                 </details>

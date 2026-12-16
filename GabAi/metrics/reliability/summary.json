@@ -1,0 +1,28 @@
+{
+  "before": {
+    "cases": 56,
+    "passed": 47,
+    "aiCallsExpectedToSucceed": 16,
+    "aiOutageAnswers": 5,
+    "maxMs": 60004,
+    "failures": [
+      "/api/commute | empty object: expected 400, got 200",
+      "/api/commute | invalid JSON: expected 400, got 200",
+      "/api/commute | coords as strings: expected 400, got 200",
+      "/api/commute | lat 999: expected 400, got 200",
+      "/api/commute | lat 0 (equator): expected 400, got 200",
+      "/api/geocode | 4000 chars: expected 400, got 200",
+      "/api/gemini/rights | huge symptoms: no response; expected 200, got timeout/error",
+      "/api/gemini/recall | audio not base64 audio: expected 400, got 502",
+      "/api/gemini/scan | garbage bytes as png: expected 400, got 502"
+    ]
+  },
+  "after": {
+    "cases": 56,
+    "passed": 56,
+    "aiCallsExpectedToSucceed": 16,
+    "aiOutageAnswers": 4,
+    "maxMs": 28738,
+    "failures": []
+  }
+}

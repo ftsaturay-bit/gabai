@@ -84,7 +84,7 @@ export function KumustaKaNa({ visit }: { visit: Visit }) {
           ))}
         </div>
         <label htmlFor="followup-note" className="mt-4 mb-1 block text-sm font-bold">
-          Ano pa ang nararamdaman mo? <span className="font-normal text-brand-text/55">(hindi kailangan)</span>
+          Ano pa ang nararamdaman mo? <span className="font-normal text-brand-text/70">(hindi kailangan)</span>
         </label>
         <textarea
           id="followup-note"

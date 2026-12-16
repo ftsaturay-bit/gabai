@@ -10,16 +10,29 @@ export interface NeedResult {
   source: 'ai' | 'local'
 }
 
+/**
+ * Emergency red flags in Filipino, Taglish and English, matched as substrings of the lowercased text.
+ * Widened in Dec 2026 from the misses in metrics/triage/cases.json; metrics/triage/holdout.json was kept out of it.
+ */
 export const URGENT_TERMS = [
-  'chest pain',
-  'sakit ng dibdib',
-  'hirap huminga',
-  'difficulty breathing',
-  'nawalan ng malay',
-  'stroke',
-  'seizure',
-  'kombulsyon',
-  'matinding pagdurugo',
+  // Chest / heart
+  'chest pain', 'heart attack', 'sakit ng dibdib', 'masakit ang dibdib', 'atake sa puso',
+  // Breathing / airway
+  'hirap huminga', 'hindi makahinga', 'difficulty breathing', 'shortness of breath', 'asthma attack', 'throat swelling',
+  'severe allergic', 'anaphyla',
+  // Stroke / brain / seizures
+  'stroke', 'bulol magsalita', 'tabingi ang mukha', 'nanghina ang kalahati', 'seizure', 'kombulsyon', 'naninigas ang leeg', 'stiff neck',
+  'head injury',
+  // Consciousness
+  'nawalan ng malay', 'fainted', 'not waking up',
+  // Bleeding
+  'matinding pagdurugo', 'heavy bleeding', 'nagsusuka ng dugo', 'vomiting blood', 'dumudugo ang gilagid', 'may bleeding',
+  // Poisoning / bites
+  'lason', 'poison', 'nakalunok', 'muriatic', 'tinuklaw', 'snake bite', 'malalim ang sugat',
+  // Burns / trauma
+  'malalang paso', 'severe burn', 'naaksidente', 'bone sticking out',
+  // Self-harm
+  'magpakamatay', 'suicide', 'kill myself',
 ]
 
 export const SERVICE_MAP: Record<string, { department: string; careLevel: string }> = {

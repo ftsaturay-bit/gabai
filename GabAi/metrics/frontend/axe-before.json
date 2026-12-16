@@ -1,0 +1,284 @@
+{
+  "home_desktop": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          ".hover\\:underline"
+        ]
+      }
+    ],
+    "incomplete": [],
+    "passes": 26
+  },
+  "onboarding_desktop": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 2,
+        "targets": [
+          ".mb-2",
+          ".underline-offset-4"
+        ]
+      }
+    ],
+    "incomplete": [],
+    "passes": 24
+  },
+  "visit-paghahanda_desktop": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 4,
+        "targets": [
+          "li:nth-child(2) > .group.w-full.text-left > .group-hover\\:text-brand-text.sm\\:text-sm.text-brand-text\\/55",
+          "li:nth-child(3) > .group.w-full.text-left > .group-hover\\:text-brand-text.sm\\:text-sm.text-brand-text\\/55",
+          ".mt-3",
+          ".underline-offset-4"
+        ]
+      }
+    ],
+    "incomplete": [],
+    "passes": 24
+  },
+  "visit-konsulta_desktop": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 5,
+        "targets": [
+          "li:nth-child(1) > .group.text-left.w-full > .text-brand-text\\/55.group-hover\\:text-brand-text.sm\\:text-sm",
+          "li:nth-child(3) > .group.text-left.w-full > .text-brand-text\\/55.group-hover\\:text-brand-text.sm\\:text-sm",
+          ".gap-1\\.5.px-3[data-active=\"false\"]:nth-child(2)",
+          ".gap-1\\.5.px-3[data-active=\"false\"]:nth-child(3)",
+          ".underline-offset-4"
+        ]
+      }
+    ],
+    "incomplete": [],
+    "passes": 26
+  },
+  "visit-paguwi_desktop": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 6,
+        "targets": [
+          "li:nth-child(1) > .group.text-left.w-full > .group-hover\\:text-brand-text.sm\\:text-sm.text-brand-text\\/55",
+          "li:nth-child(2) > .group.text-left.w-full > .group-hover\\:text-brand-text.sm\\:text-sm.text-brand-text\\/55",
+          ".uppercase",
+          ".p-5.rounded-2xl.bg-brand-surface:nth-child(2) > .text-brand-text\\/60",
+          ".font-normal"
+        ]
+      }
+    ],
+    "incomplete": [],
+    "passes": 27
+  },
+  "alaala_desktop": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 2,
+        "targets": [
+          ".mb-1",
+          ".underline-offset-4"
+        ]
+      }
+    ],
+    "incomplete": [],
+    "passes": 24
+  },
+  "emergency_desktop": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          ".underline-offset-4"
+        ]
+      }
+    ],
+    "incomplete": [],
+    "passes": 22
+  },
+  "about_desktop": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 2,
+        "targets": [
+          ".text-xs",
+          ".underline-offset-4"
+        ]
+      }
+    ],
+    "incomplete": [],
+    "passes": 22
+  },
+  "home_mobile": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 2,
+        "targets": [
+          ".text-\\[11px\\].text-brand-text\\/60[href$=\"visit\"]",
+          ".text-\\[11px\\].text-brand-text\\/60[href$=\"alaala\"]"
+        ]
+      }
+    ],
+    "incomplete": [],
+    "passes": 26
+  },
+  "onboarding_mobile": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 3,
+        "targets": [
+          ".mb-2",
+          ".text-\\[11px\\].text-brand-text\\/60[href$=\"visit\"]",
+          ".text-\\[11px\\].text-brand-text\\/60[href$=\"alaala\"]"
+        ]
+      }
+    ],
+    "incomplete": [],
+    "passes": 24
+  },
+  "visit-paghahanda_mobile": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 3,
+        "targets": [
+          "li:nth-child(2) > .group.w-full.text-left > .group-hover\\:text-brand-text.sm\\:text-sm.text-brand-text\\/55",
+          "li:nth-child(3) > .group.w-full.text-left > .group-hover\\:text-brand-text.sm\\:text-sm.text-brand-text\\/55",
+          ".mt-3"
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 3
+      }
+    ],
+    "passes": 24
+  },
+  "visit-konsulta_mobile": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 4,
+        "targets": [
+          "li:nth-child(1) > .group.text-left.w-full > .text-brand-text\\/55.group-hover\\:text-brand-text.sm\\:text-sm",
+          "li:nth-child(3) > .group.text-left.w-full > .text-brand-text\\/55.group-hover\\:text-brand-text.sm\\:text-sm",
+          ".gap-1\\.5.px-3[data-active=\"false\"]:nth-child(2)",
+          ".text-brand-text\\/60.text-\\[11px\\][href$=\"alaala\"]"
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 1
+      }
+    ],
+    "passes": 27
+  },
+  "visit-paguwi_mobile": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 5,
+        "targets": [
+          "li:nth-child(1) > .group.text-left.w-full > .group-hover\\:text-brand-text.sm\\:text-sm.text-brand-text\\/55",
+          "li:nth-child(2) > .group.text-left.w-full > .group-hover\\:text-brand-text.sm\\:text-sm.text-brand-text\\/55",
+          ".uppercase",
+          ".p-5.rounded-2xl.bg-brand-surface:nth-child(2) > .text-brand-text\\/60",
+          ".font-normal"
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 3
+      }
+    ],
+    "passes": 27
+  },
+  "alaala_mobile": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 2,
+        "targets": [
+          ".mb-1",
+          ".text-brand-text\\/60.h-16[href$=\"visit\"]"
+        ]
+      }
+    ],
+    "incomplete": [],
+    "passes": 24
+  },
+  "emergency_mobile": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 3
+      }
+    ],
+    "passes": 22
+  },
+  "about_mobile": {
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          ".text-xs"
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 3
+      }
+    ],
+    "passes": 22
+  }
+}

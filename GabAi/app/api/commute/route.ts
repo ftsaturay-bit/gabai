@@ -1,16 +1,7 @@
 import { NextResponse } from 'next/server'
 
-// ── LTFRB 2024 Official Fare Matrix (hardcoded, 100% free) ───────────────────
-const FARES = {
-  jeepney: { base: 13, free: 4, perKm: 1.80 },
-  bus:     { base: 15, free: 5, perKm: 2.20 },
-  lrt:     { base: 13, max: 35 },
-  mrt:     { base: 13, max: 28 },
-}
-const jeepneyFare = (km: number) => Math.round(Math.max(FARES.jeepney.base, FARES.jeepney.base + Math.max(0, km - FARES.jeepney.free) * FARES.jeepney.perKm))
-const busFare     = (km: number) => Math.round(Math.max(FARES.bus.base, FARES.bus.base + Math.max(0, km - FARES.bus.free) * FARES.bus.perKm))
-const lrtFare     = (km: number) => Math.min(FARES.lrt.max, Math.round(FARES.lrt.base + km * 1.5))
-const mrtFare     = (km: number) => Math.min(FARES.mrt.max, Math.round(FARES.mrt.base + km * 1.0))
+import { busFare, jeepneyFare, lrtFare, mrtFare } from '@/lib/fares'
+import { readJson, validateCommuteRequest } from '@/lib/requests'
 
 // ── Haversine straight-line distance (fallback) ───────────────────────────────
 function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number) {
@@ -77,43 +68,27 @@ function buildCommutePlan(distKm: number, facilityName: string, destLat: number,
 
 // ── Main handler ─────────────────────────────────────────────────────────────
 export async function POST(req: Request) {
+  const v = validateCommuteRequest(await readJson(req))
+  if (!v.ok) return NextResponse.json({ error: v.error }, { status: 400 })
+  const { origin, dest, facilityName } = v
+
+  let distKm = haversineKm(origin.lat, origin.lng, dest.lat, dest.lng)
+  let routeGeometry: unknown = null
+
+  // ── OSRM: free, no API key, uses OpenStreetMap data ──────────────────────
   try {
-    const { originLat, originLng, destinationLat, destinationLng, facilityName } = await req.json()
-
-    if (!originLat || !originLng || !destinationLat || !destinationLng) {
-      return NextResponse.json({ totalTime: '30 mins', totalFare: 13, legs: [
-        { mode: 'Jeepney', instruction: `Sumakay ng jeep o bus papuntang ${facilityName || 'ospital'}.`, fare: 13 },
-        { mode: 'Walk',    instruction: `Maglakad papasok sa ${facilityName || 'ospital'}.`,            fare: 0  },
-      ], routeGeometry: null })
+    const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${origin.lng},${origin.lat};${dest.lng},${dest.lat}?overview=full&geometries=geojson`
+    const osrmRes = await fetch(osrmUrl, { signal: AbortSignal.timeout(5000) })
+    const osrmData = await osrmRes.json()
+    if (osrmData.code === 'Ok' && osrmData.routes?.length > 0) {
+      // Road distance is more realistic than straight-line distance for city trips
+      distKm = Math.round(osrmData.routes[0].distance / 100) / 10
+      routeGeometry = osrmData.routes[0].geometry // GeoJSON LineString
     }
-
-    let distKm = haversineKm(originLat, originLng, destinationLat, destinationLng)
-    let routeGeometry: any = null
-
-    // ── OSRM: free, no API key, uses OpenStreetMap data ──────────────────────
-    // Public demo server — suitable for hackathon/demo usage
-    try {
-      const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${originLng},${originLat};${destinationLng},${destinationLat}?overview=full&geometries=geojson`
-      const osrmRes = await fetch(osrmUrl, { signal: AbortSignal.timeout(5000) })
-      const osrmData = await osrmRes.json()
-      if (osrmData.code === 'Ok' && osrmData.routes?.length > 0) {
-        // Use road distance (more realistic than haversine for urban routing)
-        distKm = Math.round(osrmData.routes[0].distance / 100) / 10
-        routeGeometry = osrmData.routes[0].geometry // GeoJSON LineString
-        console.log(`[commute] OSRM road distance: ${distKm} km`)
-      }
-    } catch (e) {
-      console.warn('[commute] OSRM unavailable, using haversine fallback:', e)
-    }
-
-    const plan = buildCommutePlan(distKm, facilityName || 'destinasyon', destinationLat, destinationLng, originLat, originLng)
-    return NextResponse.json({ ...plan, routeGeometry })
-
-  } catch (error) {
-    console.error('[commute] Error:', error)
-    return NextResponse.json({ totalTime: '30 mins', totalFare: 13, routeGeometry: null, legs: [
-      { mode: 'Jeepney', instruction: 'Sumakay ng jeep o bus papunta sa destinasyon.', fare: 13 },
-      { mode: 'Walk',    instruction: 'Maglakad papasok sa pasilidad.',               fare: 0  },
-    ]}, { status: 200 })
+  } catch (e) {
+    console.warn('[commute] OSRM unavailable, using straight-line distance:', e)
   }
+
+  const plan = buildCommutePlan(distKm, facilityName, dest.lat, dest.lng, origin.lat, origin.lng)
+  return NextResponse.json({ ...plan, routeGeometry })
 }

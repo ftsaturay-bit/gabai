@@ -92,7 +92,7 @@ export function AlaalaList() {
                     </li>
                   )
                 })}
-                {shown.length === 0 && <p className="py-6 text-center xl:col-span-2 text-sm text-brand-text/60">Walang tugma sa “{query}”.</p>}
+                {shown.length === 0 && <p className="py-6 text-center xl:col-span-2 text-sm text-brand-text/70">Walang tugma sa “{query}”.</p>}
               </ul>
             </>
           )}

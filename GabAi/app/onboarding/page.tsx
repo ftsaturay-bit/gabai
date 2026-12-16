@@ -43,7 +43,7 @@ export default function OnboardingPage() {
 
   return (
     <main className="mx-auto w-full max-w-xl px-4 pt-6 pb-10 sm:px-6 sm:pt-12">
-      <p className="mb-2 text-xs font-semibold text-brand-text/55">Hakbang {step} sa 2</p>
+      <p className="mb-2 text-xs font-semibold text-brand-text/70">Hakbang {step} sa 2</p>
       {step === 1 ? (
         <StepShell
           title="Saan ka nakatira?"

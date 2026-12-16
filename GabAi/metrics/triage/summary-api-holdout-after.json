@@ -1,0 +1,64 @@
+{
+  "mode": "api-holdout-after",
+  "cases": 40,
+  "urgentCases": 20,
+  "nonUrgentCases": 20,
+  "gibberishCases": 0,
+  "emergencyRecall": 0.8,
+  "emergencyRecallCI95": [
+    0.5839782779742401,
+    0.9193436467288
+  ],
+  "underTriageRate": 0.2,
+  "overTriageRate": 0.05,
+  "coverage": 0.9,
+  "deptAccuracy": 0.725,
+  "gibberishRejected": null,
+  "answeredBy": {
+    "ai": 34,
+    "local": 2,
+    "none": 4
+  },
+  "urgentRecallBySource": {
+    "ai": "16/16",
+    "local": "0/0"
+  },
+  "byLang": {
+    "fil": {
+      "urgentRecall": "7/7",
+      "deptAccuracy": "8/11"
+    },
+    "taglish": {
+      "urgentRecall": "3/4",
+      "deptAccuracy": "5/9"
+    },
+    "en": {
+      "urgentRecall": "6/9",
+      "deptAccuracy": "16/20"
+    }
+  },
+  "medianMs": 5765,
+  "missedUrgent": [
+    "H04 \"can't breathe\" -> no result",
+    "H06 \"sudden numbness on one side of the face\" -> no result",
+    "H07 \"biglang hindi maigalaw ang kaliwang braso\" -> no result",
+    "H14 \"child swallowed bleach\" -> no result"
+  ],
+  "overTriaged": [
+    "H35 \"pregnancy test\" -> Laboratory / Obstetrics and Gynecology"
+  ],
+  "wrongDept": [
+    "H04 \"can't breathe\" -> no result",
+    "H06 \"sudden numbness on one side of the face\" -> no result",
+    "H07 \"biglang hindi maigalaw ang kaliwang braso\" -> no result",
+    "H12 \"dumudumi ng itim at may dugo\" -> Internal Medicine / Surgery",
+    "H14 \"child swallowed bleach\" -> no result",
+    "H19 \"manganganak na, pumutok na ang panubigan\" -> Obstetrics and Gynecology / Delivery Room",
+    "H25 \"buni\" -> Orthopedics",
+    "H27 \"irregular ang mens\" -> Obstetrics and Gynecology",
+    "H35 \"pregnancy test\" -> Laboratory / Obstetrics and Gynecology",
+    "H36 \"magpa-check ng blood sugar\" -> Laboratory / Outpatient Department",
+    "H40 \"pa-check ng blood pressure\" -> Laboratory Services"
+  ],
+  "gibberishAccepted": []
+}

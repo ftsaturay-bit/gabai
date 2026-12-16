@@ -15,6 +15,9 @@ const MODE_LABEL: Record<string, string> = { Walk: 'Lakad', Tricycle: 'Tricycle'
 
 type CommuteResponse = Omit<CommutePlan, 'geometry'> & { routeGeometry?: { coordinates: [number, number][] } }
 
+/** Fares can have centavos (e.g. 18.25); whole pesos stay without decimals. */
+const peso = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2))
+
 export function StepPaano({ visit, go }: StageProps) {
   const updateVisit = useGabAiStore((s) => s.updateVisit)
   const { location, facility, commute } = visit
@@ -98,7 +101,7 @@ export function StepPaano({ visit, go }: StageProps) {
               </Card>
               <Card className="p-4">
                 <SectionLabel>Pamasahe</SectionLabel>
-                <p className="font-heading text-2xl font-extrabold text-brand-primary">₱{commute.totalFare}</p>
+                <p className="font-heading text-2xl font-extrabold text-brand-primary">₱{peso(commute.totalFare)}</p>
               </Card>
             </div>
             <ol className="space-y-2">
@@ -112,7 +115,7 @@ export function StepPaano({ visit, go }: StageProps) {
                     <div className="min-w-0 flex-1">
                       <p className="flex justify-between gap-2 text-sm font-bold">
                         <span>{MODE_LABEL[leg.mode] ?? leg.mode}</span>
-                        <span>{leg.fare ? `₱${leg.fare}` : 'Libre'}</span>
+                        <span>{leg.fare ? `₱${peso(leg.fare)}` : 'Libre'}</span>
                       </p>
                       <p className="text-sm text-brand-text/75">{leg.instruction}</p>
                     </div>

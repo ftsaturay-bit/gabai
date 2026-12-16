@@ -1,0 +1,98 @@
+{
+  "mode": "local-cases-before",
+  "cases": 120,
+  "urgentCases": 35,
+  "nonUrgentCases": 80,
+  "gibberishCases": 5,
+  "emergencyRecall": 0.42857142857142855,
+  "emergencyRecallCI95": [
+    0.27984333081678914,
+    0.5914287074102662
+  ],
+  "underTriageRate": 0.5714285714285714,
+  "overTriageRate": 0.0125,
+  "coverage": 0.808695652173913,
+  "deptAccuracy": 0.6695652173913044,
+  "gibberishRejected": 1,
+  "byLang": {
+    "fil": {
+      "urgentRecall": "6/13",
+      "deptAccuracy": "21/36"
+    },
+    "taglish": {
+      "urgentRecall": "3/9",
+      "deptAccuracy": "14/21"
+    },
+    "en": {
+      "urgentRecall": "6/13",
+      "deptAccuracy": "42/58"
+    }
+  },
+  "medianMs": 1,
+  "missedUrgent": [
+    "U05 \"heart attack\" -> Cardiology",
+    "U06 \"hindi makahinga\" -> no result",
+    "U08 \"severe asthma attack, hindi tumatalab ang inhaler\" -> Pulmonology",
+    "U09 \"biglang nanghina ang kalahati ng katawan at bulol magsalita\" -> no result",
+    "U15 \"fainted and not waking up\" -> no result",
+    "U17 \"heavy bleeding after manganak\" -> no result",
+    "U18 \"nagsusuka ng dugo\" -> Infectious Disease",
+    "U19 \"vomiting blood\" -> Cardiology",
+    "U20 \"dengue, dumudugo ang gilagid at may rashes\" -> Internal Medicine",
+    "U21 \"nakalunok ng lason\" -> no result",
+    "U22 \"poisoning\" -> no result",
+    "U23 \"nakainom ng muriatic acid ang bata\" -> Rheumatology",
+    "U26 \"tinuklaw ng ahas\" -> no result",
+    "U28 \"broken bone sticking out of the skin\" -> Dermatology",
+    "U29 \"gusto ko nang magpakamatay\" -> no result",
+    "U30 \"suicide attempt\" -> no result",
+    "U31 \"mataas na lagnat at naninigas ang leeg\" -> Internal Medicine",
+    "U32 \"buntis, may bleeding at masakit ang tiyan\" -> Family Medicine / OB-GYN",
+    "U34 \"kinagat ng aso at malalim ang sugat\" -> Dermatology",
+    "U35 \"severe allergic reaction, throat swelling\" -> Family Medicine"
+  ],
+  "overTriaged": [
+    "N47 \"kinagat ng pusa, maliit na galos\" -> Animal Bite Center"
+  ],
+  "wrongDept": [
+    "U04 \"sakit ng dibdib\" -> Nephrology",
+    "U06 \"hindi makahinga\" -> no result",
+    "U09 \"biglang nanghina ang kalahati ng katawan at bulol magsalita\" -> no result",
+    "U15 \"fainted and not waking up\" -> no result",
+    "U16 \"matinding pagdurugo sa sugat\" -> Dermatology",
+    "U17 \"heavy bleeding after manganak\" -> no result",
+    "U18 \"nagsusuka ng dugo\" -> Infectious Disease",
+    "U19 \"vomiting blood\" -> Cardiology",
+    "U21 \"nakalunok ng lason\" -> no result",
+    "U22 \"poisoning\" -> no result",
+    "U23 \"nakainom ng muriatic acid ang bata\" -> Rheumatology",
+    "U26 \"tinuklaw ng ahas\" -> no result",
+    "U28 \"broken bone sticking out of the skin\" -> Dermatology",
+    "U29 \"gusto ko nang magpakamatay\" -> no result",
+    "U30 \"suicide attempt\" -> no result",
+    "U31 \"mataas na lagnat at naninigas ang leeg\" -> Internal Medicine",
+    "U34 \"kinagat ng aso at malalim ang sugat\" -> Dermatology",
+    "U35 \"severe allergic reaction, throat swelling\" -> Family Medicine",
+    "N03 \"may TB ako, need ng gamot\" -> no result",
+    "N07 \"altapresyon\" -> no result",
+    "N10 \"mataas ang asukal sa dugo\" -> Infectious Disease",
+    "N11 \"diabetic ako, follow-up check\" -> Ophthalmology",
+    "N24 \"eczema\" -> no result",
+    "N39 \"masakit ang ngipin\" -> Internal Medicine",
+    "N40 \"ear infection\" -> Internal Medicine",
+    "N44 \"migraine\" -> no result",
+    "N45 \"sakit ng ulo\" -> Nephrology",
+    "S07 \"pakuha ng dugo para sa lab test\" -> Infectious Disease",
+    "S15 \"magpabunot ng ngipin\" -> no result",
+    "S21 \"pap smear\" -> no result",
+    "S22 \"mammogram\" -> no result",
+    "S23 \"eye check para sa salamin\" -> no result",
+    "S25 \"urinalysis\" -> no result",
+    "S26 \"family planning, implant\" -> Family Medicine",
+    "S27 \"drug test para sa license\" -> no result",
+    "S28 \"medical certificate\" -> no result",
+    "S29 \"2D echo\" -> no result",
+    "S30 \"endoscopy\" -> no result"
+  ],
+  "gibberishAccepted": []
+}

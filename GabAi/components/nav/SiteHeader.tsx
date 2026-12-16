@@ -14,7 +14,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-brand-line/70 bg-white/70 backdrop-blur-md">
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5 justify-self-start" aria-label="GabAI home">
-          <Image src="/GabAI-logo.png" alt="" width={36} height={36} className="h-9 w-9 object-contain" priority />
+          <Image src="/icons/logo-144.png" alt="" width={36} height={36} className="h-9 w-9 object-contain" priority />
           <span className="font-heading text-2xl font-extrabold tracking-tight">
             <span className="text-brand-text">Gab</span>
             <span className="text-brand-primary">AI</span>

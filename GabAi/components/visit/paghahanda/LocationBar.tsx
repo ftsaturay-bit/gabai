@@ -80,7 +80,7 @@ export function LocationBar({
           Gamitin ang GPS
         </Button>
       </div>
-      {label && <p className="mt-2 text-xs text-brand-text/60">Napili: {label}</p>}
+      {label && <p className="mt-2 text-xs text-brand-text/70">Napili: {label}</p>}
       {message && <p className="mt-2 text-sm font-semibold text-brand-warning">{message}</p>}
       {open && results.length > 0 && (
         <ul className="absolute z-[600] mt-2 w-full overflow-hidden rounded-2xl border border-brand-line bg-white shadow-lg">

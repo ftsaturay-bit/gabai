@@ -1,0 +1,462 @@
+{
+  "mode": "api",
+  "cases": 30,
+  "casesWithACorrectFacility": 27,
+  "hitAt1": 0.9629629629629629,
+  "precisionAt3": 0.8148148148148148,
+  "medianExtraKmVsNearestCorrect": 1.05,
+  "top1IsNearestCorrect": "9/26",
+  "misses": [
+    "F08 mammogram @Malate [dept null] -> Malate Health Center (0.3 km) ✗",
+    "F16 HIV test @Tondo [dept Infectious Disease or Laboratory] -> San Lazaro Hospital (1.5 km) ✗",
+    "F17 pap smear @Pandacan [dept Obstetrics and Gynecology] -> Pandacan Health Center (0.6 km) ✗",
+    "F22 diabetes @Sta. Ana [dept Endocrinology] -> Sta. Ana Hospital (0.8 km) ✗"
+  ],
+  "rows": [
+    {
+      "id": "F01",
+      "need": "dialysis",
+      "origin": "Tondo",
+      "dept": "Nephrology / Dialysis Unit",
+      "top3": [
+        "Philippine General Hospital (4.8 km)",
+        "Chinese General Hospital (1.8 km)",
+        "University of Santo Tomas Hospital (2.4 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 3.02
+    },
+    {
+      "id": "F02",
+      "need": "dialysis",
+      "origin": "Malate",
+      "dept": "Nephrology / Dialysis Unit",
+      "top3": [
+        "Philippine General Hospital (1.0 km)",
+        "University of Santo Tomas Hospital (4.4 km)",
+        "Chinese General Hospital (5.5 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 0.3
+    },
+    {
+      "id": "F03",
+      "need": "chest x-ray",
+      "origin": "Sampaloc",
+      "dept": "Radiology",
+      "top3": [
+        "Hi-Precision Diagnostics – UN Ave (3.8 km)",
+        "Ospital ng Sampaloc (0.5 km)",
+        "University of Santo Tomas Hospital (0.6 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 3.24
+    },
+    {
+      "id": "F04",
+      "need": "chest x-ray",
+      "origin": "Pandacan",
+      "dept": "Radiology",
+      "top3": [
+        "Hi-Precision Diagnostics – UN Ave (2.7 km)",
+        "Sta. Ana Hospital (0.9 km)",
+        "Healthway QualiMed – Manila (2.2 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 1.77
+    },
+    {
+      "id": "F05",
+      "need": "MRI",
+      "origin": "Binondo",
+      "dept": "Radiology / MRI",
+      "top3": [
+        "Jose R. Reyes Memorial Medical Center (1.4 km)",
+        "University of Santo Tomas Hospital (1.9 km)",
+        "Manila Doctors Hospital (2.4 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 0
+    },
+    {
+      "id": "F06",
+      "need": "CT scan",
+      "origin": "Sta. Ana",
+      "dept": "Radiology / CT Scan",
+      "top3": [
+        "Philippine General Hospital (3.1 km)",
+        "Manila Doctors Hospital (3.1 km)",
+        "University of Santo Tomas Hospital (4.2 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 0
+    },
+    {
+      "id": "F07",
+      "need": "chemotherapy",
+      "origin": "Tondo",
+      "dept": "Medical Oncology",
+      "top3": [
+        "Philippine General Hospital (4.8 km)",
+        "University of Santo Tomas Hospital (2.4 km)",
+        "Chinese General Hospital (1.8 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 3.02
+    },
+    {
+      "id": "F08",
+      "need": "mammogram",
+      "origin": "Malate",
+      "dept": null,
+      "top3": [
+        "Malate Health Center (0.3 km) ✗",
+        "Ospital ng Maynila Medical Center (0.7 km) ✗",
+        "Philippine General Hospital (1.0 km) ✗"
+      ],
+      "hit1": false,
+      "p3": 0,
+      "anyCorrectExists": false,
+      "extraKm": null
+    },
+    {
+      "id": "F09",
+      "need": "anti-rabies vaccine",
+      "origin": "Sampaloc",
+      "dept": "Animal Bite Treatment Center",
+      "top3": [
+        "Sampaloc Health Center (0.3 km)",
+        "Laging Handa Health Center (0.4 km)",
+        "University of Santo Tomas Hospital (0.6 km) ✗"
+      ],
+      "hit1": true,
+      "p3": 0.6666666666666666,
+      "anyCorrectExists": true,
+      "extraKm": 0
+    },
+    {
+      "id": "F10",
+      "need": "pa-vaccine ng baby",
+      "origin": "Tondo",
+      "dept": "Immunization / Vaccine",
+      "top3": [
+        "Del Pan Health Center (0.3 km)",
+        "Tondo II Health Center (0.6 km)",
+        "Tondo Foreshore Health Center (0.7 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 0
+    },
+    {
+      "id": "F11",
+      "need": "dental extraction",
+      "origin": "Binondo",
+      "dept": "Dental / Oral Health",
+      "top3": [
+        "Jose R. Reyes Memorial Medical Center (1.4 km)",
+        "San Lazaro Hospital (1.7 km)",
+        "Philippine General Hospital (2.6 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 1.19
+    },
+    {
+      "id": "F12",
+      "need": "CBC",
+      "origin": "Sta. Ana",
+      "dept": "Laboratory (Hematology)",
+      "top3": [
+        "San Andres Health Center (1.5 km)",
+        "Malate Health Center (3.1 km)",
+        "Hi-Precision Diagnostics – UN Ave (3.2 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 0.75
+    },
+    {
+      "id": "F13",
+      "need": "ECG",
+      "origin": "Pandacan",
+      "dept": "Cardiology / ECG Lab",
+      "top3": [
+        "Manila Doctors Hospital (2.5 km)",
+        "Philippine General Hospital (2.5 km)",
+        "University of Santo Tomas Hospital (2.9 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 1.62
+    },
+    {
+      "id": "F14",
+      "need": "2D echo",
+      "origin": "Sampaloc",
+      "dept": "Cardiology Department",
+      "top3": [
+        "University of Santo Tomas Hospital (0.6 km)",
+        "Jose R. Reyes Memorial Medical Center (1.4 km)",
+        "Chinese General Hospital (1.5 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 0
+    },
+    {
+      "id": "F15",
+      "need": "physical therapy",
+      "origin": "Malate",
+      "dept": "Rehabilitation Medicine",
+      "top3": [
+        "Philippine General Hospital (1.0 km)",
+        "University of Santo Tomas Hospital (4.4 km)",
+        "Ospital ng Maynila Medical Center (0.7 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 0.3
+    },
+    {
+      "id": "F16",
+      "need": "HIV test",
+      "origin": "Tondo",
+      "dept": "Infectious Disease or Laboratory",
+      "top3": [
+        "San Lazaro Hospital (1.5 km) ✗",
+        "Hi-Precision Diagnostics – UN Ave (4.7 km) ✗"
+      ],
+      "hit1": false,
+      "p3": 0,
+      "anyCorrectExists": false,
+      "extraKm": null
+    },
+    {
+      "id": "F17",
+      "need": "pap smear",
+      "origin": "Pandacan",
+      "dept": "Obstetrics and Gynecology",
+      "top3": [
+        "Pandacan Health Center (0.6 km) ✗",
+        "Sta. Ana Hospital (0.9 km) ✗",
+        "Sta. Ana Health Center (1.2 km) ✗"
+      ],
+      "hit1": false,
+      "p3": 0,
+      "anyCorrectExists": false,
+      "extraKm": null
+    },
+    {
+      "id": "F18",
+      "need": "drug test",
+      "origin": "Binondo",
+      "dept": null,
+      "top3": [
+        "Hi-Precision Diagnostics – UN Ave (2.5 km)"
+      ],
+      "hit1": true,
+      "p3": 0.3333333333333333,
+      "anyCorrectExists": true,
+      "extraKm": 0
+    },
+    {
+      "id": "F19",
+      "need": "tuberculosis",
+      "origin": "Tondo",
+      "dept": "Pulmonary Medicine / Infectious Disease / DOTS Center",
+      "top3": [
+        "San Lazaro Hospital (1.5 km)",
+        "University of Santo Tomas Hospital (2.4 km) ✗",
+        "Jose R. Reyes Memorial Medical Center (1.7 km) ✗"
+      ],
+      "hit1": true,
+      "p3": 0.3333333333333333,
+      "anyCorrectExists": true,
+      "extraKm": 1.13
+    },
+    {
+      "id": "F20",
+      "need": "ubo na may dugo",
+      "origin": "Sampaloc",
+      "dept": "Pulmonology",
+      "top3": [
+        "Philippine General Hospital (3.8 km)",
+        "University of Santo Tomas Hospital (0.6 km) ✗",
+        "Jose R. Reyes Memorial Medical Center (1.4 km) ✗"
+      ],
+      "hit1": true,
+      "p3": 0.3333333333333333,
+      "anyCorrectExists": true,
+      "extraKm": 3.44
+    },
+    {
+      "id": "F21",
+      "need": "dengue",
+      "origin": "Malate",
+      "dept": "Internal Medicine",
+      "top3": [
+        "Gat Andres Bonifacio Memorial Medical Center (7.7 km)",
+        "Philippine General Hospital (1.0 km)",
+        "University of Santo Tomas Hospital (4.4 km) ✗"
+      ],
+      "hit1": true,
+      "p3": 0.6666666666666666,
+      "anyCorrectExists": true,
+      "extraKm": 6.73
+    },
+    {
+      "id": "F22",
+      "need": "diabetes",
+      "origin": "Sta. Ana",
+      "dept": "Endocrinology",
+      "top3": [
+        "Sta. Ana Hospital (0.8 km) ✗",
+        "Sta. Ana Health Center (1.0 km) ✗",
+        "San Andres Health Center (1.5 km) ✗"
+      ],
+      "hit1": false,
+      "p3": 0,
+      "anyCorrectExists": true,
+      "extraKm": null
+    },
+    {
+      "id": "F23",
+      "need": "hypertension",
+      "origin": "Binondo",
+      "dept": "Internal Medicine or Cardiology",
+      "top3": [
+        "Philippine General Hospital (2.6 km)",
+        "University of Santo Tomas Hospital (1.9 km)",
+        "Jose R. Reyes Memorial Medical Center (1.4 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 2.39
+    },
+    {
+      "id": "F24",
+      "need": "buntis, prenatal check-up",
+      "origin": "Tondo",
+      "dept": "Family Medicine / OB-GYN",
+      "top3": [
+        "University of Santo Tomas Hospital (2.4 km)",
+        "Gat Andres Bonifacio Memorial Medical Center (1.9 km)",
+        "Philippine General Hospital (4.8 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 1.88
+    },
+    {
+      "id": "F25",
+      "need": "depression",
+      "origin": "Pandacan",
+      "dept": "Psychiatry and Behavioral Medicine",
+      "top3": [
+        "University of Santo Tomas Hospital (2.9 km)",
+        "Jose R. Reyes Memorial Medical Center (3.4 km)",
+        "Manila Doctors Hospital (2.5 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 0.38
+    },
+    {
+      "id": "F26",
+      "need": "cataract",
+      "origin": "Sampaloc",
+      "dept": "Ophthalmology",
+      "top3": [
+        "University of Santo Tomas Hospital (0.6 km)",
+        "Jose R. Reyes Memorial Medical Center (1.4 km)",
+        "Chinese General Hospital (1.5 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 0
+    },
+    {
+      "id": "F27",
+      "need": "chest pain",
+      "origin": "Malate",
+      "dept": "Emergency Room",
+      "top3": [
+        "Philippine General Hospital (1.0 km)",
+        "Jose Abad Santos General Hospital (6.3 km)",
+        "Gat Andres Bonifacio Memorial Medical Center (7.7 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 0
+    },
+    {
+      "id": "F28",
+      "need": "stroke",
+      "origin": "Tondo",
+      "dept": "Neurology",
+      "top3": [
+        "Jose R. Reyes Memorial Medical Center (1.7 km)",
+        "Chinese General Hospital (1.8 km)",
+        "University of Santo Tomas Hospital (2.4 km)"
+      ],
+      "hit1": true,
+      "p3": 1,
+      "anyCorrectExists": true,
+      "extraKm": 1.05
+    },
+    {
+      "id": "F29",
+      "need": "nakalunok ng lason",
+      "origin": "Sta. Ana",
+      "dept": "Emergency Department",
+      "top3": [
+        "Philippine General Hospital (3.1 km)",
+        "University of Santo Tomas Hospital (4.2 km) ✗",
+        "Jose R. Reyes Memorial Medical Center (4.7 km) ✗"
+      ],
+      "hit1": true,
+      "p3": 0.3333333333333333,
+      "anyCorrectExists": true,
+      "extraKm": 0
+    },
+    {
+      "id": "F30",
+      "need": "pneumonia",
+      "origin": "Binondo",
+      "dept": "Pulmonology",
+      "top3": [
+        "Philippine General Hospital (2.6 km)"
+      ],
+      "hit1": true,
+      "p3": 0.3333333333333333,
+      "anyCorrectExists": true,
+      "extraKm": 1.91
+    }
+  ]
+}

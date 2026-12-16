@@ -28,9 +28,9 @@ export function Buod({ visit }: { visit: Visit }) {
               <span>
                 {need.text}
                 {need.result && need.result.title.toLowerCase() !== need.text.toLowerCase() && (
-                  <span className="text-brand-text/60"> · {need.result.title}</span>
+                  <span className="text-brand-text/70"> · {need.result.title}</span>
                 )}
-                {need.result?.department && <span className="block text-sm text-brand-text/60">{need.result.department}</span>}
+                {need.result?.department && <span className="block text-sm text-brand-text/70">{need.result.department}</span>}
               </span>
             </li>
           )}
@@ -52,7 +52,7 @@ export function Buod({ visit }: { visit: Visit }) {
         {instructions.length ? (
           <InstructionList instructions={instructions} />
         ) : (
-          <p className="text-sm text-brand-text/60">Walang naka-save na bilin.</p>
+          <p className="text-sm text-brand-text/70">Walang naka-save na bilin.</p>
         )}
       </Card>
 

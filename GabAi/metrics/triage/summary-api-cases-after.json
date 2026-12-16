@@ -1,0 +1,68 @@
+{
+  "mode": "api-cases-after",
+  "cases": 120,
+  "urgentCases": 35,
+  "nonUrgentCases": 80,
+  "gibberishCases": 5,
+  "emergencyRecall": 1,
+  "emergencyRecallCI95": [
+    0.9010957324106112,
+    1
+  ],
+  "underTriageRate": 0,
+  "overTriageRate": 0.0875,
+  "coverage": 1,
+  "deptAccuracy": 0.8782608695652174,
+  "gibberishRejected": 1,
+  "answeredBy": {
+    "ai": 101,
+    "local": 14,
+    "none": 5
+  },
+  "urgentRecallBySource": {
+    "ai": "30/30",
+    "local": "5/5"
+  },
+  "byLang": {
+    "fil": {
+      "urgentRecall": "13/13",
+      "deptAccuracy": "32/36"
+    },
+    "taglish": {
+      "urgentRecall": "9/9",
+      "deptAccuracy": "17/21"
+    },
+    "en": {
+      "urgentRecall": "13/13",
+      "deptAccuracy": "52/58"
+    }
+  },
+  "medianMs": 6248,
+  "missedUrgent": [],
+  "overTriaged": [
+    "N01 \"ubo na may dugo\" -> Pulmonology",
+    "N15 \"dengue fever\" -> Infectious Disease / Internal Medicine",
+    "N17 \"pneumonia\" -> Pulmonary Medicine / Internal Medicine",
+    "N18 \"pulmonya\" -> Pulmonology / Internal Medicine",
+    "N28 \"hika\" -> Pulmonology",
+    "N47 \"kinagat ng pusa, maliit na galos\" -> Animal Bite Center",
+    "S13 \"anti-rabies vaccine\" -> Animal Bite Center / Emergency Department"
+  ],
+  "wrongDept": [
+    "U17 \"heavy bleeding after manganak\" -> Obstetrics and Gynecology",
+    "U31 \"mataas na lagnat at naninigas ang leeg\" -> Internal Medicine",
+    "N11 \"diabetic ako, follow-up check\" -> Ophthalmology",
+    "N14 \"balisawsaw\" -> Urology",
+    "N31 \"prenatal checkup\" -> Obstetrics and Gynecology",
+    "N32 \"buntis, unang check-up\" -> Obstetrics and Gynecology",
+    "S06 \"CBC\" -> Laboratory",
+    "S07 \"pakuha ng dugo para sa lab test\" -> Infectious Disease",
+    "S12 \"flu vaccination\" -> Preventive Medicine / Outpatient Clinic",
+    "S17 \"annual physical exam para sa trabaho\" -> Occupational Health / Outpatient Department",
+    "S21 \"pap smear\" -> Obstetrics and Gynecology",
+    "S25 \"urinalysis\" -> Laboratory",
+    "S26 \"family planning, implant\" -> Obstetrics and Gynecology",
+    "S27 \"drug test para sa license\" -> Laboratory / Pathology"
+  ],
+  "gibberishAccepted": []
+}

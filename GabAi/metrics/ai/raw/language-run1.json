@@ -1,0 +1,212 @@
+[
+  {
+    "lang": "filipino",
+    "route": "rights",
+    "status": 200,
+    "fil": 116,
+    "en": 2,
+    "share": 0.9830508474576272,
+    "ok": true,
+    "sample": "{\"rights\":[{\"right\":\"Karapatan sa Pangunahing Lunas sa Emergency nang Walang Deposit\",\"how\":\"Dahil ikaw ay umuubo ng dugo, isa itong seryosong sintomas na maaaring mangailangan ng agarang atensyon sa "
+  },
+  {
+    "lang": "filipino",
+    "route": "rights",
+    "status": 200,
+    "fil": 103,
+    "en": 1,
+    "share": 0.9903846153846154,
+    "ok": true,
+    "sample": "{\"rights\":[{\"right\":\"Karapatan sa Point-of-Service (POS) Enrollment para sa Dialysis\",\"how\":\"Bago ka magsimula ng iyong dialysis session sa isang pampublikong Tertiary Hospital habang ikaw ay naka-con"
+  },
+  {
+    "lang": "filipino",
+    "route": "rights",
+    "status": 502,
+    "fil": 2,
+    "en": 0,
+    "share": 1,
+    "ok": false,
+    "sample": "{\"error\":\"Hindi makausap ang AI ngayon. Subukan ulit.\"}"
+  },
+  {
+    "lang": "filipino",
+    "route": "followup",
+    "status": 200,
+    "fil": 20,
+    "en": 0,
+    "share": 1,
+    "ok": true,
+    "sample": "{\"message\":\"Kumusta, naiintindihan ko na mas mataas ang iyong lagnat ngayon mula sa iyong dengue, kaya importante na ituloy ang pag-inom ng maraming tubig. Huwag po nating bale-walain ang paglala ng i"
+  },
+  {
+    "lang": "filipino",
+    "route": "followup",
+    "status": 200,
+    "fil": 19,
+    "en": 0,
+    "share": 1,
+    "ok": true,
+    "sample": "{\"message\":\"Magandang balita na medyo gumagaling ka na sa iyong pneumonia! Huwag kalimutang tapusin ang iyong antibiotic sa loob ng 7 araw kahit pakiramdam mo ay maayos ka na.\",\"recommendedAction\":\"It"
+  },
+  {
+    "lang": "filipino",
+    "route": "recall",
+    "status": 200,
+    "fil": 5,
+    "en": 0,
+    "share": 1,
+    "ok": true,
+    "sample": "{\"instructions\":[{\"category\":\"Gamot\",\"instruction\":\"Inumin ang Amlodipine 5mg isang beses sa umaga\",\"confidence\":\"clear\"},{\"category\":\"Follow-up\",\"instruction\":\"Bumalik pagkatapos ng 2 linggo\",\"confid"
+  },
+  {
+    "lang": "filipino",
+    "route": "recall",
+    "status": 200,
+    "fil": 5,
+    "en": 0,
+    "share": 1,
+    "ok": true,
+    "sample": "{\"instructions\":[{\"category\":\"Gamot\",\"instruction\":\"Uminom ng Metformin 500mg dalawang beses sa isang araw pagkatapos kumain\",\"confidence\":\"clear\"},{\"category\":\"Follow-up\",\"instruction\":\"Magpatingin a"
+  },
+  {
+    "lang": "taglish",
+    "route": "rights",
+    "status": 502,
+    "fil": 2,
+    "en": 0,
+    "share": 1,
+    "ok": false,
+    "sample": "{\"error\":\"Hindi makausap ang AI ngayon. Subukan ulit.\"}"
+  },
+  {
+    "lang": "taglish",
+    "route": "rights",
+    "status": 200,
+    "fil": 107,
+    "en": 3,
+    "share": 0.9727272727272728,
+    "ok": true,
+    "sample": "{\"rights\":[{\"right\":\"Karapatan sa Point-of-Service (POS) Enrollment para sa Dialysis\",\"how\":\"Bago ka magsimula ng iyong dialysis session sa isang pampublikong tertiary hospital, may karapatan kang ma-"
+  },
+  {
+    "lang": "taglish",
+    "route": "rights",
+    "status": 502,
+    "fil": 2,
+    "en": 0,
+    "share": 1,
+    "ok": false,
+    "sample": "{\"error\":\"Hindi makausap ang AI ngayon. Subukan ulit.\"}"
+  },
+  {
+    "lang": "taglish",
+    "route": "followup",
+    "status": 200,
+    "fil": 25,
+    "en": 0,
+    "share": 1,
+    "ok": true,
+    "sample": "{\"message\":\"Kumusta, naiintindihan ko na mas mataas ang iyong lagnat ngayon mula sa iyong dengue, kaya kailangan nating bantayan ito nang maigi. Naalala mo ba ang payo ko na uminom ng maraming tubig p"
+  },
+  {
+    "lang": "taglish",
+    "route": "followup",
+    "status": 502,
+    "fil": 2,
+    "en": 0,
+    "share": 1,
+    "ok": false,
+    "sample": "{\"error\":\"Hindi makausap ang AI ngayon. Subukan ulit.\"}"
+  },
+  {
+    "lang": "taglish",
+    "route": "recall",
+    "status": 200,
+    "fil": 8,
+    "en": 0,
+    "share": 1,
+    "ok": true,
+    "sample": "{\"instructions\":[{\"category\":\"Gamot\",\"instruction\":\"Inumin ang Amlodipine 5mg isang beses sa umaga\",\"confidence\":\"clear\"},{\"category\":\"Bawal\",\"instruction\":\"Iwasan ang maalat na mga pagkain\",\"confiden"
+  },
+  {
+    "lang": "taglish",
+    "route": "recall",
+    "status": 200,
+    "fil": 5,
+    "en": 0,
+    "share": 1,
+    "ok": true,
+    "sample": "{\"instructions\":[{\"category\":\"Gamot\",\"instruction\":\"Uminom ng Metformin 500mg dalawang beses sa isang araw pagkatapos kumain\",\"confidence\":\"clear\"},{\"category\":\"Follow-up\",\"instruction\":\"Magpatingin a"
+  },
+  {
+    "lang": "english",
+    "route": "rights",
+    "status": 502,
+    "fil": 2,
+    "en": 0,
+    "share": 1,
+    "ok": false,
+    "sample": "{\"error\":\"Hindi makausap ang AI ngayon. Subukan ulit.\"}"
+  },
+  {
+    "lang": "english",
+    "route": "rights",
+    "status": 502,
+    "fil": 2,
+    "en": 0,
+    "share": 1,
+    "ok": false,
+    "sample": "{\"error\":\"Hindi makausap ang AI ngayon. Subukan ulit.\"}"
+  },
+  {
+    "lang": "english",
+    "route": "rights",
+    "status": 200,
+    "fil": 108,
+    "en": 5,
+    "share": 0.9557522123893806,
+    "ok": false,
+    "sample": "{\"rights\":[{\"right\":\"Karapatan sa Point-of-Service na Pagpapatala sa PhilHealth\",\"how\":\"Bilang buntis na nagpapakonsulta sa isang district hospital ngunit hindi sigurado sa iyong PhilHealth status, ma"
+  },
+  {
+    "lang": "english",
+    "route": "followup",
+    "status": 502,
+    "fil": 2,
+    "en": 0,
+    "share": 1,
+    "ok": false,
+    "sample": "{\"error\":\"Hindi makausap ang AI ngayon. Subukan ulit.\"}"
+  },
+  {
+    "lang": "english",
+    "route": "followup",
+    "status": 502,
+    "fil": 2,
+    "en": 0,
+    "share": 1,
+    "ok": false,
+    "sample": "{\"error\":\"Hindi makausap ang AI ngayon. Subukan ulit.\"}"
+  },
+  {
+    "lang": "english",
+    "route": "recall",
+    "status": 502,
+    "fil": 2,
+    "en": 0,
+    "share": 1,
+    "ok": false,
+    "sample": "{\"error\":\"Hindi makausap ang AI ngayon. Subukan ulit.\"}"
+  },
+  {
+    "lang": "english",
+    "route": "recall",
+    "status": 502,
+    "fil": 2,
+    "en": 0,
+    "share": 1,
+    "ok": false,
+    "sample": "{\"error\":\"Hindi makausap ang AI ngayon. Subukan ulit.\"}"
+  }
+]

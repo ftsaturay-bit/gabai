@@ -1,0 +1,271 @@
+{
+  "R01": {
+    "status": 200,
+    "ms": 4720,
+    "body": {
+      "explanation": "Ang dokumentong ito ay isang Complete Blood Count (CBC) lab result na sumusukat sa iba't ibang bahagi ng iyong dugo. Ang hemoglobin at hematocrit ay mababa kaysa sa normal, na maaaring mangahulugan na mayroon kang anemia o kakulangan sa malusog na pulang selula ng dugo. Ang ibang mga resulta tulad ng WBC at platelet ay nasa loob naman ng normal na range. Mangyaring itanong sa iyong doktor ang tungkol sa mga resultang ito para sa tamang payo.",
+      "flags": [
+        {
+          "name": "Hemoglobin",
+          "value": "98 g/L",
+          "note": "mas mababa sa normal"
+        },
+        {
+          "name": "Hematocrit",
+          "value": "0.31",
+          "note": "mas mababa sa normal"
+        }
+      ]
+    }
+  },
+  "R02": {
+    "status": 200,
+    "ms": 3395,
+    "body": {
+      "explanation": "Ang dokumentong ito ay isang Complete Blood Count o CBC test na sumusukat sa iba't ibang elemento ng iyong dugo. Normal ang iyong Hemoglobin at Hematocrit na nagpapakita ng pulang dugo, pati na rin ang Platelet na tumutulong sa pagpigil ng dugo kapag ikaw ay sugatan. Gayunpaman, mataas ang iyong WBC o White Blood Cells at Neutrophils na karaniwang tumataas kapag may impeksyon o pamamaga sa katawan. Mababa naman ang iyong Lymphocytes na isa ring uri ng puting dugo. Mangyaring itanong sa iyong doktor ang tungkol sa mga resultang ito para sa tamang payo.",
+      "flags": [
+        {
+          "name": "WBC",
+          "value": "14.8 x10^9/L",
+          "note": "mas mataas sa normal"
+        },
+        {
+          "name": "Neutrophils",
+          "value": "0.82",
+          "note": "mas mataas sa normal"
+        },
+        {
+          "name": "Lymphocytes",
+          "value": "0.12",
+          "note": "mas mababa sa normal"
+        }
+      ]
+    }
+  },
+  "R03": {
+    "status": 200,
+    "ms": 30607,
+    "body": {
+      "explanation": "Ang dokumentong ito ay isang Complete Blood Count (CBC) test result na nagpapakita ng iba't ibang components ng iyong dugo. Normal ang iyong Hemoglobin, Hematocrit, Neutrophils, at Lymphocytes. Gayunpaman, may mga resulta na mas mababa sa normal range, tulad ng WBC o white blood cells na tumutulong lumaban sa impeksyon, at Platelet na tumutulong sa pagpigil ng pagdugo. Mangyaring itanong sa iyong doktor ang tungkol sa mga resultang ito para sa tamang payo at interpretasyon.",
+      "flags": [
+        {
+          "name": "WBC",
+          "value": "3.1 x10^9/L",
+          "note": "mas mababa sa normal"
+        },
+        {
+          "name": "Platelet",
+          "value": "88 x10^9/L",
+          "note": "mas mababa sa normal"
+        }
+      ]
+    }
+  },
+  "R04": {
+    "status": 200,
+    "ms": 7427,
+    "body": {
+      "explanation": "Ang dokumentong ito ay isang Complete Blood Count (CBC) laboratory result na sumusukat sa iba't ibang bahagi ng iyong dugo. Ang Hemoglobin at Hematocrit ay tumutukoy sa dami ng oxygen-carrying protein at red blood cells sa iyong dugo. Ang WBC at Platelet naman ay mahalaga para lumaban sa impeksyon at sa pag-tulong sa pagbilis ng paghilom ng sugat. Ang lahat ng iyong resulta ay nasa loob ng normal na reference range. Mangyaring itanong sa iyong doktor ang tungkol sa mga resultang ito para sa karagdagang linaw.",
+      "flags": []
+    }
+  },
+  "R05": {
+    "status": 200,
+    "ms": 6792,
+    "body": {
+      "explanation": "Ang dokumentong ito ay isang Blood Chemistry lab result para kay Juan Dela Cruz. Ipinapakita nito ang antas ng asukal sa dugo at function ng bato. Ang Fasting Blood Sugar at HbA1c ay mataas, na nagpapakita ng mataas na level ng asukal sa nakaraang buwan. Ang Creatinine at BUN naman ay nasa normal na range. Mangyaring itanong sa iyong doktor ang tungkol sa mga nakitang flagged na resulta.",
+      "flags": [
+        {
+          "name": "Fasting Blood Sugar",
+          "value": "8.4 mmol/L",
+          "note": "mas mataas sa normal"
+        },
+        {
+          "name": "HbA1c",
+          "value": "7.9 %",
+          "note": "mas mataas sa normal"
+        }
+      ]
+    }
+  },
+  "R06": {
+    "status": 200,
+    "ms": 2179,
+    "body": {
+      "explanation": "Ang dokumentong ito ay isang Lipid Profile na sumusukat sa iba't ibang uri ng taba o cholesterol sa iyong dugo. Makikita rito ang Total Cholesterol, Triglycerides, HDL (ang tinatawag na 'good cholesterol'), at LDL (ang 'bad cholesterol'). May ilang resulta na lumampas o bumaba sa normal na sinusukat na range. Mangyaring itanong sa iyong doktor ang tungkol sa mga resultang ito para malaman ang tamang payo.",
+      "flags": [
+        {
+          "name": "Total Cholesterol",
+          "value": "6.8 mmol/L",
+          "note": "mas mataas sa normal"
+        },
+        {
+          "name": "Triglycerides",
+          "value": "2.9 mmol/L",
+          "note": "mas mataas sa normal"
+        },
+        {
+          "name": "HDL",
+          "value": "0.8 mmol/L",
+          "note": "mas mababa sa normal"
+        },
+        {
+          "name": "LDL",
+          "value": "4.6 mmol/L",
+          "note": "mas mataas sa normal"
+        }
+      ]
+    }
+  },
+  "R07": {
+    "status": 200,
+    "ms": 6912,
+    "body": {
+      "explanation": "Ang dokumentong ito ay isang Lipid Profile o blood test para malaman ang level ng iba't ibang klase ng taba sa iyong dugo. Ipinapakita nito ang iyong Total Cholesterol, Triglycerides, pati na rin ang HDL at LDL na tinatawag na good at bad cholesterol. Base sa resulta, ang lahat ng iyong mga sukat ay nasa loob ng normal range. Ibig sabihin, wala namang markang labis o kulang sa iyong mga taba sa dugo. Huwag kalimutang itanong sa iyong doktor ang tungkol sa iyong mga resulta.",
+      "flags": []
+    }
+  },
+  "R08": {
+    "status": 200,
+    "ms": 8080,
+    "body": {
+      "explanation": "Ang resultang ito ay isang Blood Chemistry test na sumusukat sa kalagayan ng iyong mga bato (kidneys) at iba pang kemikal sa dugo. Ang Creatinine, BUN, at Uric Acid ay mga pagsusuri para malaman kung maayos ang pag-filter ng iyong mga bato. Ang Sodium at Potassium naman ay mga electrolyte na mahalaga sa paggana ng mga kalamnan at ugat. May ilang resulta na lumagpas sa normal na tagapagpahiwatig o reference range. Mangyaring itanong sa iyong doktor ang mga may markang ito para sa tamang payo at interpretasyon.",
+      "flags": [
+        {
+          "name": "Creatinine",
+          "value": "210 umol/L",
+          "note": "mas mataas sa normal"
+        },
+        {
+          "name": "BUN",
+          "value": "11.2 mmol/L",
+          "note": "mas mataas sa normal"
+        },
+        {
+          "name": "Uric Acid",
+          "value": "520 umol/L",
+          "note": "mas mataas sa normal"
+        },
+        {
+          "name": "Potassium",
+          "value": "5.8 mmol/L",
+          "note": "mas mataas sa normal"
+        }
+      ]
+    }
+  },
+  "R09": {
+    "status": 502,
+    "ms": 49073,
+    "body": {
+      "error": "Hindi makausap ang AI ngayon. Subukan ulit."
+    }
+  },
+  "R10": {
+    "status": 200,
+    "ms": 8029,
+    "body": {
+      "explanation": "Ang dokumentong ito ay isang Thyroid Panel lab result na sumusuri sa kalagayan ng iyong thyroid gland. Ang TSH o Thyroid-Stimulating Hormone ay ang mensahero na nag-uutos sa iyong thyroid, habang ang FT4 naman ay ang pangunahing hormone na ginagawa nito. Makikita na ang iyong TSH ay mataas kaysa normal habang ang FT4 naman ay mas mababa sa normal range. Mangyaring itanong sa iyong doktor ang tungkol sa mga resultang ito para sa tamang payo.",
+      "flags": [
+        {
+          "name": "TSH",
+          "value": "9.6 mIU/L",
+          "note": "mas mataas sa normal"
+        },
+        {
+          "name": "FT4",
+          "value": "8.1 pmol/L",
+          "note": "mas mababa sa normal"
+        }
+      ]
+    }
+  },
+  "R11": {
+    "status": 502,
+    "ms": 11065,
+    "body": {
+      "error": "Hindi makausap ang AI ngayon. Subukan ulit."
+    }
+  },
+  "R12": {
+    "status": 502,
+    "ms": 7573,
+    "body": {
+      "error": "Hindi makausap ang AI ngayon. Subukan ulit."
+    }
+  },
+  "R13": {
+    "status": 200,
+    "ms": 7388,
+    "body": {
+      "explanation": "Ang dokumentong ito ay isang electrolyte blood test na sumusukat sa mahahalagang minerals sa iyong katawan. Ipinapakita nito na ang iyong Sodium at Potassium levels ay parehong mababa kaysa sa normal range. Ang electrolytes ay tumutulong sa pag-regulate ng fluid balance at nerve functions ng iyong katawan. Mangyaring itanong sa iyong doktor ang tungkol sa mga resultang ito.",
+      "flags": [
+        {
+          "name": "Sodium",
+          "value": "128 mmol/L",
+          "note": "mas mababa sa normal"
+        },
+        {
+          "name": "Potassium",
+          "value": "3.1 mmol/L",
+          "note": "mas mababa sa normal"
+        }
+      ]
+    }
+  },
+  "R14": {
+    "status": 200,
+    "ms": 2555,
+    "body": {
+      "explanation": "Ito ay isang sample blood chemistry laboratory result para kay Juan Dela Cruz. Ipinapakita nito ang mga resulta para sa fasting blood sugar, total cholesterol, triglycerides, SGPT/ALT, creatinine, at uric acid. Lahat ng nakalistang resulta sa test na ito ay nasa loob ng normal na reference range. Walang nakitang abnormal o flagged na value base sa dokumentong ito. Mangyaring itanong sa iyong doktor kung mayroon kang mga katanungan tungkol sa iyong mga resulta.",
+      "flags": []
+    }
+  },
+  "R15": {
+    "status": 200,
+    "ms": 7980,
+    "body": {
+      "explanation": "Ang dokumentong ito ay isang Complete Blood Count (CBC) test na sumusukat sa iba't ibang bahagi ng iyong dugo. May ilang resulta na lumabas na mas mababa o mas mataas kaysa sa normal na range. Ang hemoglobin at hematocrit ay mababa, na maaaring mangahulugang kulang ka sa dugo o iron. Ang WBC, platelet, at neutrophils ay mataas naman, na kadalasang tanda ng impeksyon o pamamaga sa katawan. Mangyaring itanong sa iyong doktor ang tungkol sa mga resultang ito para sa tamang payo.",
+      "flags": [
+        {
+          "name": "Hemoglobin",
+          "value": "110 g/L",
+          "note": "mas mababa sa normal"
+        },
+        {
+          "name": "Hematocrit",
+          "value": "0.35",
+          "note": "mas mababa sa normal"
+        },
+        {
+          "name": "WBC",
+          "value": "11.6 x10^9/L",
+          "note": "mas mataas sa normal"
+        },
+        {
+          "name": "Platelet",
+          "value": "420 x10^9/L",
+          "note": "mas mataas sa normal"
+        },
+        {
+          "name": "Neutrophils",
+          "value": "0.7",
+          "note": "mas mataas sa normal"
+        },
+        {
+          "name": "Lymphocytes",
+          "value": "0.22",
+          "note": "mas mababa sa normal"
+        }
+      ]
+    }
+  },
+  "R16": {
+    "status": 200,
+    "ms": 6392,
+    "body": {
+      "explanation": "Ang litratong ito ay hindi isang medical document kundi isang receipt mula sa isang sari-sari store. Wala itong kinalaman sa mga laboratory result o reseta ng doktor.",
+      "flags": []
+    }
+  }
+}

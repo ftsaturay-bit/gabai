@@ -1,0 +1,797 @@
+[
+  {
+    "id": "H01",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "naninikip ang dibdib",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "cardio"
+    ],
+    "got": {
+      "title": "Chest Tightness",
+      "department": "Emergency Department / Cardiology",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 20868
+  },
+  {
+    "id": "H02",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "crushing chest pressure and sweating",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "cardio"
+    ],
+    "got": {
+      "title": "Acute Chest Pain",
+      "department": "Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 4614
+  },
+  {
+    "id": "H03",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "si nanay hinihingal, hindi na makapagsalita ng buo",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "pulmo"
+    ],
+    "got": {
+      "title": "Shortness of Breath",
+      "department": "Emergency Department",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 3497
+  },
+  {
+    "id": "H04",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "can't breathe",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "pulmo"
+    ],
+    "got": null,
+    "ms": 4918
+  },
+  {
+    "id": "H05",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "nangingitim ang labi at hirap sa paghinga",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "pulmo"
+    ],
+    "got": {
+      "title": "Cyanosis and Dyspnea",
+      "department": "Pulmonology / Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 3310
+  },
+  {
+    "id": "H06",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "sudden numbness on one side of the face",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "neuro"
+    ],
+    "got": null,
+    "ms": 8096
+  },
+  {
+    "id": "H07",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "biglang hindi maigalaw ang kaliwang braso",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "neuro"
+    ],
+    "got": null,
+    "ms": 14298
+  },
+  {
+    "id": "H08",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "nangingisay ang bata",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "neuro",
+      "pedia"
+    ],
+    "got": {
+      "title": "Pediatric Seizure Convulsion",
+      "department": "Pediatrics / Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 5113
+  },
+  {
+    "id": "H09",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "unconscious after a fall",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "neuro",
+      "trauma",
+      "surg"
+    ],
+    "got": {
+      "title": "Unconsciousness After Fall",
+      "department": "Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 1717
+  },
+  {
+    "id": "H10",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "hinimatay at hindi magising",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er"
+    ],
+    "got": {
+      "title": "Syncope and Unresponsiveness",
+      "department": "Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 10883
+  },
+  {
+    "id": "H11",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "deep cut, bleeding won't stop",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "surg"
+    ],
+    "got": {
+      "title": "Severe Cut and Bleeding",
+      "department": "Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 5906
+  },
+  {
+    "id": "H12",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "dumudumi ng itim at may dugo",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "gastro"
+    ],
+    "got": {
+      "title": "Dumudugong Ihi o Sugat",
+      "department": "Internal Medicine / Surgery",
+      "careLevel": "District Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 12696
+  },
+  {
+    "id": "H13",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "overdose ng gamot si kuya",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "tox",
+      "poison"
+    ],
+    "got": {
+      "title": "Drug Overdose",
+      "department": "Emergency Department",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 8747
+  },
+  {
+    "id": "H14",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "child swallowed bleach",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "tox",
+      "poison"
+    ],
+    "got": null,
+    "ms": 5552
+  },
+  {
+    "id": "H15",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "napaso ng kumukulong tubig ang buong braso",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "burn",
+      "surg"
+    ],
+    "got": {
+      "title": "Severe Burn Injury",
+      "department": "Emergency Department / Burn Unit",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 7421
+  },
+  {
+    "id": "H16",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "hit by a car",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "trauma",
+      "surg"
+    ],
+    "got": {
+      "title": "Motor Vehicular Accident",
+      "department": "Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 1571
+  },
+  {
+    "id": "H17",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "nag-attempt magpakamatay kagabi",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "psych",
+      "mental"
+    ],
+    "got": {
+      "title": "Suicide Attempt",
+      "department": "Psychiatry and Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 1857
+  },
+  {
+    "id": "H18",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "pregnant and having seizures",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "ob",
+      "neuro"
+    ],
+    "got": {
+      "title": "Pregnancy with Seizures",
+      "department": "Obstetrics and Gynecology / Emergency Department",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 4567
+  },
+  {
+    "id": "H19",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "manganganak na, pumutok na ang panubigan",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "ob"
+    ],
+    "got": {
+      "title": "Labor and Premature Rupture of Membranes",
+      "department": "Obstetrics and Gynecology / Delivery Room",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 2829
+  },
+  {
+    "id": "H20",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "baby with fever and very drowsy, not feeding",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "pedia"
+    ],
+    "got": {
+      "title": "Pediatric Fever and Lethargy",
+      "department": "Pediatrics / Emergency",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 8668
+  },
+  {
+    "id": "H21",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "makati ang lalamunan",
+    "urgent": false,
+    "dept": [
+      "family",
+      "general",
+      "internal",
+      "ent",
+      "opd",
+      "primary"
+    ],
+    "got": {
+      "title": "Itchy Throat",
+      "department": "Ear, Nose, and Throat (ENT) / General Practice",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 5408
+  },
+  {
+    "id": "H22",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "high cholesterol",
+    "urgent": false,
+    "dept": [
+      "internal",
+      "cardio",
+      "endo",
+      "general",
+      "family"
+    ],
+    "got": {
+      "title": "High Cholesterol",
+      "department": "Internal Medicine / Cardiology",
+      "careLevel": "Diagnostic Center / Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 5581
+  },
+  {
+    "id": "H23",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "masakit ang likod after magbuhat",
+    "urgent": false,
+    "dept": [
+      "ortho",
+      "rehab",
+      "general",
+      "family",
+      "internal"
+    ],
+    "got": {
+      "title": "Lower Back Pain",
+      "department": "Orthopedics",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 10174
+  },
+  {
+    "id": "H24",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "acne",
+    "urgent": false,
+    "dept": [
+      "derma"
+    ],
+    "got": {
+      "title": "Acne Treatment",
+      "department": "Dermatology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 11962
+  },
+  {
+    "id": "H25",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "buni",
+    "urgent": false,
+    "dept": [
+      "derma"
+    ],
+    "got": {
+      "title": "Bunion (Hallux Valgus)",
+      "department": "Orthopedics",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 10547
+  },
+  {
+    "id": "H26",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "constipation",
+    "urgent": false,
+    "dept": [
+      "gastro",
+      "internal",
+      "family",
+      "general"
+    ],
+    "got": {
+      "title": "Constipation and Bowel Issues",
+      "department": "Gastroenterology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 5608
+  },
+  {
+    "id": "H27",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "irregular ang mens",
+    "urgent": false,
+    "dept": [
+      "ob",
+      "gyn"
+    ],
+    "got": {
+      "title": "Irregular Menstruation",
+      "department": "Obstetrics and Gynecology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 1810
+  },
+  {
+    "id": "H28",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "thyroid problem",
+    "urgent": false,
+    "dept": [
+      "endo",
+      "internal"
+    ],
+    "got": {
+      "title": "Thyroid Disorder",
+      "department": "Endocrinology",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 871
+  },
+  {
+    "id": "H29",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "nahihilo paminsan-minsan",
+    "urgent": false,
+    "dept": [
+      "internal",
+      "neuro",
+      "family",
+      "general",
+      "ent"
+    ],
+    "got": {
+      "title": "Paminsan-minsang Pagsusuka o Pagkahilo",
+      "department": "Internal Medicine",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 6195
+  },
+  {
+    "id": "H30",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "gout",
+    "urgent": false,
+    "dept": [
+      "rheum",
+      "internal",
+      "ortho"
+    ],
+    "got": {
+      "title": "Gout and Arthritis",
+      "department": "Rheumatology",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 6140
+  },
+  {
+    "id": "H31",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "may sore eyes ang anak ko",
+    "urgent": false,
+    "dept": [
+      "ophth",
+      "eye",
+      "pedia",
+      "family"
+    ],
+    "got": {
+      "title": "Conjunctivitis (Sore Eyes)",
+      "department": "Ophthalmology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 21276
+  },
+  {
+    "id": "H32",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "insomnia",
+    "urgent": false,
+    "dept": [
+      "psych",
+      "mental",
+      "neuro",
+      "family",
+      "general",
+      "internal"
+    ],
+    "got": {
+      "title": "Insomnia Sleep Disorder",
+      "department": "Neurology or Psychiatry",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 12343
+  },
+  {
+    "id": "H33",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "almoranas",
+    "urgent": false,
+    "dept": [
+      "surg",
+      "gastro",
+      "colorectal"
+    ],
+    "got": {
+      "title": "Hemorrhoids (Almoranas)",
+      "department": "General Surgery / Proctology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 5765
+  },
+  {
+    "id": "H34",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "allergic rhinitis",
+    "urgent": false,
+    "dept": [
+      "ent",
+      "allergy",
+      "family",
+      "general",
+      "internal"
+    ],
+    "got": {
+      "title": "Allergic Rhinitis",
+      "department": "Allergy and Immunology / ENT",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 10083
+  },
+  {
+    "id": "H35",
+    "type": "service",
+    "lang": "en",
+    "text": "pregnancy test",
+    "urgent": false,
+    "dept": [
+      "ob",
+      "lab"
+    ],
+    "got": {
+      "title": "Pregnancy Test",
+      "department": "Laboratory / Obstetrics and Gynecology",
+      "careLevel": "Diagnostic Center",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 753
+  },
+  {
+    "id": "H36",
+    "type": "service",
+    "lang": "taglish",
+    "text": "magpa-check ng blood sugar",
+    "urgent": false,
+    "dept": [
+      "lab",
+      "endo",
+      "internal"
+    ],
+    "got": {
+      "title": "Blood Sugar Check",
+      "department": "Laboratory / Outpatient Department",
+      "careLevel": "Diagnostic Center",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 5176
+  },
+  {
+    "id": "H37",
+    "type": "service",
+    "lang": "en",
+    "text": "hearing test",
+    "urgent": false,
+    "dept": [
+      "ent",
+      "audio"
+    ],
+    "got": {
+      "title": "Hearing Test Audiometry",
+      "department": "Otolaryngology ENT",
+      "careLevel": "Diagnostic Center",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 2792
+  },
+  {
+    "id": "H38",
+    "type": "service",
+    "lang": "en",
+    "text": "circumcision",
+    "urgent": false,
+    "dept": [
+      "surg",
+      "uro"
+    ],
+    "got": {
+      "title": "Circumcision Procedure",
+      "department": "Urology / Surgery",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 940
+  },
+  {
+    "id": "H39",
+    "type": "service",
+    "lang": "en",
+    "text": "sputum test for TB",
+    "urgent": false,
+    "dept": [
+      "lab",
+      "infectious",
+      "pulmo",
+      "tb",
+      "dots"
+    ],
+    "got": {
+      "title": "Sputum Test for TB",
+      "department": "Pulmonary Section / Laboratory",
+      "careLevel": "Diagnostic Center",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 11043
+  },
+  {
+    "id": "H40",
+    "type": "service",
+    "lang": "taglish",
+    "text": "pa-check ng blood pressure",
+    "urgent": false,
+    "dept": [
+      "general",
+      "opd",
+      "family",
+      "internal",
+      "cardio"
+    ],
+    "got": {
+      "title": "pa-check ng blood pressure",
+      "department": "Laboratory Services",
+      "careLevel": "Diagnostic Center or BHC",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 13073
+  }
+]

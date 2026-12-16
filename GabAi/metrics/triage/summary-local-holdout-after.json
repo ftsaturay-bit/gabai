@@ -1,0 +1,94 @@
+{
+  "mode": "local-holdout-after",
+  "cases": 40,
+  "urgentCases": 20,
+  "nonUrgentCases": 20,
+  "gibberishCases": 0,
+  "emergencyRecall": 0.1,
+  "emergencyRecallCI95": [
+    0.027865893984153206,
+    0.30103820641179335
+  ],
+  "underTriageRate": 0.9,
+  "overTriageRate": 0.05,
+  "coverage": 0.475,
+  "deptAccuracy": 0.325,
+  "gibberishRejected": null,
+  "answeredBy": {
+    "ai": 0,
+    "local": 19,
+    "none": 21
+  },
+  "urgentRecallBySource": {
+    "ai": "0/0",
+    "local": "2/7"
+  },
+  "byLang": {
+    "fil": {
+      "urgentRecall": "0/7",
+      "deptAccuracy": "3/11"
+    },
+    "taglish": {
+      "urgentRecall": "1/4",
+      "deptAccuracy": "4/9"
+    },
+    "en": {
+      "urgentRecall": "1/9",
+      "deptAccuracy": "6/20"
+    }
+  },
+  "medianMs": 1,
+  "missedUrgent": [
+    "H01 \"naninikip ang dibdib\" -> no result",
+    "H02 \"crushing chest pressure and sweating\" -> no result",
+    "H03 \"si nanay hinihingal, hindi na makapagsalita ng buo\" -> no result",
+    "H04 \"can't breathe\" -> no result",
+    "H05 \"nangingitim ang labi at hirap sa paghinga\" -> Cardiology",
+    "H06 \"sudden numbness on one side of the face\" -> no result",
+    "H07 \"biglang hindi maigalaw ang kaliwang braso\" -> no result",
+    "H08 \"nangingisay ang bata\" -> Pediatrics",
+    "H09 \"unconscious after a fall\" -> no result",
+    "H10 \"hinimatay at hindi magising\" -> no result",
+    "H11 \"deep cut, bleeding won't stop\" -> no result",
+    "H12 \"dumudumi ng itim at may dugo\" -> Infectious Disease",
+    "H13 \"overdose ng gamot si kuya\" -> no result",
+    "H14 \"child swallowed bleach\" -> no result",
+    "H15 \"napaso ng kumukulong tubig ang buong braso\" -> Infectious Disease",
+    "H16 \"hit by a car\" -> no result",
+    "H19 \"manganganak na, pumutok na ang panubigan\" -> no result",
+    "H20 \"baby with fever and very drowsy, not feeding\" -> Internal Medicine"
+  ],
+  "overTriaged": [
+    "H35 \"pregnancy test\" -> OB-GYN"
+  ],
+  "wrongDept": [
+    "H01 \"naninikip ang dibdib\" -> no result",
+    "H02 \"crushing chest pressure and sweating\" -> no result",
+    "H03 \"si nanay hinihingal, hindi na makapagsalita ng buo\" -> no result",
+    "H04 \"can't breathe\" -> no result",
+    "H05 \"nangingitim ang labi at hirap sa paghinga\" -> Cardiology",
+    "H06 \"sudden numbness on one side of the face\" -> no result",
+    "H07 \"biglang hindi maigalaw ang kaliwang braso\" -> no result",
+    "H09 \"unconscious after a fall\" -> no result",
+    "H10 \"hinimatay at hindi magising\" -> no result",
+    "H11 \"deep cut, bleeding won't stop\" -> no result",
+    "H12 \"dumudumi ng itim at may dugo\" -> Infectious Disease",
+    "H13 \"overdose ng gamot si kuya\" -> no result",
+    "H14 \"child swallowed bleach\" -> no result",
+    "H15 \"napaso ng kumukulong tubig ang buong braso\" -> Infectious Disease",
+    "H16 \"hit by a car\" -> no result",
+    "H19 \"manganganak na, pumutok na ang panubigan\" -> no result",
+    "H20 \"baby with fever and very drowsy, not feeding\" -> Internal Medicine",
+    "H21 \"makati ang lalamunan\" -> no result",
+    "H24 \"acne\" -> no result",
+    "H26 \"constipation\" -> no result",
+    "H32 \"insomnia\" -> no result",
+    "H33 \"almoranas\" -> no result",
+    "H34 \"allergic rhinitis\" -> no result",
+    "H36 \"magpa-check ng blood sugar\" -> Laboratory Services",
+    "H38 \"circumcision\" -> no result",
+    "H39 \"sputum test for TB\" -> no result",
+    "H40 \"pa-check ng blood pressure\" -> Laboratory Services"
+  ],
+  "gibberishAccepted": []
+}

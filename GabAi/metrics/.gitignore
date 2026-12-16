@@ -1,0 +1,4 @@
+node_modules
+# Raw Lighthouse reports (~51 MB); the medians are in frontend/summary-*.json and before/after.txt
+frontend/lighthouse-before/
+frontend/lighthouse-after/

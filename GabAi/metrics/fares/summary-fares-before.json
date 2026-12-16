@@ -1,0 +1,298 @@
+{
+  "mode": "before",
+  "trips": 36,
+  "jeepneyTrips": 30,
+  "meanAbsErrorPeso": 1.77,
+  "meanErrorPeso": -1.77,
+  "underestimated": 30,
+  "exact": 0,
+  "meanPctUnder": 10.4,
+  "busGrid": [
+    {
+      "km": 5,
+      "appBus": 15,
+      "ordinary": 15,
+      "aircon": 18
+    },
+    {
+      "km": 8,
+      "appBus": 22,
+      "ordinary": 22.5,
+      "aircon": 27
+    },
+    {
+      "km": 10,
+      "appBus": 26,
+      "ordinary": 27.5,
+      "aircon": 33
+    },
+    {
+      "km": 15,
+      "appBus": 37,
+      "ordinary": 40,
+      "aircon": 47.75
+    },
+    {
+      "km": 20,
+      "appBus": 48,
+      "ordinary": 52.25,
+      "aircon": 62.75
+    },
+    {
+      "km": 25,
+      "appBus": 59,
+      "ordinary": 64.75,
+      "aircon": 77.5
+    },
+    {
+      "km": 30,
+      "appBus": 70,
+      "ordinary": 77.25,
+      "aircon": 92.5
+    }
+  ],
+  "jeepneyTripRows": [
+    {
+      "from": "Tondo",
+      "to": "PGH",
+      "km": 6.9,
+      "app": 18,
+      "official": 20
+    },
+    {
+      "from": "Tondo",
+      "to": "San Lazaro",
+      "km": 2.1,
+      "app": 13,
+      "official": 14
+    },
+    {
+      "from": "Tondo",
+      "to": "JRRMMC",
+      "km": 2.4,
+      "app": 13,
+      "official": 14
+    },
+    {
+      "from": "Tondo",
+      "to": "Tondo Medical Center",
+      "km": 2.4,
+      "app": 13,
+      "official": 14
+    },
+    {
+      "from": "Tondo",
+      "to": "Ospital ng Maynila",
+      "km": 7.7,
+      "app": 20,
+      "official": 22
+    },
+    {
+      "from": "Tondo",
+      "to": "Ospital ng Sampaloc",
+      "km": 4.3,
+      "app": 14,
+      "official": 16
+    },
+    {
+      "from": "Sampaloc",
+      "to": "PGH",
+      "km": 5,
+      "app": 15,
+      "official": 16
+    },
+    {
+      "from": "Sampaloc",
+      "to": "San Lazaro",
+      "km": 2.3,
+      "app": 13,
+      "official": 14
+    },
+    {
+      "from": "Sampaloc",
+      "to": "JRRMMC",
+      "km": 2.4,
+      "app": 13,
+      "official": 14
+    },
+    {
+      "from": "Sampaloc",
+      "to": "Tondo Medical Center",
+      "km": 5.6,
+      "app": 16,
+      "official": 18
+    },
+    {
+      "from": "Sampaloc",
+      "to": "Ospital ng Maynila",
+      "km": 6.4,
+      "app": 17,
+      "official": 20
+    },
+    {
+      "from": "Malate",
+      "to": "San Lazaro",
+      "km": 5.4,
+      "app": 16,
+      "official": 18
+    },
+    {
+      "from": "Malate",
+      "to": "JRRMMC",
+      "km": 5.4,
+      "app": 16,
+      "official": 18
+    },
+    {
+      "from": "Malate",
+      "to": "Ospital ng Sampaloc",
+      "km": 5.1,
+      "app": 15,
+      "official": 18
+    },
+    {
+      "from": "Sta. Ana",
+      "to": "PGH",
+      "km": 4.6,
+      "app": 14,
+      "official": 16
+    },
+    {
+      "from": "Sta. Ana",
+      "to": "San Lazaro",
+      "km": 6.9,
+      "app": 18,
+      "official": 20
+    },
+    {
+      "from": "Sta. Ana",
+      "to": "JRRMMC",
+      "km": 7,
+      "app": 18,
+      "official": 20
+    },
+    {
+      "from": "Sta. Ana",
+      "to": "Ospital ng Maynila",
+      "km": 4.5,
+      "app": 14,
+      "official": 16
+    },
+    {
+      "from": "Sta. Ana",
+      "to": "Ospital ng Sampaloc",
+      "km": 4.6,
+      "app": 14,
+      "official": 16
+    },
+    {
+      "from": "Binondo",
+      "to": "PGH",
+      "km": 3.5,
+      "app": 13,
+      "official": 14
+    },
+    {
+      "from": "Binondo",
+      "to": "San Lazaro",
+      "km": 1.8,
+      "app": 13,
+      "official": 14
+    },
+    {
+      "from": "Binondo",
+      "to": "JRRMMC",
+      "km": 2.5,
+      "app": 13,
+      "official": 14
+    },
+    {
+      "from": "Binondo",
+      "to": "Tondo Medical Center",
+      "km": 5.1,
+      "app": 15,
+      "official": 18
+    },
+    {
+      "from": "Binondo",
+      "to": "Ospital ng Maynila",
+      "km": 5.4,
+      "app": 16,
+      "official": 18
+    },
+    {
+      "from": "Binondo",
+      "to": "Ospital ng Sampaloc",
+      "km": 3.7,
+      "app": 13,
+      "official": 14
+    },
+    {
+      "from": "Pandacan",
+      "to": "PGH",
+      "km": 4.9,
+      "app": 15,
+      "official": 16
+    },
+    {
+      "from": "Pandacan",
+      "to": "San Lazaro",
+      "km": 5.1,
+      "app": 15,
+      "official": 18
+    },
+    {
+      "from": "Pandacan",
+      "to": "JRRMMC",
+      "km": 5.2,
+      "app": 15,
+      "official": 18
+    },
+    {
+      "from": "Pandacan",
+      "to": "Ospital ng Maynila",
+      "km": 4.8,
+      "app": 14,
+      "official": 16
+    },
+    {
+      "from": "Pandacan",
+      "to": "Ospital ng Sampaloc",
+      "km": 2.8,
+      "app": 13,
+      "official": 14
+    }
+  ],
+  "otherTrips": [
+    {
+      "from": "Sampaloc",
+      "to": "Ospital ng Sampaloc",
+      "km": 0.7
+    },
+    {
+      "from": "Malate",
+      "to": "PGH",
+      "km": 1.1
+    },
+    {
+      "from": "Malate",
+      "to": "Tondo Medical Center",
+      "km": 9.4
+    },
+    {
+      "from": "Malate",
+      "to": "Ospital ng Maynila",
+      "km": 1.5
+    },
+    {
+      "from": "Sta. Ana",
+      "to": "Tondo Medical Center",
+      "km": 10.2
+    },
+    {
+      "from": "Pandacan",
+      "to": "Tondo Medical Center",
+      "km": 8.4
+    }
+  ]
+}

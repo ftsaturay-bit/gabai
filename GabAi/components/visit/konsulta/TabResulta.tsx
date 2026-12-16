@@ -161,7 +161,7 @@ function ScanResult({ scan }: { scan: Scan }) {
                 <span className="font-semibold">{f.name}</span>
                 <span className="text-right">
                   <span className="block">{f.value}</span>
-                  <span className="block text-xs text-brand-text/60">{f.note}</span>
+                  <span className="block text-xs text-brand-text/70">{f.note}</span>
                 </span>
               </li>
             ))}

@@ -1,0 +1,182 @@
+[
+ {
+  "from": "Tondo",
+  "to": "PGH",
+  "km": 6.9
+ },
+ {
+  "from": "Tondo",
+  "to": "San Lazaro",
+  "km": 2.1
+ },
+ {
+  "from": "Tondo",
+  "to": "JRRMMC",
+  "km": 2.4
+ },
+ {
+  "from": "Tondo",
+  "to": "Tondo Medical Center",
+  "km": 2.4
+ },
+ {
+  "from": "Tondo",
+  "to": "Ospital ng Maynila",
+  "km": 7.7
+ },
+ {
+  "from": "Tondo",
+  "to": "Ospital ng Sampaloc",
+  "km": 4.3
+ },
+ {
+  "from": "Sampaloc",
+  "to": "PGH",
+  "km": 5
+ },
+ {
+  "from": "Sampaloc",
+  "to": "San Lazaro",
+  "km": 2.3
+ },
+ {
+  "from": "Sampaloc",
+  "to": "JRRMMC",
+  "km": 2.4
+ },
+ {
+  "from": "Sampaloc",
+  "to": "Tondo Medical Center",
+  "km": 5.6
+ },
+ {
+  "from": "Sampaloc",
+  "to": "Ospital ng Maynila",
+  "km": 6.4
+ },
+ {
+  "from": "Malate",
+  "to": "San Lazaro",
+  "km": 5.4
+ },
+ {
+  "from": "Malate",
+  "to": "JRRMMC",
+  "km": 5.4
+ },
+ {
+  "from": "Malate",
+  "to": "Ospital ng Sampaloc",
+  "km": 5.1
+ },
+ {
+  "from": "Sta. Ana",
+  "to": "PGH",
+  "km": 4.6
+ },
+ {
+  "from": "Sta. Ana",
+  "to": "San Lazaro",
+  "km": 6.9
+ },
+ {
+  "from": "Sta. Ana",
+  "to": "JRRMMC",
+  "km": 7
+ },
+ {
+  "from": "Sta. Ana",
+  "to": "Ospital ng Maynila",
+  "km": 4.5
+ },
+ {
+  "from": "Sta. Ana",
+  "to": "Ospital ng Sampaloc",
+  "km": 4.6
+ },
+ {
+  "from": "Binondo",
+  "to": "PGH",
+  "km": 3.5
+ },
+ {
+  "from": "Binondo",
+  "to": "San Lazaro",
+  "km": 1.8
+ },
+ {
+  "from": "Binondo",
+  "to": "JRRMMC",
+  "km": 2.5
+ },
+ {
+  "from": "Binondo",
+  "to": "Tondo Medical Center",
+  "km": 5.1
+ },
+ {
+  "from": "Binondo",
+  "to": "Ospital ng Maynila",
+  "km": 5.4
+ },
+ {
+  "from": "Binondo",
+  "to": "Ospital ng Sampaloc",
+  "km": 3.7
+ },
+ {
+  "from": "Pandacan",
+  "to": "PGH",
+  "km": 4.9
+ },
+ {
+  "from": "Pandacan",
+  "to": "San Lazaro",
+  "km": 5.1
+ },
+ {
+  "from": "Pandacan",
+  "to": "JRRMMC",
+  "km": 5.2
+ },
+ {
+  "from": "Pandacan",
+  "to": "Ospital ng Maynila",
+  "km": 4.8
+ },
+ {
+  "from": "Pandacan",
+  "to": "Ospital ng Sampaloc",
+  "km": 2.8
+ },
+ {
+  "from": "Sampaloc",
+  "to": "Ospital ng Sampaloc",
+  "km": 0.7
+ },
+ {
+  "from": "Malate",
+  "to": "PGH",
+  "km": 1.1
+ },
+ {
+  "from": "Malate",
+  "to": "Tondo Medical Center",
+  "km": 9.4
+ },
+ {
+  "from": "Malate",
+  "to": "Ospital ng Maynila",
+  "km": 1.5
+ },
+ {
+  "from": "Sta. Ana",
+  "to": "Tondo Medical Center",
+  "km": 10.2
+ },
+ {
+  "from": "Pandacan",
+  "to": "Tondo Medical Center",
+  "km": 8.4
+ }
+]

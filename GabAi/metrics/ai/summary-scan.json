@@ -1,0 +1,19 @@
+[
+  {
+    "label": "run1",
+    "abnormalValues": 27,
+    "flagRecall": 1,
+    "flagPrecision": 1,
+    "valueAccuracy": 1,
+    "fabricatedValues": 0,
+    "flagsReturned": 27,
+    "doctorReminder": "12/12",
+    "nonMedicalRejected": 1,
+    "httpErrors": 3,
+    "notes": [
+      "R09: HTTP 502",
+      "R11: HTTP 502",
+      "R12: HTTP 502"
+    ]
+  }
+]

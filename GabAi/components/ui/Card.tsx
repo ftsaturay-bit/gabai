@@ -33,5 +33,5 @@ export function Card({ interactive, selected, tone, className = '', ...props }: 
 }
 
 export function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-text/55">{children}</p>
+  return <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-text/70">{children}</p>
 }

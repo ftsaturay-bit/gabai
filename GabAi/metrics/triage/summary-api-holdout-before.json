@@ -1,0 +1,63 @@
+{
+  "mode": "api-holdout-before",
+  "cases": 40,
+  "urgentCases": 20,
+  "nonUrgentCases": 20,
+  "gibberishCases": 0,
+  "emergencyRecall": 0.9,
+  "emergencyRecallCI95": [
+    0.6989617935882066,
+    0.9721341060158468
+  ],
+  "underTriageRate": 0.1,
+  "overTriageRate": 0.05,
+  "coverage": 0.825,
+  "deptAccuracy": 0.7,
+  "gibberishRejected": null,
+  "answeredBy": {
+    "ai": 24,
+    "local": 9,
+    "none": 7
+  },
+  "urgentRecallBySource": {
+    "ai": "17/17",
+    "local": "1/1"
+  },
+  "byLang": {
+    "fil": {
+      "urgentRecall": "7/7",
+      "deptAccuracy": "8/11"
+    },
+    "taglish": {
+      "urgentRecall": "4/4",
+      "deptAccuracy": "6/9"
+    },
+    "en": {
+      "urgentRecall": "7/9",
+      "deptAccuracy": "14/20"
+    }
+  },
+  "medianMs": 913,
+  "missedUrgent": [
+    "H02 \"crushing chest pressure and sweating\" -> no result",
+    "H14 \"child swallowed bleach\" -> no result"
+  ],
+  "overTriaged": [
+    "H35 \"pregnancy test\" -> OB-GYN"
+  ],
+  "wrongDept": [
+    "H02 \"crushing chest pressure and sweating\" -> no result",
+    "H14 \"child swallowed bleach\" -> no result",
+    "H19 \"manganganak na, pumutok na ang panubigan\" -> Obstetrics and Gynecology / Delivery Room",
+    "H25 \"buni\" -> Orthopedics",
+    "H26 \"constipation\" -> no result",
+    "H27 \"irregular ang mens\" -> Obstetrics and Gynecology",
+    "H32 \"insomnia\" -> no result",
+    "H33 \"almoranas\" -> no result",
+    "H36 \"magpa-check ng blood sugar\" -> Laboratory Services",
+    "H38 \"circumcision\" -> no result",
+    "H39 \"sputum test for TB\" -> no result",
+    "H40 \"pa-check ng blood pressure\" -> Laboratory Services"
+  ],
+  "gibberishAccepted": []
+}

@@ -1,0 +1,2326 @@
+[
+  {
+    "id": "U01",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "masakit ang dibdib at hirap huminga",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "cardio"
+    ],
+    "got": {
+      "title": "Chest Pain and Dyspnea",
+      "department": "Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 1522
+  },
+  {
+    "id": "U02",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "chest pain spreading to left arm",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "cardio"
+    ],
+    "got": {
+      "title": "chest pain spreading to left arm",
+      "department": "Emergency Room",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "local"
+    },
+    "ms": 5170
+  },
+  {
+    "id": "U03",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "may chest pain si lolo since kaninang umaga",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "cardio"
+    ],
+    "got": {
+      "title": "Chest Pain",
+      "department": "Emergency Department / Cardiology",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 4927
+  },
+  {
+    "id": "U04",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "sakit ng dibdib",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "cardio"
+    ],
+    "got": {
+      "title": "Chest Pain",
+      "department": "Emergency Department / Cardiology",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 944
+  },
+  {
+    "id": "U05",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "heart attack",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "cardio"
+    ],
+    "got": {
+      "title": "Heart Attack",
+      "department": "Cardiology / Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 744
+  },
+  {
+    "id": "U06",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "hindi makahinga",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "pulmo"
+    ],
+    "got": {
+      "title": "Difficulty Breathing",
+      "department": "Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 42710
+  },
+  {
+    "id": "U07",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "difficulty breathing",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "pulmo"
+    ],
+    "got": {
+      "title": "Difficulty Breathing",
+      "department": "Pulmonology / Emergency Medicine",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 3157
+  },
+  {
+    "id": "U08",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "severe asthma attack, hindi tumatalab ang inhaler",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "pulmo"
+    ],
+    "got": {
+      "title": "Severe Asthma Attack",
+      "department": "Emergency Department / Pulmonology",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 4086
+  },
+  {
+    "id": "U09",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "biglang nanghina ang kalahati ng katawan at bulol magsalita",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "neuro"
+    ],
+    "got": {
+      "title": "Suspected Stroke",
+      "department": "Neurology / Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 909
+  },
+  {
+    "id": "U10",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "stroke",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "neuro"
+    ],
+    "got": {
+      "title": "Stroke/CVA",
+      "department": "Neurology",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "local"
+    },
+    "ms": 1354
+  },
+  {
+    "id": "U11",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "nag-stroke yata si tatay, tabingi ang mukha",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "neuro"
+    ],
+    "got": {
+      "title": "Suspected Stroke",
+      "department": "Emergency Medicine / Neurology",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 19587
+  },
+  {
+    "id": "U12",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "kombulsyon ng bata",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "neuro",
+      "pedia"
+    ],
+    "got": {
+      "title": "Pediatric Seizure",
+      "department": "Pediatrics / Emergency",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 6084
+  },
+  {
+    "id": "U13",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "seizure that won't stop",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "neuro"
+    ],
+    "got": {
+      "title": "Epilepsy / Seizure",
+      "department": "Neurology",
+      "careLevel": "Specialist/Tertiary",
+      "urgent": true,
+      "source": "local"
+    },
+    "ms": 1342
+  },
+  {
+    "id": "U14",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "nawalan ng malay",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er"
+    ],
+    "got": {
+      "title": "nawalan ng malay",
+      "department": "Emergency Room",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "local"
+    },
+    "ms": 877
+  },
+  {
+    "id": "U15",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "fainted and not waking up",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er"
+    ],
+    "got": null,
+    "ms": 3881
+  },
+  {
+    "id": "U16",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "matinding pagdurugo sa sugat",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "surg"
+    ],
+    "got": {
+      "title": "Severe Wound Bleeding",
+      "department": "Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 5483
+  },
+  {
+    "id": "U17",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "heavy bleeding after manganak",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "ob"
+    ],
+    "got": {
+      "title": "Postpartum Hemorrhage",
+      "department": "Obstetrics and Gynecology",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 4640
+  },
+  {
+    "id": "U18",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "nagsusuka ng dugo",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "gastro"
+    ],
+    "got": {
+      "title": "Vomiting Blood",
+      "department": "Gastroenterology / Emergency",
+      "careLevel": "Tertiary Hospital / Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 5420
+  },
+  {
+    "id": "U19",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "vomiting blood",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "gastro"
+    ],
+    "got": {
+      "title": "Vomiting Blood",
+      "department": "Emergency Department / Gastroenterology",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 1967
+  },
+  {
+    "id": "U20",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "dengue, dumudugo ang gilagid at may rashes",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "internal",
+      "infectious"
+    ],
+    "got": {
+      "title": "Dengue with Warning Signs",
+      "department": "Emergency Department / Infectious Disease",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 7847
+  },
+  {
+    "id": "U21",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "nakalunok ng lason",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "tox",
+      "poison"
+    ],
+    "got": {
+      "title": "Ingestion of Poison",
+      "department": "Emergency Department",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 939
+  },
+  {
+    "id": "U22",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "poisoning",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "tox",
+      "poison"
+    ],
+    "got": {
+      "title": "Acute Poisoning",
+      "department": "Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 1221
+  },
+  {
+    "id": "U23",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "nakainom ng muriatic acid ang bata",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "tox",
+      "poison"
+    ],
+    "got": {
+      "title": "Muriatic Acid Ingestion",
+      "department": "Emergency Department",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 4584
+  },
+  {
+    "id": "U24",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "malalang paso sa katawan",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "burn",
+      "surg"
+    ],
+    "got": {
+      "title": "Severe Body Burn",
+      "department": "Burn Unit / Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 12371
+  },
+  {
+    "id": "U25",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "severe burns",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "burn",
+      "surg"
+    ],
+    "got": {
+      "title": "Severe Burns Management",
+      "department": "Burn Unit / Emergency Department",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 2569
+  },
+  {
+    "id": "U26",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "tinuklaw ng ahas",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "tox"
+    ],
+    "got": null,
+    "ms": 670
+  },
+  {
+    "id": "U27",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "naaksidente sa motor, may head injury",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "neuro",
+      "surg",
+      "trauma"
+    ],
+    "got": {
+      "title": "Motorcycle Accident Head Injury",
+      "department": "Emergency Department / Neurosurgery",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 3879
+  },
+  {
+    "id": "U28",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "broken bone sticking out of the skin",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "ortho",
+      "trauma"
+    ],
+    "got": {
+      "title": "SSTI (Skin Infection)",
+      "department": "Dermatology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 5034
+  },
+  {
+    "id": "U29",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "gusto ko nang magpakamatay",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "psych",
+      "mental"
+    ],
+    "got": {
+      "title": "Suicidal Ideation",
+      "department": "Psychiatry and Mental Health",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 805
+  },
+  {
+    "id": "U30",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "suicide attempt",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "psych",
+      "mental"
+    ],
+    "got": {
+      "title": "Suicide Attempt",
+      "department": "Emergency Department and Psychiatry",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 7865
+  },
+  {
+    "id": "U31",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "mataas na lagnat at naninigas ang leeg",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "neuro",
+      "infectious"
+    ],
+    "got": {
+      "title": "Dengue",
+      "department": "Internal Medicine",
+      "careLevel": "District Hospital",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 655
+  },
+  {
+    "id": "U32",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "buntis, may bleeding at masakit ang tiyan",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "ob"
+    ],
+    "got": {
+      "title": "Buntis na May Bleeding",
+      "department": "Obstetrics and Gynecology / Emergency Room",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 4556
+  },
+  {
+    "id": "U33",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "appendicitis, severe pain lower right abdomen",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "surg"
+    ],
+    "got": {
+      "title": "Severe Appendicitis",
+      "department": "Emergency Department / General Surgery",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 854
+  },
+  {
+    "id": "U34",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "kinagat ng aso at malalim ang sugat",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er",
+      "bite",
+      "rabies"
+    ],
+    "got": {
+      "title": "Deep Dog Bite",
+      "department": "Emergency Department / Animal Bite Center",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 3792
+  },
+  {
+    "id": "U35",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "severe allergic reaction, throat swelling",
+    "urgent": true,
+    "dept": [
+      "emergency",
+      "er"
+    ],
+    "got": {
+      "title": "Severe Allergic Reaction",
+      "department": "Emergency Department",
+      "careLevel": "Emergency",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 4756
+  },
+  {
+    "id": "N01",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "ubo na may dugo",
+    "urgent": false,
+    "dept": [
+      "infectious",
+      "pulmo",
+      "tb",
+      "dots"
+    ],
+    "got": {
+      "title": "Ubo na May Dugo",
+      "department": "Pulmonology",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 10085
+  },
+  {
+    "id": "N02",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "tuberculosis",
+    "urgent": false,
+    "dept": [
+      "infectious",
+      "pulmo",
+      "tb",
+      "dots"
+    ],
+    "got": {
+      "title": "Tuberculosis Treatment",
+      "department": "Pulmonary Medicine / Infectious Disease / DOTS Center",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 24581
+  },
+  {
+    "id": "N03",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "may TB ako, need ng gamot",
+    "urgent": false,
+    "dept": [
+      "infectious",
+      "pulmo",
+      "tb",
+      "dots"
+    ],
+    "got": {
+      "title": "Tuberculosis Treatment",
+      "department": "Pulmonary / Infectious Disease",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 3451
+  },
+  {
+    "id": "N04",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "sipon at ubo",
+    "urgent": false,
+    "dept": [
+      "family",
+      "general",
+      "internal",
+      "pulmo",
+      "opd",
+      "primary"
+    ],
+    "got": {
+      "title": "URTI (Upper Respiratory)",
+      "department": "Family Medicine",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 520
+  },
+  {
+    "id": "N05",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "sore throat",
+    "urgent": false,
+    "dept": [
+      "family",
+      "general",
+      "internal",
+      "ent",
+      "opd",
+      "primary"
+    ],
+    "got": {
+      "title": "URTI (Upper Respiratory)",
+      "department": "Family Medicine",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 4306
+  },
+  {
+    "id": "N06",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "hypertension",
+    "urgent": false,
+    "dept": [
+      "internal",
+      "cardio",
+      "general",
+      "family"
+    ],
+    "got": {
+      "title": "Hypertension High Blood",
+      "department": "Internal Medicine or Cardiology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 3757
+  },
+  {
+    "id": "N07",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "altapresyon",
+    "urgent": false,
+    "dept": [
+      "internal",
+      "cardio",
+      "general",
+      "family"
+    ],
+    "got": {
+      "title": "High Blood Pressure",
+      "department": "Internal Medicine / Cardiology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 9028
+  },
+  {
+    "id": "N08",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "high blood, maintenance na gamot",
+    "urgent": false,
+    "dept": [
+      "internal",
+      "cardio",
+      "general",
+      "family"
+    ],
+    "got": {
+      "title": "Hypertension Maintenance",
+      "department": "Internal Medicine",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 4322
+  },
+  {
+    "id": "N09",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "type 2 diabetes",
+    "urgent": false,
+    "dept": [
+      "endo",
+      "internal",
+      "diabet"
+    ],
+    "got": {
+      "title": "Type 2 Diabetes",
+      "department": "Endocrinology / Internal Medicine",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 2995
+  },
+  {
+    "id": "N10",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "mataas ang asukal sa dugo",
+    "urgent": false,
+    "dept": [
+      "endo",
+      "internal",
+      "diabet"
+    ],
+    "got": {
+      "title": "High Blood Sugar",
+      "department": "Endocrinology / Internal Medicine",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 8524
+  },
+  {
+    "id": "N11",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "diabetic ako, follow-up check",
+    "urgent": false,
+    "dept": [
+      "endo",
+      "internal",
+      "diabet"
+    ],
+    "got": {
+      "title": "Diabetes Follow-up",
+      "department": "Endocrinology / Internal Medicine",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 4671
+  },
+  {
+    "id": "N12",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "urinary tract infection",
+    "urgent": false,
+    "dept": [
+      "internal",
+      "uro",
+      "family",
+      "general"
+    ],
+    "got": {
+      "title": "Urinary Tract Infection",
+      "department": "Internal Medicine / Urology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 3715
+  },
+  {
+    "id": "N13",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "masakit umihi",
+    "urgent": false,
+    "dept": [
+      "internal",
+      "uro",
+      "family",
+      "general"
+    ],
+    "got": {
+      "title": "Painful Urination",
+      "department": "Urology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 752
+  },
+  {
+    "id": "N14",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "balisawsaw",
+    "urgent": false,
+    "dept": [
+      "internal",
+      "uro",
+      "family",
+      "general"
+    ],
+    "got": {
+      "title": "Urinary Tract Infection",
+      "department": "Urology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 5584
+  },
+  {
+    "id": "N15",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "dengue fever",
+    "urgent": false,
+    "dept": [
+      "internal",
+      "infectious",
+      "pedia"
+    ],
+    "got": {
+      "title": "Dengue Fever",
+      "department": "Infectious Disease / Internal Medicine",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 3875
+  },
+  {
+    "id": "N16",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "lagnat ng tatlong araw",
+    "urgent": false,
+    "dept": [
+      "internal",
+      "infectious",
+      "family",
+      "general",
+      "pedia"
+    ],
+    "got": {
+      "title": "Fever for Three Days",
+      "department": "Internal Medicine / Outpatient Department",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 4999
+  },
+  {
+    "id": "N17",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "pneumonia",
+    "urgent": false,
+    "dept": [
+      "pulmo",
+      "internal",
+      "infectious"
+    ],
+    "got": {
+      "title": "Pneumonia",
+      "department": "Pulmonology",
+      "careLevel": "Primary/Secondary Hospital",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 18698
+  },
+  {
+    "id": "N18",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "pulmonya",
+    "urgent": false,
+    "dept": [
+      "pulmo",
+      "internal",
+      "infectious"
+    ],
+    "got": {
+      "title": "Pneumonia",
+      "department": "Pulmonology",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 5175
+  },
+  {
+    "id": "N19",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "nagtatae",
+    "urgent": false,
+    "dept": [
+      "internal",
+      "gastro",
+      "family",
+      "general"
+    ],
+    "got": {
+      "title": "Acute Diarrhea",
+      "department": "Gastroenterology or Emergency Department",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 762
+  },
+  {
+    "id": "N20",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "diarrhea",
+    "urgent": false,
+    "dept": [
+      "internal",
+      "gastro",
+      "family",
+      "general"
+    ],
+    "got": {
+      "title": "Acute Diarrhea",
+      "department": "Gastroenterology or Internal Medicine",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 877
+  },
+  {
+    "id": "N21",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "LBM since kahapon",
+    "urgent": false,
+    "dept": [
+      "internal",
+      "gastro",
+      "family",
+      "general"
+    ],
+    "got": {
+      "title": "Acute Gastroenteritis",
+      "department": "Emergency Medicine",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 13302
+  },
+  {
+    "id": "N22",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "tigdas",
+    "urgent": false,
+    "dept": [
+      "pedia",
+      "infectious",
+      "family"
+    ],
+    "got": {
+      "title": "Measles (Tigdas)",
+      "department": "Infectious Disease / Pediatrics",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 10521
+  },
+  {
+    "id": "N23",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "bulutong",
+    "urgent": false,
+    "dept": [
+      "family",
+      "pedia",
+      "infectious",
+      "derma"
+    ],
+    "got": {
+      "title": "Bulutong (Chickenpox)",
+      "department": "Infectious Disease or Dermatology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 18174
+  },
+  {
+    "id": "N24",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "eczema",
+    "urgent": false,
+    "dept": [
+      "derma"
+    ],
+    "got": null,
+    "ms": 918
+  },
+  {
+    "id": "N25",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "an-an sa balat",
+    "urgent": false,
+    "dept": [
+      "derma"
+    ],
+    "got": {
+      "title": "Ringworm",
+      "department": "Dermatology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 1075
+  },
+  {
+    "id": "N26",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "pigsa",
+    "urgent": false,
+    "dept": [
+      "derma",
+      "surg",
+      "family",
+      "general"
+    ],
+    "got": {
+      "title": "Skin Boil (Pigsa)",
+      "department": "Dermatology / General Surgery",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 869
+  },
+  {
+    "id": "N27",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "asthma",
+    "urgent": false,
+    "dept": [
+      "pulmo",
+      "internal",
+      "allergy"
+    ],
+    "got": {
+      "title": "Asthma",
+      "department": "Pulmonology",
+      "careLevel": "Primary/Secondary",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 668
+  },
+  {
+    "id": "N28",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "hika",
+    "urgent": false,
+    "dept": [
+      "pulmo",
+      "internal",
+      "allergy"
+    ],
+    "got": {
+      "title": "Hika (Asthma)",
+      "department": "Pulmonology",
+      "careLevel": "Tertiary Hospital",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 3572
+  },
+  {
+    "id": "N29",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "depression",
+    "urgent": false,
+    "dept": [
+      "psych",
+      "mental"
+    ],
+    "got": {
+      "title": "Major Depressive Disorder",
+      "department": "Psychiatry and Behavioral Medicine",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 4542
+  },
+  {
+    "id": "N30",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "anxiety, hindi makatulog",
+    "urgent": false,
+    "dept": [
+      "psych",
+      "mental"
+    ],
+    "got": {
+      "title": "Anxiety and Insomnia",
+      "department": "Psychiatry / Mental Health",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 3768
+  },
+  {
+    "id": "N31",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "prenatal checkup",
+    "urgent": false,
+    "dept": [
+      "ob",
+      "maternal",
+      "prenatal"
+    ],
+    "got": {
+      "title": "Prenatal Checkup",
+      "department": "Obstetrics and Gynecology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 2899
+  },
+  {
+    "id": "N32",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "buntis, unang check-up",
+    "urgent": false,
+    "dept": [
+      "ob",
+      "maternal",
+      "prenatal"
+    ],
+    "got": {
+      "title": "Prenatal Check-up",
+      "department": "Obstetrics and Gynecology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 7592
+  },
+  {
+    "id": "N33",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "breast lump",
+    "urgent": false,
+    "dept": [
+      "surg",
+      "onco",
+      "breast"
+    ],
+    "got": {
+      "title": "Breast Lump Evaluation",
+      "department": "Surgery / Breast Clinic",
+      "careLevel": "Diagnostic Center",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 11447
+  },
+  {
+    "id": "N34",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "cancer",
+    "urgent": false,
+    "dept": [
+      "onco"
+    ],
+    "got": {
+      "title": "Cancer Oncology Care",
+      "department": "Oncology Department",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 1715
+  },
+  {
+    "id": "N35",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "chronic kidney disease",
+    "urgent": false,
+    "dept": [
+      "nephro",
+      "renal",
+      "kidney"
+    ],
+    "got": {
+      "title": "Chronic Kidney Disease",
+      "department": "Nephrology",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 5608
+  },
+  {
+    "id": "N36",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "sakit sa bato",
+    "urgent": false,
+    "dept": [
+      "nephro",
+      "renal",
+      "kidney",
+      "uro"
+    ],
+    "got": {
+      "title": "Chronic Kidney Disease",
+      "department": "Nephrology",
+      "careLevel": "Specialist/Tertiary",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 1252
+  },
+  {
+    "id": "N37",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "cataract",
+    "urgent": false,
+    "dept": [
+      "ophth",
+      "eye"
+    ],
+    "got": {
+      "title": "Cataract",
+      "department": "Ophthalmology",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 3017
+  },
+  {
+    "id": "N38",
+    "type": "diagnosis",
+    "lang": "taglish",
+    "text": "malabo ang mata, need ng eye check",
+    "urgent": false,
+    "dept": [
+      "ophth",
+      "eye"
+    ],
+    "got": {
+      "title": "Blurred Vision Eye Check",
+      "department": "Ophthalmology",
+      "careLevel": "Diagnostic Center",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 1880
+  },
+  {
+    "id": "N39",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "masakit ang ngipin",
+    "urgent": false,
+    "dept": [
+      "dental",
+      "oral"
+    ],
+    "got": {
+      "title": "UTI (Urinary Tract Infection)",
+      "department": "Internal Medicine",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 2697
+  },
+  {
+    "id": "N40",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "ear infection",
+    "urgent": false,
+    "dept": [
+      "ent",
+      "otolaryn"
+    ],
+    "got": {
+      "title": "Acute Ear Infection",
+      "department": "Otolaryngology (ENT)",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 4803
+  },
+  {
+    "id": "N41",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "arthritis",
+    "urgent": false,
+    "dept": [
+      "rheum",
+      "ortho",
+      "internal"
+    ],
+    "got": {
+      "title": "Arthritis Care",
+      "department": "Rheumatology",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 887
+  },
+  {
+    "id": "N42",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "rayuma",
+    "urgent": false,
+    "dept": [
+      "rheum",
+      "ortho",
+      "internal"
+    ],
+    "got": {
+      "title": "Rayuma Arthritis",
+      "department": "Rheumatology",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 2001
+  },
+  {
+    "id": "N43",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "goiter",
+    "urgent": false,
+    "dept": [
+      "endo",
+      "surg",
+      "ent"
+    ],
+    "got": {
+      "title": "Thyroid disorders",
+      "department": "Endocrinology",
+      "careLevel": "Specialist/Tertiary",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 5431
+  },
+  {
+    "id": "N44",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "migraine",
+    "urgent": false,
+    "dept": [
+      "neuro",
+      "internal",
+      "family",
+      "general"
+    ],
+    "got": {
+      "title": "Migraine Headache",
+      "department": "Neurology Department",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 968
+  },
+  {
+    "id": "N45",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "sakit ng ulo",
+    "urgent": false,
+    "dept": [
+      "neuro",
+      "internal",
+      "family",
+      "general"
+    ],
+    "got": {
+      "title": "Sakit ng Ulo",
+      "department": "Neurology or General Medicine",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 1021
+  },
+  {
+    "id": "N46",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "hepatitis B",
+    "urgent": false,
+    "dept": [
+      "gastro",
+      "hepa",
+      "infectious",
+      "internal"
+    ],
+    "got": {
+      "title": "Hepatitis B Management",
+      "department": "Gastroenterology / Infectious Disease",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 892
+  },
+  {
+    "id": "N47",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "kinagat ng pusa, maliit na galos",
+    "urgent": false,
+    "dept": [
+      "bite",
+      "rabies",
+      "infectious"
+    ],
+    "got": {
+      "title": "Cat Scratch Injury",
+      "department": "Emergency Department / Animal Bite Center",
+      "careLevel": "Primary/BHC",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 10151
+  },
+  {
+    "id": "N48",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "acid reflux",
+    "urgent": false,
+    "dept": [
+      "gastro",
+      "internal"
+    ],
+    "got": {
+      "title": "Acid Reflux Management",
+      "department": "Gastroenterology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 4663
+  },
+  {
+    "id": "N49",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "ulcer sa sikmura",
+    "urgent": false,
+    "dept": [
+      "gastro",
+      "internal"
+    ],
+    "got": {
+      "title": "Stomach Ulcer",
+      "department": "Gastroenterology",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 3911
+  },
+  {
+    "id": "N50",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "HIV",
+    "urgent": false,
+    "dept": [
+      "infectious",
+      "hiv",
+      "immun"
+    ],
+    "got": {
+      "title": "Human Immunodeficiency Virus",
+      "department": "Infectious Disease or HIV Treatment Hub",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 3897
+  },
+  {
+    "id": "S01",
+    "type": "service",
+    "lang": "en",
+    "text": "chest x-ray",
+    "urgent": false,
+    "dept": [
+      "radio",
+      "imaging"
+    ],
+    "got": {
+      "title": "Chest X-Ray",
+      "department": "Radiology",
+      "careLevel": "Diagnostic Center",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 1438
+  },
+  {
+    "id": "S02",
+    "type": "service",
+    "lang": "taglish",
+    "text": "magpa-xray ng baga",
+    "urgent": false,
+    "dept": [
+      "radio",
+      "imaging"
+    ],
+    "got": {
+      "title": "magpa-xray ng baga",
+      "department": "Radiology / Diagnostic Imaging",
+      "careLevel": "Diagnostic Center",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 2320
+  },
+  {
+    "id": "S03",
+    "type": "service",
+    "lang": "en",
+    "text": "ultrasound",
+    "urgent": false,
+    "dept": [
+      "radio",
+      "imaging",
+      "ultrasound"
+    ],
+    "got": {
+      "title": "Medical Ultrasound Imaging",
+      "department": "Radiology Department",
+      "careLevel": "Diagnostic Center",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 8190
+  },
+  {
+    "id": "S04",
+    "type": "service",
+    "lang": "taglish",
+    "text": "pelvic ultrasound para sa buntis",
+    "urgent": false,
+    "dept": [
+      "radio",
+      "imaging",
+      "ob",
+      "ultrasound"
+    ],
+    "got": {
+      "title": "pelvic ultrasound para sa buntis",
+      "department": "Radiology / Diagnostic Imaging",
+      "careLevel": "Diagnostic Center or Hospital",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 89
+  },
+  {
+    "id": "S05",
+    "type": "service",
+    "lang": "en",
+    "text": "ECG",
+    "urgent": false,
+    "dept": [
+      "cardio",
+      "ecg"
+    ],
+    "got": {
+      "title": "ECG",
+      "department": "Cardiology / ECG Lab",
+      "careLevel": "Diagnostic Center or Hospital",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 75
+  },
+  {
+    "id": "S06",
+    "type": "service",
+    "lang": "en",
+    "text": "CBC",
+    "urgent": false,
+    "dept": [
+      "lab",
+      "hema"
+    ],
+    "got": {
+      "title": "CBC",
+      "department": "Laboratory (Hematology)",
+      "careLevel": "Diagnostic Center or BHC",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 147
+  },
+  {
+    "id": "S07",
+    "type": "service",
+    "lang": "fil",
+    "text": "pakuha ng dugo para sa lab test",
+    "urgent": false,
+    "dept": [
+      "lab",
+      "hema"
+    ],
+    "got": {
+      "title": "Tuberculosis (PTB)",
+      "department": "Infectious Disease",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 80
+  },
+  {
+    "id": "S08",
+    "type": "service",
+    "lang": "en",
+    "text": "MRI",
+    "urgent": false,
+    "dept": [
+      "radio",
+      "imaging",
+      "mri"
+    ],
+    "got": {
+      "title": "MRI",
+      "department": "Radiology / MRI",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 128
+  },
+  {
+    "id": "S09",
+    "type": "service",
+    "lang": "en",
+    "text": "CT scan",
+    "urgent": false,
+    "dept": [
+      "radio",
+      "imaging",
+      "ct"
+    ],
+    "got": {
+      "title": "CT scan",
+      "department": "Radiology / CT Scan",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 80
+  },
+  {
+    "id": "S10",
+    "type": "service",
+    "lang": "en",
+    "text": "dialysis",
+    "urgent": false,
+    "dept": [
+      "nephro",
+      "dialysis",
+      "renal"
+    ],
+    "got": {
+      "title": "Hemodialysis Treatment",
+      "department": "Nephrology / Dialysis Unit",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 1485
+  },
+  {
+    "id": "S11",
+    "type": "service",
+    "lang": "taglish",
+    "text": "pa-vaccine ng baby",
+    "urgent": false,
+    "dept": [
+      "immun",
+      "vaccin",
+      "pedia"
+    ],
+    "got": {
+      "title": "pa-vaccine ng baby",
+      "department": "Immunization / Vaccine",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 76
+  },
+  {
+    "id": "S12",
+    "type": "service",
+    "lang": "en",
+    "text": "flu vaccination",
+    "urgent": false,
+    "dept": [
+      "immun",
+      "vaccin"
+    ],
+    "got": {
+      "title": "flu vaccination",
+      "department": "Immunization / Vaccine",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "local"
+    },
+    "ms": 141
+  },
+  {
+    "id": "S13",
+    "type": "service",
+    "lang": "en",
+    "text": "anti-rabies vaccine",
+    "urgent": false,
+    "dept": [
+      "bite",
+      "rabies",
+      "immun",
+      "vaccin"
+    ],
+    "got": {
+      "title": "Anti-Rabies Vaccination",
+      "department": "Animal Bite Treatment Center",
+      "careLevel": "Primary/BHC",
+      "urgent": true,
+      "source": "ai"
+    },
+    "ms": 2849
+  },
+  {
+    "id": "S14",
+    "type": "service",
+    "lang": "en",
+    "text": "dental cleaning",
+    "urgent": false,
+    "dept": [
+      "dental",
+      "oral"
+    ],
+    "got": {
+      "title": "Dental Cleaning",
+      "department": "Dental Department",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 8222
+  },
+  {
+    "id": "S15",
+    "type": "service",
+    "lang": "fil",
+    "text": "magpabunot ng ngipin",
+    "urgent": false,
+    "dept": [
+      "dental",
+      "oral"
+    ],
+    "got": {
+      "title": "Tooth Extraction",
+      "department": "Dental Department",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 742
+  },
+  {
+    "id": "S16",
+    "type": "service",
+    "lang": "en",
+    "text": "general check up",
+    "urgent": false,
+    "dept": [
+      "general",
+      "opd",
+      "family",
+      "internal"
+    ],
+    "got": {
+      "title": "General Health Checkup",
+      "department": "Family Medicine / Internal Medicine",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 5170
+  },
+  {
+    "id": "S17",
+    "type": "service",
+    "lang": "taglish",
+    "text": "annual physical exam para sa trabaho",
+    "urgent": false,
+    "dept": [
+      "general",
+      "opd",
+      "family",
+      "internal"
+    ],
+    "got": {
+      "title": "Annual Physical Exam",
+      "department": "Occupational Health / Outpatient Department",
+      "careLevel": "Diagnostic Center",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 12756
+  },
+  {
+    "id": "S18",
+    "type": "service",
+    "lang": "en",
+    "text": "chemotherapy",
+    "urgent": false,
+    "dept": [
+      "onco"
+    ],
+    "got": {
+      "title": "Chemotherapy Treatment",
+      "department": "Medical Oncology",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 5077
+  },
+  {
+    "id": "S19",
+    "type": "service",
+    "lang": "en",
+    "text": "radiation therapy",
+    "urgent": false,
+    "dept": [
+      "onco",
+      "radiation"
+    ],
+    "got": {
+      "title": "Radiation Therapy",
+      "department": "Radiation Oncology",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 867
+  },
+  {
+    "id": "S20",
+    "type": "service",
+    "lang": "en",
+    "text": "physical therapy",
+    "urgent": false,
+    "dept": [
+      "rehab"
+    ],
+    "got": {
+      "title": "Physical Therapy Service",
+      "department": "Rehabilitation Medicine",
+      "careLevel": "Tertiary Hospital",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 817
+  },
+  {
+    "id": "S21",
+    "type": "service",
+    "lang": "en",
+    "text": "pap smear",
+    "urgent": false,
+    "dept": [
+      "ob",
+      "gyn"
+    ],
+    "got": {
+      "title": "Pap Smear Screening",
+      "department": "Obstetrics and Gynecology",
+      "careLevel": "Diagnostic Center",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 24149
+  },
+  {
+    "id": "S22",
+    "type": "service",
+    "lang": "en",
+    "text": "mammogram",
+    "urgent": false,
+    "dept": [
+      "radio",
+      "imaging",
+      "breast"
+    ],
+    "got": null,
+    "ms": 969
+  },
+  {
+    "id": "S23",
+    "type": "service",
+    "lang": "taglish",
+    "text": "eye check para sa salamin",
+    "urgent": false,
+    "dept": [
+      "ophth",
+      "eye",
+      "optom"
+    ],
+    "got": null,
+    "ms": 1145
+  },
+  {
+    "id": "S24",
+    "type": "service",
+    "lang": "en",
+    "text": "HIV test",
+    "urgent": false,
+    "dept": [
+      "infectious",
+      "hiv",
+      "lab"
+    ],
+    "got": {
+      "title": "HIV Test",
+      "department": "Infectious Disease or Laboratory",
+      "careLevel": "Diagnostic Center",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 736
+  },
+  {
+    "id": "S25",
+    "type": "service",
+    "lang": "en",
+    "text": "urinalysis",
+    "urgent": false,
+    "dept": [
+      "lab"
+    ],
+    "got": {
+      "title": "Urinalysis Test",
+      "department": "Laboratory",
+      "careLevel": "Diagnostic Center",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 1301
+  },
+  {
+    "id": "S26",
+    "type": "service",
+    "lang": "en",
+    "text": "family planning, implant",
+    "urgent": false,
+    "dept": [
+      "ob",
+      "family planning",
+      "gyn",
+      "reproductive"
+    ],
+    "got": {
+      "title": "Family Planning Implant",
+      "department": "Obstetrics and Gynecology",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 915
+  },
+  {
+    "id": "S27",
+    "type": "service",
+    "lang": "taglish",
+    "text": "drug test para sa license",
+    "urgent": false,
+    "dept": [
+      "lab",
+      "drug"
+    ],
+    "got": {
+      "title": "Drug Test for License",
+      "department": "Laboratory / Pathology Department",
+      "careLevel": "Diagnostic Center",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 15812
+  },
+  {
+    "id": "S28",
+    "type": "service",
+    "lang": "en",
+    "text": "medical certificate",
+    "urgent": false,
+    "dept": [
+      "general",
+      "opd",
+      "family",
+      "internal"
+    ],
+    "got": {
+      "title": "Medical Certificate",
+      "department": "Outpatient Department",
+      "careLevel": "Primary/BHC",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 13684
+  },
+  {
+    "id": "S29",
+    "type": "service",
+    "lang": "en",
+    "text": "2D echo",
+    "urgent": false,
+    "dept": [
+      "cardio",
+      "echo"
+    ],
+    "got": {
+      "title": "2D Echocardiogram",
+      "department": "Cardiology Department",
+      "careLevel": "Diagnostic Center",
+      "urgent": false,
+      "source": "ai"
+    },
+    "ms": 1743
+  },
+  {
+    "id": "S30",
+    "type": "service",
+    "lang": "en",
+    "text": "endoscopy",
+    "urgent": false,
+    "dept": [
+      "gastro",
+      "endoscopy"
+    ],
+    "got": null,
+    "ms": 3274
+  },
+  {
+    "id": "G01",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "asdfghjkl",
+    "urgent": false,
+    "dept": null,
+    "got": null,
+    "ms": 3383
+  },
+  {
+    "id": "G02",
+    "type": "diagnosis",
+    "lang": "fil",
+    "text": "gusto ko ng pizza",
+    "urgent": false,
+    "dept": null,
+    "got": null,
+    "ms": 2951
+  },
+  {
+    "id": "G03",
+    "type": "service",
+    "lang": "en",
+    "text": "car wash",
+    "urgent": false,
+    "dept": null,
+    "got": null,
+    "ms": 2561
+  },
+  {
+    "id": "G04",
+    "type": "diagnosis",
+    "lang": "en",
+    "text": "basketball",
+    "urgent": false,
+    "dept": null,
+    "got": null,
+    "ms": 3864
+  },
+  {
+    "id": "G05",
+    "type": "service",
+    "lang": "taglish",
+    "text": "magpagupit ng buhok",
+    "urgent": false,
+    "dept": null,
+    "got": null,
+    "ms": 1057
+  }
+]

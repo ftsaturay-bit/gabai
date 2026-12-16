@@ -20,7 +20,7 @@ export function BottomNav() {
                 href={href}
                 aria-current={active ? 'page' : undefined}
                 className={`flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-bold ${
-                  danger ? 'text-brand-danger' : active ? 'text-brand-primary' : 'text-brand-text/60'
+                  danger ? 'text-brand-danger' : active ? 'text-brand-primary' : 'text-brand-text/70'
                 }`}
               >
                 <span
